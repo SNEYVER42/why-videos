@@ -12,7 +12,7 @@ def yazi(ad,m):
     for g in(1,0):
         q=x
         for c in m:d.text((q,1230),c,font=f,fill=(0,0,0,255) if g else (250,246,238,255),stroke_width=9*g,stroke_fill=(0,0,0,255));q+=f.getlength(c)+9
-        if g:a=I.getchannel('A').filter(ImageFilter.GaussianBlur(16)).point(lambda v:min(205,int(v*1.1)));I=Image.new('RGBA',I.size);I.putalpha(a);d=ImageDraw.Draw(I)
+        if g:a=I.getchannel('A').filter(ImageFilter.GaussianBlur(30)).point(lambda v:min(135,v));I=Image.new('RGBA',I.size);I.putalpha(a);d=ImageDraw.Draw(I)
     d.line((x,1212,x+90,1212),fill=(245,240,230,255),width=3);I.save(f'cikti/{ad}.png')
 for ad,sn in SURE.items():
     n=round(sn*24);k={int(os.path.basename(p)[:4]):p for p in glob.glob(f'bl/{ad}/*.jpg')};ek=[i for i in range(n) if i not in k]
