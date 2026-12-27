@@ -11,7 +11,7 @@ def kcam(*a,**k): # kamera toprağın hep en az 30 cm üstünde
 SY=sik(0,-46,14,300);SX=sik(0,-42,42,330)
 def orman(kac,yogun=1.,arka=True,tohum=3):
     uzak=lambda x,y:kac(x,y) or abs(x)<4.2
-    hafif();toprak(kiyi,np.linspace(-42,42,430),sik(1,-46,14,420,1.6),'brown_mud_leaves_01',.45,(.74,.66,.56))
+    hafif();toprak(kiyi,np.linspace(-42,42,430),sik(1,-46,14,420,1.6),'brown_mud_leaves_01',.45,(.84,.66,.46))
     sac(['fern_02','calathea_orbifolia_01','anthurium_botany_01','weed_plant_02','nettle_plant'],int(90*yogun),(-9,9),(1.0,7),kiyi,(.8,1.7),tohum,.12,kac);sac(['grass_medium_01','grass_medium_02','moss_01'],int(130*yogun),(-9,9),(.35,6),kiyi,(.7,1.5),tohum+1,.03,kac);sac(['root_cluster_01','root_cluster_02','dry_branches_medium_01','stone_01','sand_rocks_small_01'],int(26*yogun),(-9,9),(.0,5),kiyi,(.7,1.4),tohum+2,-.03,uzak)
     if arka:
         sac(['jacaranda_tree','island_tree_01','island_tree_02','tree_small_02'],26,(-34,34),(-44,-31),kiyi,(.9,1.5),tohum+3,.3);sac(['shrub_02','shrub_04','fern_02','pachira_aquatica_01'],70,(-34,34),(-36,-28.5),kiyi,(1.6,3.2),tohum+4,-.05)
@@ -60,7 +60,7 @@ def bosluk():
     suparca(500,((-2,.4,-1),(2,5,1.2)));sis(.30,DK,DA,parilti=.0);kamera(cam(((-.02,-.42,.10),(.06,-.16,.06)),(tuple(mr+Vector((-.03,.5,.04))),tuple(mr+Vector((0,.6,.0)))),30,4.,T,lambda t:float(lerp(1.0,1.9,ss(.4,2.6,t)))))
 # --- 6: kıyı; kaplumbağa sığda, arkasında gözler ---
 def kiyi_():
-    T=SURE['kiyi'];KARSI[0]=0;gok('river_walk_1',1.05,.62);isik('SUN',(6,3,7),(0,0,0),3.2,(1,.90,.70),.03);orman(lambda x,y:abs(x-.85)<1.75 and y<2.6,1.2,False);a=Kaplumbaga(1.9);k=Kayman(10);X=lambda t:-1.9+.235*t;Yk=-1.55;ip=[(X(i*.62)+.55,Yk,i*.62-3,.012) for i in range(24)];E=[(-1.6,-7.4,4.4,.022),(-1.5,-7.2,5.3,.016)]
+    T=SURE['kiyi'];KARSI[0]=0;gok('river_walk_1',1.05,.62);isik('SUN',(6,3,7),(0,0,0),3.2,(1,.90,.70),.03);orman(lambda x,y:abs(x-.85)<1.75 and y<2.6,1.2,False);a=Kaplumbaga(1.9);k=Kayman(10,kuru=1.);X=lambda t:-1.9+.235*t;Yk=-1.55;ip=[(X(i*.62)+.55,Yk,i*.62-3,.012) for i in range(24)];E=[(-1.6,-7.4,4.4,.022),(-1.5,-7.2,5.3,.016)]
     su(SX,sik(-2.5,-46,6,330),lambda x,y,t:(halka(x,y,t,ip+E),0*x));dyn(a.o,lambda t:a.poz(t/4.6));har(a.o,lambda t:yon((X(t),Yk,-.30+.012*math.sin(t*1.9)),.03+.03*math.sin(t*.7),.02*math.sin(t*1.9),.015*math.sin(t*1.3)))
     dyn(k.o,lambda t:k.poz(0,.45,t*.6));har(k.o,lambda t:yon((-1.6+.05*t,-6.6+.16*max(0,t-4)**1.25*.6,-k.tepe-.55+.72*float(ss(3.8,7.6,t))),PI/2-.12,0));sis(.005,(.14,.17,.09),(.34,.38,.24));kamera(kcam(((1.2,1.25,.60),(.55,.95,.52)),((-1.1,-1.6,.12),(-.45,-2.6,.12)),36,2.8,T,lambda t:float(lerp(3.5,7.4,ss(4.6,6.6,t)))))
 # --- 7: boyu; alttan geçiş ---
@@ -75,7 +75,7 @@ def dis():
     tane('damla',y,r.uniform(.003,.007,n),damlamt());sis(.003,(.10,.12,.07),(.25,.27,.17));kamera(cam(((2.6,2.5,.42),(1.75,2.1,.40)),((-.65,0,.38),(-.62,0,.44)),44,3.5,T,lambda t:float(lerp(3.7,2.9,t/T))))
 # --- 9: saldırı ---
 def saldiri():
-    T=SURE['saldiri'];TB=2.62;KARSI[0]=0;gok('river_walk_1',1.16,.62);isik('SUN',(-7,-3,5),(0,0,0),3.0,(1,.86,.64),.03);orman(lambda x,y:abs(x+.55)<1.8 and y<2.6,1.1,False,8);a=Kaplumbaga(1.9);k=Kayman(10);Yk=-2.6;X=lambda t:-.9+.24*t;yaw=.42;ileri=Vector((math.cos(yaw),math.sin(yaw),0))
+    T=SURE['saldiri'];TB=2.62;KARSI[0]=0;gok('river_walk_1',1.16,.62);isik('SUN',(-7,-3,5),(0,0,0),3.0,(1,.86,.64),.03);orman(lambda x,y:abs(x+.55)<1.8 and y<2.6,1.1,False,8);a=Kaplumbaga(1.9);k=Kayman(10,kuru=.6);Yk=-2.6;X=lambda t:-.9+.24*t;yaw=.42;ileri=Vector((math.cos(yaw),math.sin(yaw),0))
     def bas(t): # burun ucu: bekler, fırlar, ısırır, geri çeker; tek sürekli yol
         s=float(ss(1.75,TB,t));g=float(ss(TB+.10,TB+2.6,t));uc=Vector((X(TB)-.18,Yk,.0));p=uc-ileri*(4.6*(1-s)+1.5*g);p.z=-k.tepe-.55+(.62+.14)*s-.26*g;return p
     kap=lambda t:.10+1.75*float(ss(1.85,2.40,t))-1.42*float(ss(2.46,TB,t));KB=yon(bas(TB),yaw,.0);kt=lambda t:yon((X(t),Yk,-.27+.012*math.sin(t*1.9)),.03,.02*math.sin(t*1.9),0)
@@ -122,7 +122,7 @@ def kacis():
     tane('kabarcik',y,np.where(t0>0,r.uniform(.004,.02,n),0),duz('kab',(.8,.9,.7),.05,Transmission_Weight=.8,IOR=1.1));suparca(1100,((-3,-4,-3.8),(7,3,-.4)));sis(.085,DK,DA,parilti=.7);kamera(lambda t:((yol(t)*.93+3.9-.10*t,-2.7+.05*t,-2.05+.13*t),(yol(t)*.80-.25,-.02*t,-1.74+.185*t),30,3.5,4.3))
 # --- 13: izli kabukla güneşte; su hâlâ aynı su ---
 def son():
-    T=SURE['son'];KARSI[0]=0;gok('river_walk_1',1.5,.85);isik('SUN',(-6,4,7),(0,0,0),3.6,(1,.88,.66),.03);orman(lambda x,y:abs(x+.1)<1.8 and y<2.6,1.2,False,12);a=Kaplumbaga(1.9,True);k=Kayman(10);Yk=-1.35;X=lambda t:-.2-.21*t;ip=[(X(i*.62)-.55,Yk,i*.62-3,.011) for i in range(22)];E=[(1.7,-8.2,1.0,.012),(1.7,-7.9,6.6,.02)]
+    T=SURE['son'];KARSI[0]=0;gok('river_walk_1',1.5,.85);isik('SUN',(-6,4,7),(0,0,0),3.6,(1,.88,.66),.03);orman(lambda x,y:abs(x+.1)<1.8 and y<2.6,1.2,False,12);a=Kaplumbaga(1.9,True);k=Kayman(10,kuru=1.);Yk=-1.35;X=lambda t:-.2-.21*t;ip=[(X(i*.62)-.55,Yk,i*.62-3,.011) for i in range(22)];E=[(1.7,-8.2,1.0,.012),(1.7,-7.9,6.6,.02)]
     su(SX,sik(-2.5,-46,6,330),lambda x,y,t:(halka(x,y,t,ip+E),0*x));dyn(a.o,lambda t:a.poz(t/4.6));har(a.o,lambda t:yon((X(t),Yk,-.24+.012*math.sin(t*1.9)),PI-.05,.02*math.sin(t*1.9),.015*math.sin(t*1.3)));dyn(k.o,lambda t:k.poz(0,.3,t*.4));har(k.o,lambda t:yon((1.7,-7.4,-k.tepe+.15-.62*float(ss(6.3,8.8,t))),PI/2+.15,0));sis(.005,(.14,.17,.09),(.36,.40,.25));kamera(kcam(((-.55,1.25,.62),(.30,.95,.52)),((-.6,-1.4,.12),(1.1,-4.5,.08)),37,2.8,T,lambda t:float(lerp(2.75,8.4,ss(4.2,6.2,t)))))
 ONCE=[]
 F=dict(kemik=kemik,su=su_,buluntu=buluntu,kabuk=kabuk,bosluk=bosluk,kiyi=kiyi_,boy=boy,dis=dis,saldiri=saldiri,fil1=fil1,fil2=fil2,iyilesme=iyilesme,kacis=kacis,son=son)

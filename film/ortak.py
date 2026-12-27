@@ -102,7 +102,7 @@ sik=lambda c,a,b,n,k=2.4:np.unique(np.r_[c-(c-a)*np.sinh(np.linspace(k,0,n//2))/
 def toprak(fz,X,Y,doku,o=.5,ton=(1,1,1),islak=True,kab=.03):
     v,f=izgara(X,Y,fz);n=N('toprak');q=n('Mapping',{'Vector':n.dun(),'Scale':(o,)*3}).outputs[0];g=n.gur(.7,3,n.dun());c=n.mix(1.,n.mix(n.ara(g,.35,.65),n.res(f'ph/{doku}_Diffuse.jpg',vec=q),n.res(f'ph/{doku}_Diffuse.jpg',vec=n('Mapping',{'Vector':n.dun(),'Scale':(o*.37,)*3,'Rotation':(0,0,1.1)}).outputs[0])),ton,blend_type='MULTIPLY');r=n.res(f'ph/{doku}_Rough.jpg',True,q)
     if islak:w=n.ara(n.mt('ADD',n('SeparateXYZ',{0:n.dun()}).outputs[2],n.mt('MULTIPLY',g,.12)),.3,.04);c=n.mix(w,c,n.mix(1.,c,(.42,.38,.34),blend_type='MULTIPLY'));r=n.mix(w,r,(.16,.16,.16))
-    nm=n('NormalMap',{'Color':n.res(f'ph/{doku}_nor_gl.jpg',True,q),'Strength':1.}).outputs[0];n.bag(Base_Color=c,Roughness=r,Normal=n.kab(n.gur(9,8,n.dun()),.35,kab,Normal=nm));return ag('toprak',v,f,[n.m])
+    nm=n('NormalMap',{'Color':n.res(f'ph/{doku}_nor_gl.jpg',True,q),'Strength':1.}).outputs[0];n.bag(Base_Color=c,Roughness=r,Specular_IOR_Level=.2,Normal=n.kab(n.gur(9,8,n.dun()),.35,kab,Normal=nm));return ag('toprak',v,f,[n.m])
 def su(X,Y,fn=None,renk=(.05,.034,.014),dal=.018):
     v,f=izgara(X,Y,lambda x,y:0*x);n=N('su');p=n.dun();a=n('TexNoise',{'Vector':p,'Scale':1.1,'Detail':3.,'W':0.},noise_dimensions='4D');b=n('TexNoise',{'Vector':n('Mapping',{'Vector':p,'Scale':(1,2.2,1)}).outputs[0],'Scale':5.,'Detail':3.,'W':0.},noise_dimensions='4D');ZAMAN.extend([(a.inputs['W'],.22),(b.inputs['W'],.5)]);h=n.mt('ADD',a.outputs[0],n.mt('MULTIPLY',b.outputs[0],.16));kp=n.oz('kopuk').outputs['Fac'];kp=n.mt('MULTIPLY',kp,n.ara(n.gur(13,9,p),.44,.66),True)
     n.bag(Base_Color=n.mix(kp,n.mix(n.ara(n.gur(.6,4,p),.3,.7),renk,tuple(c*1.5 for c in renk)),(.62,.58,.5)),Roughness=n.ara(kp,0,1,.035,.6),IOR=1.33,Specular_IOR_Level=.5,Normal=n.kab(h,.55,dal));o=ag('su',v,f,[n.m]);oznitelik(o,'kopuk',np.zeros(len(v)))
@@ -181,7 +181,8 @@ def disler(S,a,b,ust,alt,men,ns=12,nr=9):
                 k+=n
     return tuple(np.concatenate(v).astype(np.float32) for v in V_[:5])+(np.concatenate(Fs),np.concatenate(Us).astype(np.float32),np.concatenate(V_[5]))
 class Kayman:
-    def __init__(s,boy=10.,bas=1.24,ad='kayman'):
+    def __init__(s,boy=10.,bas=1.24,ad='kayman',kuru=0.):
+        s.kuru=kuru
         d=np.load(V('kayman.npz'));v,P=d['v'],d['P'];n=len(v);ix=np.empty(n,np.int32);p2=(P*P).sum(1)
         for i in range(0,n,30000):q=v[i:i+30000];ix[i:i+30000]=np.argmin(p2[None]-2*q@P.T,1)
         T=np.gradient(P,axis=0);T/=np.linalg.norm(T,axis=1)[:,None];Nn=np.c_[-T[:,1],T[:,0],0*T[:,0]];Nn/=np.linalg.norm(Nn,axis=1)[:,None];B=np.cross(T,Nn);A=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];q=v-P[ix];S=A[ix]+(q*T[ix]).sum(1);a=(q*Nn[ix]).sum(1);b=(q*B[ix]).sum(1);L=A[-1]
@@ -189,7 +190,7 @@ class Kayman:
         s.disler=disler(S,a,b,d['ust'],d['alt'],s.men);S,a,b,ust_,alt_,F_,U_,M_=(np.concatenate([x,y]) for x,y in zip((S,a,b,d['ust'],d['alt'],d['f'],d['u'],d['m']),(*s.disler[:5],s.disler[5]+len(S),s.disler[6],np.full(len(s.disler[5]),d['m'].max()+1))));s.S,s.a,s.b,s.ust,s.alt,s.k,s.L=S,a,b,ust_,alt_,k,L;s.IS=lambda x:np.interp(x,w,I)*k;s.LS=s.IS(L)
         s.o=ag(ad,v if len(v)==len(S) else s.poz(),F_.astype(np.int32),[s.mt(j) for j in range(d['m'].max()+1)]+[dismt()],U_,M_.astype(np.int32));h=S<.1*L;bn=np.zeros(len(S));bn[-len(s.disler[7]):]=s.disler[7];oznitelik(s.o,'boyun',bn);s.tepe=float((s.poz()[h,2]).max())
     def mt(s,j):
-        n=N(f'kayman{j}');c=n.res(f'kayman{j}.png');g=n.gur(1.6,6);c=n.mix(1.,n('HueSaturation',{'Color':c,'Saturation':.78,'Value':.50}).outputs[0],n.mix(n.ara(g,.35,.68),(.62,.66,.52),(1.,.97,.86)),blend_type='MULTIPLY');return n.bag(Base_Color=c,Roughness=n.ara(n.gur(14,5),.3,.7,.2,.48),Coat_Weight=.22,Coat_Roughness=.14,Normal=n.kab(n.gur(55,6),.3,.012))
+        n=N(f'kayman{j}');c=n.res(f'kayman{j}.png');g=n.gur(1.6,6);c=n.mix(1.,n('HueSaturation',{'Color':c,'Saturation':.78,'Value':.50}).outputs[0],n.mix(n.ara(g,.35,.68),(.62,.66,.52),(1.,.97,.86)),blend_type='MULTIPLY');return n.bag(Base_Color=c,Roughness=n.ara(n.gur(14,5),.3,.7,.2+.22*s.kuru,.48+.2*s.kuru),Specular_IOR_Level=.5-.38*s.kuru,Coat_Weight=.22*(1-s.kuru),Coat_Roughness=.14,Normal=n.kab(n.gur(55,6),.3,.012))
     def poz(s,agiz=0.,dal=.0,faz=0.,lam=.9,don=0.,bas=0.,kuy=0.): # agiz 0 kapalı, 1 taramadaki kadar açık; dal: kuyruk salınımı (m)
         hs,hb=s.men;x,b=s.S-hs,s.b-hb;u=math.radians(23)*(agiz-1)*.98 if agiz<1 else math.radians(11)*(agiz-1);l=math.radians(-4)*(1-agiz) if agiz<1 else math.radians(9)*(agiz-1)
         aci=s.ust*u-s.alt*l;ca,sa=np.cos(aci),np.sin(aci);X=x*ca+b*sa+hs;Bb=-x*sa+b*ca+hb # burun -x yönünde: + açı üst çeneyi kaldırır
@@ -204,7 +205,7 @@ class Kaplumbaga:
     def mt(s,j,m):
         n=N(f'kap{j}')
         if not os.path.exists(V(f'kap{j}.png')) or os.path.getsize(V(f'kap{j}.png'))<9000:return n.bag(Base_Color=(.02,.016,.01),Roughness=.06,Coat_Weight=1.)
-        c=n('HueSaturation',{'Color':n.res(f'kap{j}.png'),'Saturation':.62,'Value':.50}).outputs[0];g=n.gur(3.2,8);up=n.ara(n('SeparateXYZ',{0:n('NewGeometry').outputs['Normal']}).outputs[2],.1,.9);yos=n.mt('MULTIPLY',n.ara(g,.46,.66),up);c=n.mix(1.,c,(.90,.70,.46),blend_type='MULTIPLY');c=n.mix(n.mt('MULTIPLY',yos,.75),c,(.055,.065,.02));return n.bag(Base_Color=c,Roughness=n.ara(g,.35,.65,.34,.62),Coat_Weight=.05,Coat_Roughness=.18,Specular_IOR_Level=.3,Normal=n.kab(n.mt('ADD',n.gur(26,8),n.mt('MULTIPLY',g,.7)),.45,.012))
+        c=n('HueSaturation',{'Color':n.res(f'kap{j}.png'),'Saturation':.62,'Value':.50}).outputs[0];g=n.gur(3.2,8);up=n.ara(n('SeparateXYZ',{0:n('NewGeometry').outputs['Normal']}).outputs[2],.1,.9);yos=n.mt('MULTIPLY',n.ara(g,.46,.66),up);c=n.mix(1.,c,(1.,.74,.44),blend_type='MULTIPLY');c=n.mix(n.mt('MULTIPLY',yos,.75),c,(.055,.065,.02));return n.bag(Base_Color=c,Roughness=n.ara(g,.35,.65,.34,.62),Specular_IOR_Level=.14,Normal=n.kab(n.mt('ADD',n.gur(26,8),n.mt('MULTIPLY',g,.7)),.45,.012))
     def poz(s,f): # f: döngü sayısı (kesintisiz)
         u=(f%1)*s.n;i=int(u)%s.n;return s.K[i]*(1-(u-int(u)))+s.K[(i+1)%s.n]*(u-int(u))
 def kabukfosil(toz=0.):
