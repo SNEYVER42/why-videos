@@ -4,3 +4,5 @@ tarama/liste.json
 tarama/ph_*.json
 tarama/hk/
 __pycache__/
+film/varlik/
+film/bl/

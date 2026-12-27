@@ -1,0 +1,48 @@
+name: deneme
+on: {push: {branches: [main], paths: ['film/deneme.json']}}
+permissions: {contents: write}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.p.outputs.m }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "m=$(cat film/deneme.json | tr -d '\n')" >> $GITHUB_OUTPUT
+      - uses: actions/cache@v4
+        id: c
+        with: {path: film/varlik, key: "varlik-${{ hashFiles('film/hazirla.py','film/kimlik.json') }}"}
+      - uses: actions/setup-python@v5
+        if: steps.c.outputs.cache-hit != 'true'
+        with: {python-version: '3.13'}
+      - if: steps.c.outputs.cache-hit != 'true'
+        working-directory: film
+        run: |
+          bash kur.sh; set -o pipefail; python3 hazirla.py 2>&1 | grep -vE 'INFO|^$' | tail -40
+  ciz:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy: {fail-fast: false, matrix: {i: "${{ fromJson(needs.plan.outputs.m) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: film/varlik, key: "varlik-${{ hashFiles('film/hazirla.py','film/kimlik.json') }}", fail-on-cache-miss: true}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - working-directory: film
+        run: |
+          bash kur.sh; mkdir -p bl; (python3 sahne.py ${{ matrix.i }} 50 28 2>&1 | grep -E 'KARE|YOK|rror|File|line |^    ' | tail -25 > "bl/$(echo ${{ matrix.i }} | cut -d' ' -f1).txt") || true; cat bl/*.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: "d-${{ strategy.job-index }}", path: film/bl, retention-days: 3}
+  topla:
+    needs: ciz
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "d-*", path: film/bl, merge-multiple: true}
+      - working-directory: film
+        run: |
+          pip install -q pillow; python3 tablo.py; git config user.name why; git config user.email actions@github.com; git add deneme; git commit -qm "Deneme kareleri"; git pull -q --rebase; git push -q

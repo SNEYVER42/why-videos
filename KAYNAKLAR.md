@@ -1,0 +1,8 @@
+# Kaynaklar (video açıklamasına yazılacak)
+
+- Black caiman 3D scan: Darwin Museum (darwinmuseum.ru), CC0. https://sketchfab.com/3d-models/fe345a7b30a7452b976fd1f43262dbea
+- Eastern Painted Turtle (Model 64A): DigitalLife3D, CC BY 4.0, changed. https://sketchfab.com/3d-models/154214dec4c14e959e975aa8d17b1578
+- Elephant: onderonvermez, CC BY 4.0, changed. https://sketchfab.com/3d-models/93c389f9be37411c9ae4e97ef08bbeee
+- Turtle Shell scan: tyjajack, CC BY 4.0, changed. https://sketchfab.com/3d-models/7687e23fc367473f8680dc4029545cb3
+- Plants, ground, sky: Poly Haven, CC0. https://polyhaven.com
+- Models found through Objaverse (Allen Institute for AI), ODC-By.
