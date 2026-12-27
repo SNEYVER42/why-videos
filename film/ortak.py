@@ -9,6 +9,7 @@ def kur(olcek,ornek):
     bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;R=sc.render;R.engine='CYCLES';R.resolution_x,R.resolution_y=1920,1080;R.resolution_percentage=olcek;R.fps=FPS;R.use_motion_blur=True;R.motion_blur_shutter=.5;R.use_persistent_data=True;R.image_settings.file_format='PNG';R.image_settings.compression=30
     c=sc.cycles;c.device='CPU';c.samples=ornek;c.use_adaptive_sampling=True;c.adaptive_threshold=.035;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.max_bounces=6;c.diffuse_bounces=2;c.glossy_bounces=3;c.transmission_bounces=4;c.transparent_max_bounces=12;c.sample_clamp_indirect=5;c.caustics_reflective=c.caustics_refractive=False
     sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';return sc
+def hafif(d=1,m=3):c=bpy.context.scene.cycles;c.max_bounces=m;c.diffuse_bounces=d;c.glossy_bounces=2;c.transmission_bounces=2;c.transparent_max_bounces=10
 class N: # düğüm yazmayı kısaltır
     def __init__(s,ad,mt=None):
         s.m=mt or bpy.data.materials.new(ad)
@@ -85,15 +86,16 @@ def sis(yog,koyu,acik,kos=None,parilti=0.,hepsi=True):
         if not out or not out.inputs[0].links:continue
         n=N('',m);yz=out.inputs[0].links[0].from_socket;d=n('CameraData').outputs['View Distance'];ez=n.mt('MULTIPLY',n('SeparateXYZ',{0:n('NewGeometry').outputs['Incoming']}).outputs[2],-1.);renk=n.mix(n.ara(ez,-.35,.75),koyu,acik)
         if parilti: # suyun altına düşen dalgalı ışık
-            q=n('VectorMath',{0:n.dun(),1:n('CombineXYZ',{2:0.}).outputs[0]},operation='ADD').outputs[0];w=n('TexVoronoi',{'Vector':q,'Scale':1.5,'W':0.,'Smoothness':.6},voronoi_dimensions='4D',feature='SMOOTH_F1');T.append(w.inputs['W']);u=n('SeparateXYZ',{0:n('NewGeometry').outputs['Normal']}).outputs[2];g=n.mt('MULTIPLY',n.mt('POWER',w.outputs[0],3.),n.mt('MAXIMUM',u,0.));yz=n('AddShader',{0:yz,1:n('Emission',{'Color':acik,'Strength':n.mt('MULTIPLY',g,parilti)}).outputs[0]}).outputs[0]
+            q=n('VectorMath',{0:n.dun(),1:n('CombineXYZ',{2:0.}).outputs[0]},operation='ADD').outputs[0];kz=n('Value');T.append(kz.outputs[0]);q=n('VectorMath',{0:q,1:n('CombineXYZ',{2:kz.outputs[0]}).outputs[0]},operation='ADD').outputs[0];w=n('TexVoronoi',{'Vector':n('VectorMath',{0:q,1:n('VectorMath',{0:n('TexNoise',{'Vector':q,'Scale':1.3,'Detail':1.}).outputs[1],3:.7},operation='SCALE').outputs[0]},operation='ADD').outputs[0],'Scale':1.5});u=n('SeparateXYZ',{0:n('NewGeometry').outputs['Normal']}).outputs[2];g=n.mt('MULTIPLY',n.mt('POWER',w.outputs[0],3.),n.mt('MAXIMUM',u,0.));yz=n('AddShader',{0:yz,1:n('Emission',{'Color':acik,'Strength':n.mt('MULTIPLY',g,parilti)}).outputs[0]}).outputs[0]
         f=n.mt('MULTIPLY',n.mt('SUBTRACT',1.,n.mt('EXPONENT',n.mt('MULTIPLY',d,-yog))),n('LightPath').outputs['Is Camera Ray']);mx=n('MixShader',{0:f,1:yz,2:n('Emission',{'Color':renk,'Strength':1.}).outputs[0]});n.t.links.new(mx.outputs[0],out.inputs[0]);m['sis']=1
     return T
 ZAMAN=[] # (düğüm girişi, hız): zamanla akan gürültüler
 # --- zemin, su, bitki ---
 _r=np.random.RandomState(4);_K=[(2*PI/L*np.array([math.cos(a),math.sin(a)]),p,L) for L in np.geomspace(.35,14,26) for a,p in[(_r.uniform(0,2*PI),_r.uniform(0,2*PI))]]
 def puruz(x,y):return sum(L*.0125*np.sin(k[0]*x+k[1]*y+p) for k,p,L in _K)
+KARSI=[1]
 def kiyi(x,y):
-    y0=y+.35*np.sin(x*.45+1)+.18*np.sin(x*1.3);z=np.where(y0>0,.16*y0,.15*y0-.055*y0*y0);z=np.maximum(z,-3.2);u=ss(-22,-34,y);return z*(1-u)+(1.6+.05*(-34-y))*u+puruz(x,y)*np.where(y0>0,1.,.7)
+    y0=y+.35*np.sin(x*.45+1)+.18*np.sin(x*1.3);z=np.where(y0>0,.16*y0,.15*y0-.055*y0*y0);z=np.maximum(z,-3.2);u=ss(-22,-34,y)*KARSI[0];z=z if KARSI[0] else np.where(y<-3,np.minimum(z,-1.2),z);return z*(1-u)+(1.6+.05*(-34-y))*u+puruz(x,y)*np.where(y0>0,1.,.7)
 def izgara(X,Y,fz):
     x,y=np.meshgrid(X,Y,indexing='ij');n,m=x.shape;i=np.arange(n*m).reshape(n,m);f=np.stack([i[:-1,:-1],i[1:,:-1],i[1:,1:],i[:-1,1:]],-1).reshape(-1,4);return np.c_[x.ravel(),y.ravel(),fz(x,y).ravel()],f
 sik=lambda c,a,b,n,k=2.4:np.unique(np.r_[c-(c-a)*np.sinh(np.linspace(k,0,n//2))/math.sinh(k),c+(b-c)*np.sinh(np.linspace(0,k,n//2))/math.sinh(k)])
@@ -177,12 +179,12 @@ class Kaplumbaga:
     def mt(s,j,m):
         n=N(f'kap{j}')
         if not os.path.exists(V(f'kap{j}.png')) or os.path.getsize(V(f'kap{j}.png'))<9000:return n.bag(Base_Color=(.02,.016,.01),Roughness=.06,Coat_Weight=1.)
-        c=n('HueSaturation',{'Color':n.res(f'kap{j}.png'),'Saturation':.45,'Value':1.05}).outputs[0];g=n.gur(3.2,8);up=n.ara(n('SeparateXYZ',{0:n('NewGeometry').outputs['Normal']}).outputs[2],.1,.9);yos=n.mt('MULTIPLY',n.ara(g,.46,.66),up);c=n.mix(1.,c,(.86,.74,.55),blend_type='MULTIPLY');c=n.mix(n.mt('MULTIPLY',yos,.75),c,(.055,.065,.02));return n.bag(Base_Color=c,Roughness=n.ara(g,.35,.65,.18,.5),Coat_Weight=.3,Coat_Roughness=.1,Normal=n.kab(n.mt('ADD',n.gur(26,8),n.mt('MULTIPLY',g,.7)),.45,.012))
+        c=n('HueSaturation',{'Color':n.res(f'kap{j}.png'),'Saturation':.55,'Value':.85}).outputs[0];g=n.gur(3.2,8);up=n.ara(n('SeparateXYZ',{0:n('NewGeometry').outputs['Normal']}).outputs[2],.1,.9);yos=n.mt('MULTIPLY',n.ara(g,.46,.66),up);c=n.mix(1.,c,(.90,.70,.46),blend_type='MULTIPLY');c=n.mix(n.mt('MULTIPLY',yos,.75),c,(.055,.065,.02));return n.bag(Base_Color=c,Roughness=n.ara(g,.35,.65,.34,.62),Coat_Weight=.10,Coat_Roughness=.18,Normal=n.kab(n.mt('ADD',n.gur(26,8),n.mt('MULTIPLY',g,.7)),.45,.012))
     def poz(s,f): # f: döngü sayısı (kesintisiz)
         u=(f%1)*s.n;i=int(u)%s.n;return s.K[i]*(1-(u-int(u)))+s.K[(i+1)%s.n]*(u-int(u))
-def kabukfosil(mt=True):
-    d=np.load(V('kabuk.npz'));n=N('fosil');r=n.oz('renk').outputs['Vector'];k=n.oz('kirik').outputs['Fac'];lum=n('RGBToBW',{0:r}).outputs[0];g=n.gur(2.3,8);c=n.mix(n.ara(n.mt('ADD',lum,n.mt('MULTIPLY',g,.35)),.2,.75),(.10,.058,.03),(.44,.31,.19));c=n.mix(n.ara(n.gur(5,9),.52,.7),c,(.52,.44,.34));gz=n('TexVoronoi',{'Vector':n.obj(),'Scale':95.}).outputs[0];kc=n.mix(n.ara(gz,.1,.5),(.09,.05,.028),(.60,.49,.36));iy=n('Value');n.iy=iy.outputs[0];ks=n.ara(n.gur(3.1,4),.3,.7,0,.55);il=n('MapRange',{0:n.mt('SUBTRACT',n.iy,ks),1:0.,2:.45,3:0.,4:1.}).outputs[0];kc=n.mix(il,kc,(.66,.55,.43))
-    h=n.mt('ADD',n.mt('MULTIPLY',lum,.5),n.mt('MULTIPLY',n.gur(38,8),.5));hk=n.mt('MULTIPLY',n.ara(gz,.05,.45),n.mt('SUBTRACT',1.,n.mt('MULTIPLY',il,.93)));n.bag(Base_Color=n.mix(k,c,kc),Roughness=n.ara(g,.3,.7,.5,.82),Normal=n.kab(hk,n.mt('MULTIPLY',k,.9),.012,Normal=n.kab(h,.55,.008)));o=ag('fosil',d['v'],d['f'],[n.m]);oznitelik(o,'renk',d['r'],'FLOAT_VECTOR');oznitelik(o,'kirik',d['k']);return o,d,iy
+def kabukfosil(toz=0.):
+    d=np.load(V('kabuk.npz'));n=N('fosil');r=n.oz('renk').outputs['Vector'];k=n.oz('kirik').outputs['Fac'];lum=n('RGBToBW',{0:r}).outputs[0];g=n.gur(2.3,8);c=n.mix(n.ara(n.mt('ADD',lum,n.mt('MULTIPLY',g,.35)),.2,.75),(.10,.058,.03),(.44,.31,.19));c=n.mix(n.ara(n.gur(5,9),.52,.7),c,(.52,.44,.34));bz=n('VectorMath',{0:n.obj(),1:n('VectorMath',{0:n('TexNoise',{'Vector':n.obj(),'Scale':55.,'Detail':3.}).outputs[1],3:.016},operation='SCALE').outputs[0]},operation='ADD').outputs[0];gz=n.mt('ADD',n('TexVoronoi',{'Vector':bz,'Scale':185.}).outputs[0],n.mt('MULTIPLY',n.mt('SUBTRACT',n.gur(40,4),.5),1.5));ct=n.ara(n('TexVoronoi',{'Vector':n('VectorMath',{0:n.obj(),1:n('VectorMath',{0:n('TexNoise',{'Vector':n.obj(),'Scale':5.,'Detail':7.}).outputs[1],3:.22},operation='SCALE').outputs[0]},operation='ADD').outputs[0],'Scale':4.2},feature='DISTANCE_TO_EDGE').outputs[0],.0,.022);ct=n.mt('MAXIMUM',ct,n.ara(n.gur(1.7,3),.44,.56));c=n.mix(ct,(.035,.02,.012),c);tz=n.mt('MULTIPLY',n.ara(n.mt('ADD',n('SeparateXYZ',{0:n.dun()}).outputs[2],n.mt('MULTIPLY',n.gur(4.5,8),.75)),.72,.45),toz);c=n.mix(tz,c,n.mix(n.gur(9,8),(.30,.19,.12),(.52,.36,.25)));kc=n.mix(n.ara(gz,.1,.5),(.09,.05,.028),(.60,.49,.36));iy=n('Value');n.iy=iy.outputs[0];ks=n.ara(n.gur(3.1,4),.3,.7,0,.55);il=n('MapRange',{0:n.mt('SUBTRACT',n.iy,ks),1:0.,2:.45,3:0.,4:1.}).outputs[0];kc=n.mix(il,kc,(.66,.55,.43))
+    h=n.mt('ADD',n.mt('MULTIPLY',lum,.5),n.mt('ADD',n.mt('MULTIPLY',n.gur(38,8),.5),n.mt('ADD',n.mt('MULTIPLY',n.gur(210,6),.22),n.mt('MULTIPLY',ct,.45))));hk=n.mt('MULTIPLY',n.ara(gz,.05,.45),n.mt('SUBTRACT',1.,n.mt('MULTIPLY',il,.93)));n.bag(Base_Color=n.mix(k,c,kc),Roughness=n.ara(g,.3,.7,.5,.82),Normal=n.kab(hk,n.mt('MULTIPLY',k,.9),.008,Normal=n.kab(h,.55,.008)));o=ag('fosil',d['v'],d['f'],[n.m]);oznitelik(o,'renk',d['r'],'FLOAT_VECTOR');oznitelik(o,'kirik',d['k']);return o,d,iy
 # --- çizim ---
 T0=[0.]
 def ciz(i,cik):

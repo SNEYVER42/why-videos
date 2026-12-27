@@ -32,7 +32,7 @@ jobs:
         with: {python-version: '3.13'}
       - working-directory: film
         run: |
-          bash kur.sh; mkdir -p bl; (python3 sahne.py ${{ matrix.i }} 50 28 2>&1 | grep -E 'KARE|YOK|rror|File|line |^    ' | tail -25 > "bl/$(echo ${{ matrix.i }} | cut -d' ' -f1).txt") || true; cat bl/*.txt
+          bash kur.sh; mkdir -p bl; (python3 sahne.py ${{ matrix.i }} 2>&1 | grep -E 'KARE|YOK|rror|File|line |^    ' | tail -25 > "bl/$(echo ${{ matrix.i }} | tr " /" "__").txt") || true; cat bl/*.txt
       - uses: actions/upload-artifact@v4
         with: {name: "d-${{ strategy.job-index }}", path: film/bl, retention-days: 3}
   topla:
