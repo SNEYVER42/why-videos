@@ -1,4 +1,6 @@
 tarama/glb/
 tarama/kare/
-tarama/*.json
+tarama/liste.json
+tarama/ph_*.json
+tarama/hk/
 __pycache__/
