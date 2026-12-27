@@ -1,0 +1,4 @@
+tarama/glb/
+tarama/kare/
+tarama/*.json
+__pycache__/

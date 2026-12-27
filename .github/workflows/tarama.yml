@@ -1,0 +1,22 @@
+name: tarama
+on: {push: {branches: [main], paths: ['tarama/*.py']}}
+permissions: {contents: write}
+jobs:
+  ara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - working-directory: tarama
+        run: |
+          for i in 1 2 3 4; do sudo timeout 90 sh -c 'apt-get update -qq && apt-get install -y -qq libxkbcommon0 libsm6 libice6 libxi6 libxrender1 libxfixes3 libxxf86vm1 libgl1 libegl1' >/dev/null && break; done
+          pip install -q bpy==5.3.1 numpy pillow
+          mkdir -p sonuc
+          python3 ara.py 2>&1 | tee sonuc/gunluk.txt
+          for p in 0 1 2 3; do (python3 goster.py $p/4 2>&1 | grep -E 'TAMAM|rror' > g$p.txt || true) & done; wait; cat g?.txt >> sonuc/gunluk.txt
+          python3 tablo.py 2>&1 | tee -a sonuc/gunluk.txt; cp ph_*.json sonuc/ || true
+      - if: always()
+        run: |
+          git config user.name why; git config user.email actions@github.com; git add tarama/sonuc; git commit -qm "Model taraması"; git pull -q --rebase; git push -q
