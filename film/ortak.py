@@ -155,14 +155,39 @@ def damlamt():return duz('damla',(.85,.83,.78),.08,Transmission_Weight=.75,IOR=1
 def tortu(n,kutu,mt,tohum=1,r=(.0015,.006),ak=(.05,.02,.015)):
     R=np.random.RandomState(tohum);lo,hi=map(np.array,kutu);c=R.uniform(lo,hi,(n,3));f=R.uniform(0,6.28,(n,3));return tane('tortu',lambda t:c+np.array(ak)*t+.03*np.sin(f+t*.7),R.uniform(*r,n),mt)
 # --- dev kayman (Purussaurus): kara kayman taraması omurga boyunca yeniden dizilir ---
+def dismt():
+    n=N('dis');y=n.oz('boyun').outputs['Fac'];g=n('TexNoise',{'Vector':n('Mapping',{'Vector':n('UVMap').outputs[0],'Scale':(26,1.5,1)}).outputs[0],'Scale':1.,'Detail':5.}).outputs[0]
+    c=n.mix(n.ara(y,.10,.62),(.20,.145,.075),(.66,.58,.40));c=n.mix(n.ara(g,.45,.75,0,.5),c,(.27,.17,.08));c=n.mix(n.ara(y,.0,.07),(.05,.045,.028),c);return n.bag(Base_Color=c,Roughness=n.ara(g,.3,.7,.16,.36),Subsurface_Weight=.12,Subsurface_Scale=.01,Coat_Weight=.4,Coat_Roughness=.06,Normal=n.kab(g,.35,.002))
+def disler(S,a,b,ust,alt,men,ns=12,nr=9):
+    """Çene kenarına oturan iri, konik, geriye kıvrık dişler; tarama uzayında (S,a,b) kurulur, çeneyle birlikte döner."""
+    hs,hb=men;r=np.random.RandomState(4);V_=[[] for _ in range(6)];Fs=[];Us=[];k=0;UZ=[.62,.74,.86,1.0,.80,.58,.62,.80,.92,.88,.74,.64,.60,.55,.50,.46,.42]
+    for tur,w,u in(('ust',ust,-math.radians(23)*.98),('alt',alt,math.radians(4))): # u: kapalı ağza döndürme
+        ca,sa=math.cos(u),math.sin(u);x,y=S-hs,b-hb;X=x*ca+y*sa;Y=-x*sa+y*ca;m=(w>.97)&(x<0);X,Y,A_=X[m],Y[m],a[m];x0=X.min();yon_=-1 if tur=='ust' else 1
+        for yan in(-1,1):
+            for i,z in enumerate(UZ):
+                xs=x0*(1-.045-.79*(i/16)**1.0)+r.normal(0,.6);q=(np.abs(X-xs)<2.6)&(A_*yan>0)
+                if q.sum()<8 or i>(12 if tur=='alt' else 13):continue
+                e=A_[q]*yan;h=Y[q]*yon_;j=np.argmax(e*.62+h*.78);yer=np.array([xs,yan*(e[j]-(3.3 if tur=='ust' else 4.0)),yon_*(h[j]-1.0)])
+                bo=12.4*z*(1 if tur=='ust' else .92)*r.uniform(.93,1.05);yr=bo*.235;t=np.linspace(-.28,1,nr);p=np.linspace(0,2*PI,ns,endpoint=False);T,P=np.meshgrid(t,p,indexing='ij')
+                R=yr*np.where(T<0,np.sqrt(np.clip(1-(T/.285)**2,0,1)),(1-np.clip(T,0,1)**1.55)**.86)+.02;egik=.17*np.clip(T,0,1)**2*bo;dx=R*np.cos(P)*1.08+egik+T*bo*r.normal(-.05,.05);dy=R*np.sin(P)*.92+yan*(.10*T*bo-.13*np.clip(T,0,1)**2*bo)*(1 if tur=='ust' else .4);dz=yon_*T*bo
+                G=np.stack([yer[0]+dx,yer[1]+dy,yer[2]+dz],-1).reshape(-1,3);xx=G[:,0]*ca-G[:,2]*sa+hs;yy=G[:,0]*sa+G[:,2]*ca+hb;n=len(G)
+                for l,v in zip(V_,(xx,G[:,1],yy,np.full(n,float(tur=='ust')),np.full(n,float(tur=='alt')),T.ravel().clip(0,1))):l.append(v)
+                c=np.arange(ns);d_=(c+1)%ns
+                for y_ in range(nr-1):
+                    A,B,C,D=y_*ns+c,y_*ns+d_,(y_+1)*ns+d_,(y_+1)*ns+c;f=np.r_[np.c_[A,B,C],np.c_[A,C,D]]
+                    if yon_>0:pass
+                    else:f=f[:,::-1]
+                    Fs.append(f+k);Us.append(np.stack([(f%ns)/ns,(f//ns)/nr],-1))
+                k+=n
+    return tuple(np.concatenate(v).astype(np.float32) for v in V_[:5])+(np.concatenate(Fs),np.concatenate(Us).astype(np.float32),np.concatenate(V_[5]))
 class Kayman:
     def __init__(s,boy=10.,bas=1.24,ad='kayman'):
         d=np.load(V('kayman.npz'));v,P=d['v'],d['P'];n=len(v);ix=np.empty(n,np.int32);p2=(P*P).sum(1)
         for i in range(0,n,30000):q=v[i:i+30000];ix[i:i+30000]=np.argmin(p2[None]-2*q@P.T,1)
         T=np.gradient(P,axis=0);T/=np.linalg.norm(T,axis=1)[:,None];Nn=np.c_[-T[:,1],T[:,0],0*T[:,0]];Nn/=np.linalg.norm(Nn,axis=1)[:,None];B=np.cross(T,Nn);A=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];q=v-P[ix];S=A[ix]+(q*T[ix]).sum(1);a=(q*Nn[ix]).sum(1);b=(q*B[ix]).sum(1);L=A[-1]
         hm=d['men'];i=np.argmin(np.abs(P[:,0]-hm[0]));s.men=(A[i],hm[2]-P[i,2]);k=boy/L;w=np.linspace(-.05*L,1.05*L,3000);kat=1+(bas-1)*ss(.30*L,.17*L,w);I=np.r_[0,np.cumsum((kat[1:]+kat[:-1])/2*np.diff(w))];I-=np.interp(0,w,I);s.kat=lambda x:np.interp(x,w,kat)
-        s.S,s.a,s.b,s.ust,s.alt,s.k,s.L=S,a,b,d['ust'],d['alt'],k,L;s.IS=lambda x:np.interp(x,w,I)*k;s.LS=s.IS(L)
-        s.o=ag(ad,v,d['f'],[s.mt(j) for j in range(d['m'].max()+1)],d['u'],d['m']);h=S<.1*L;s.tepe=float((s.poz()[h,2]).max())
+        s.disler=disler(S,a,b,d['ust'],d['alt'],s.men);S,a,b,ust_,alt_,F_,U_,M_=(np.concatenate([x,y]) for x,y in zip((S,a,b,d['ust'],d['alt'],d['f'],d['u'],d['m']),(*s.disler[:5],s.disler[5]+len(S),s.disler[6],np.full(len(s.disler[5]),d['m'].max()+1))));s.S,s.a,s.b,s.ust,s.alt,s.k,s.L=S,a,b,ust_,alt_,k,L;s.IS=lambda x:np.interp(x,w,I)*k;s.LS=s.IS(L)
+        s.o=ag(ad,v if len(v)==len(S) else s.poz(),F_.astype(np.int32),[s.mt(j) for j in range(d['m'].max()+1)]+[dismt()],U_,M_.astype(np.int32));h=S<.1*L;bn=np.zeros(len(S));bn[-len(s.disler[7]):]=s.disler[7];oznitelik(s.o,'boyun',bn);s.tepe=float((s.poz()[h,2]).max())
     def mt(s,j):
         n=N(f'kayman{j}');c=n.res(f'kayman{j}.png');g=n.gur(1.6,6);c=n.mix(1.,n('HueSaturation',{'Color':c,'Saturation':.78,'Value':.50}).outputs[0],n.mix(n.ara(g,.35,.68),(.62,.66,.52),(1.,.97,.86)),blend_type='MULTIPLY');return n.bag(Base_Color=c,Roughness=n.ara(n.gur(14,5),.3,.7,.2,.48),Coat_Weight=.22,Coat_Roughness=.14,Normal=n.kab(n.gur(55,6),.3,.012))
     def poz(s,agiz=0.,dal=.0,faz=0.,lam=.9,don=0.,bas=0.,kuy=0.): # agiz 0 kapalı, 1 taramadaki kadar açık; dal: kuyruk salınımı (m)
@@ -183,7 +208,7 @@ class Kaplumbaga:
     def poz(s,f): # f: döngü sayısı (kesintisiz)
         u=(f%1)*s.n;i=int(u)%s.n;return s.K[i]*(1-(u-int(u)))+s.K[(i+1)%s.n]*(u-int(u))
 def kabukfosil(toz=0.):
-    d=np.load(V('kabuk.npz'));n=N('fosil');r=n.oz('renk').outputs['Vector'];k=n.oz('kirik').outputs['Fac'];lum=n('RGBToBW',{0:r}).outputs[0];g=n.gur(2.3,8);c=n.mix(n.ara(n.mt('ADD',lum,n.mt('MULTIPLY',g,.35)),.2,.75),(.10,.058,.03),(.44,.31,.19));c=n.mix(n.ara(n.gur(5,9),.52,.7),c,(.52,.44,.34));bz=n('VectorMath',{0:n.obj(),1:n('VectorMath',{0:n('TexNoise',{'Vector':n.obj(),'Scale':55.,'Detail':3.}).outputs[1],3:.016},operation='SCALE').outputs[0]},operation='ADD').outputs[0];gz=n.mt('ADD',n('TexVoronoi',{'Vector':bz,'Scale':185.}).outputs[0],n.mt('MULTIPLY',n.mt('SUBTRACT',n.gur(40,4),.5),1.5));ct=n.ara(n('TexVoronoi',{'Vector':n('VectorMath',{0:n.obj(),1:n('VectorMath',{0:n('TexNoise',{'Vector':n.obj(),'Scale':5.,'Detail':7.}).outputs[1],3:.22},operation='SCALE').outputs[0]},operation='ADD').outputs[0],'Scale':4.2},feature='DISTANCE_TO_EDGE').outputs[0],.0,.022);ct=n.mt('MAXIMUM',ct,n.ara(n.gur(1.7,3),.44,.56));c=n.mix(ct,(.035,.02,.012),c);c=n.mix(1.,c,(1-.45*toz,1-.42*toz,1-.40*toz),blend_type='MULTIPLY');tz=n.mt('MULTIPLY',n.ara(n.mt('ADD',n('SeparateXYZ',{0:n.dun()}).outputs[2],n.mt('MULTIPLY',n.gur(4.5,8),.75)),.72,.45),toz);c=n.mix(tz,c,n.mix(n.gur(9,8),(.30,.19,.12),(.52,.36,.25)));kc=n.mix(n.ara(gz,.1,.5),(.09,.05,.028),(.60,.49,.36));iy=n('Value');n.iy=iy.outputs[0];ks=n.ara(n.gur(3.1,4),.3,.7,0,.55);il=n('MapRange',{0:n.mt('SUBTRACT',n.iy,ks),1:0.,2:.45,3:0.,4:1.}).outputs[0];kc=n.mix(il,kc,(.66,.55,.43))
+    d=np.load(V('kabuk.npz'));n=N('fosil');r=n.oz('renk').outputs['Vector'];k=n.oz('kirik').outputs['Fac'];lum=n('RGBToBW',{0:r}).outputs[0];g=n.gur(2.3,8);c=n.mix(n.ara(n.mt('ADD',lum,n.mt('MULTIPLY',g,.35)),.2,.75),(.10,.058,.03),(.44,.31,.19));c=n.mix(n.ara(n.gur(5,9),.52,.7),c,(.52,.44,.34));bz=n('VectorMath',{0:n.obj(),1:n('VectorMath',{0:n('TexNoise',{'Vector':n.obj(),'Scale':55.,'Detail':3.}).outputs[1],3:.016},operation='SCALE').outputs[0]},operation='ADD').outputs[0];gz=n.mt('ADD',n('TexVoronoi',{'Vector':bz,'Scale':185.}).outputs[0],n.mt('MULTIPLY',n.mt('SUBTRACT',n.gur(40,4),.5),1.5));ct=n.ara(n('TexVoronoi',{'Vector':n('VectorMath',{0:n.obj(),1:n('VectorMath',{0:n('TexNoise',{'Vector':n.obj(),'Scale':5.,'Detail':7.}).outputs[1],3:.22},operation='SCALE').outputs[0]},operation='ADD').outputs[0],'Scale':4.2},feature='DISTANCE_TO_EDGE').outputs[0],.0,.022);ct=n.mt('MAXIMUM',ct,n.ara(n.gur(1.7,3),.44,.56));c=n.mix(ct,(.035,.02,.012),c);c=n.mix(1.,c,(1-.52*toz,1-.42*toz,1-.42*toz),blend_type='MULTIPLY');tz=n.mt('MULTIPLY',n.ara(n.mt('ADD',n('SeparateXYZ',{0:n.dun()}).outputs[2],n.mt('MULTIPLY',n.gur(4.5,8),.75)),.72,.45),toz);c=n.mix(tz,c,n.mix(n.gur(9,8),(.30,.19,.12),(.52,.36,.25)));kc=n.mix(n.ara(gz,.1,.5),(.09,.05,.028),(.60,.49,.36));iy=n('Value');n.iy=iy.outputs[0];ks=n.ara(n.gur(3.1,4),.3,.7,0,.55);il=n('MapRange',{0:n.mt('SUBTRACT',n.iy,ks),1:0.,2:.45,3:0.,4:1.}).outputs[0];kc=n.mix(il,kc,(.66,.55,.43))
     h=n.mt('ADD',n.mt('MULTIPLY',lum,.5),n.mt('ADD',n.mt('MULTIPLY',n.gur(38,8),.5),n.mt('ADD',n.mt('MULTIPLY',n.gur(210,6),.22),n.mt('MULTIPLY',ct,.45))));hk=n.mt('MULTIPLY',n.ara(gz,.05,.45),n.mt('SUBTRACT',1.,n.mt('MULTIPLY',il,.93)));n.bag(Base_Color=n.mix(k,c,kc),Roughness=n.ara(g,.3,.7,.5,.82),Normal=n.kab(hk,n.mt('MULTIPLY',k,.9),.008,Normal=n.kab(h,.55,.008)));o=ag('fosil',d['v'],d['f'],[n.m]);oznitelik(o,'renk',d['r'],'FLOAT_VECTOR');oznitelik(o,'kirik',d['k']);return o,d,iy
 # --- çizim ---
 T0=[0.]
