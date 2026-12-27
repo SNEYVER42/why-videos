@@ -1,108 +1,76 @@
-== bl/bosluk_k.txt
-00:00.345  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE hareket bosluk fosil en hızlı 0.000 m (kare 0), en sert 0.000 (kare 1), ortanca 0.000
-KARE hareket bosluk kayman en hızlı 0.218 m (kare 114), en sert 0.132 (kare 115), ortanca 0.002
+== bl/bosluk_4.4_50_24.txt
+00:00.299  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 105 82.9
 
-== bl/boy_4,7.6_50_28.txt
-00:00.406  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 96 41.8
-KARE 182 43.9
+== bl/boy_6.5_50_24.txt
+00:00.323  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 156 34.9
 
-== bl/boy_5_75_32.txt
-00:00.493  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 120 118.2
+== bl/buluntu_3_50_24.txt
+00:00.315  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 72 35.6
 
-== bl/boy_k.txt
-00:00.414  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE hareket boy kaplumbaga en hızlı 0.131 m (kare 64), en sert 0.069 (kare 7), ortanca 0.025
-KARE hareket boy kayman en hızlı 0.110 m (kare 132), en sert 0.008 (kare 135), ortanca 0.007
-KARE değen kareler boy [(0, 0), (6, 0), (12, 0), (18, 0), (24, 0), (30, 0), (36, 0), (42, 0), (48, 0), (54, 0), (60, 0), (66, 0), (72, 0), (78, 0), (84, 0), (90, 0), (96, 0), (102, 0), (108, 0), (114, 0), (120, 0), (126, 0), (132, 0), (138, 0), (144, 0), (150, 0), (156, 0), (162, 0), (168, 0), (174, 0), (180, 0), (186, 0)]
+== bl/dis_4_50_24.txt
+00:00.416  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 96 36.2
 
-== bl/buluntu_1,5.5_50_28.txt
-00:00.453  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 24 62.9
-KARE 132 66.5
+== bl/dis_5_100_22.txt
+00:00.347  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 120 103.3
 
-== bl/dis_.5,3,5.6_50_28.txt
-00:00.402  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 12 31.6
-KARE 72 34.6
-KARE 134 35.6
+== bl/fil2_1.2,3.3_50_24.txt
+00:00.455  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 28 47.0
+KARE 79 63.7
 
-== bl/fil1_1.5_50_28.txt
-00:00.338  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 36 34.3
+== bl/kabuk_4_50_24.txt
+00:00.367  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 96 36.3
 
-== bl/fil1_k.txt
-00:00.333  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE hareket fil1 fil en hızlı 0.029 m (kare 47), en sert 0.005 (kare 38), ortanca 0.001
-
-== bl/fil2_1,3.2_50_28.txt
-00:00.406  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 24 48.4
-KARE 76 65.2
-
-== bl/iyilesme_1,5.5_50_28.txt
-00:00.395  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 24 94.5
-KARE 132 81.1
-
-== bl/kabuk_2,9_50_28.txt
-00:00.419  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 48 46.7
-KARE 216 56.1
-
-== bl/kacis_.5,1.5,6_50_28.txt
-00:00.354  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 12 38.3
-KARE 36 37.2
-KARE 144 39.7
+== bl/kacis_1,3.5,7_50_24.txt
+00:00.432  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 47.8
+KARE 84 44.2
+KARE 168 44.9
 
 == bl/kacis_k.txt
-00:00.296  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE hareket kacis kaplumbaga en hızlı 0.339 m (kare 37), en sert 0.365 (kare 20), ortanca 0.068
+00:00.292  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE hareket kacis kaplumbaga en hızlı 0.313 m (kare 37), en sert 0.310 (kare 20), ortanca 0.049
 KARE hareket kacis kayman en hızlı 0.280 m (kare 26), en sert 0.134 (kare 26), ortanca 0.003
 KARE değen kareler kacis [(0, 0), (6, 0), (12, 0), (18, 0), (24, 0), (30, 0), (36, 0), (42, 0), (48, 0), (54, 0), (60, 0), (66, 0), (72, 0), (78, 0), (84, 0), (90, 0), (96, 0), (102, 0), (108, 0), (114, 0), (120, 0), (126, 0), (132, 0), (138, 0), (144, 0), (150, 0), (156, 0), (162, 0), (168, 0), (174, 0)]
 
-== bl/kemik_0.1,5.8_50_28.txt
-00:00.343  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 2 24.7
-KARE 139 29.1
+== bl/kemik_3,5.8_50_24.txt
+00:00.419  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 72 30.2
+KARE 139 33.4
 
-== bl/kiyi_1.5,7.8_50_28.txt
-00:00.331  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 36 40.7
-KARE 187 51.6
+== bl/kiyi_.5,4,7.8_50_24.txt
+00:00.413  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 12 40.3
+KARE 96 37.7
+KARE 187 36.6
 
 == bl/kiyi_k.txt
-00:00.415  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE hareket kiyi kaplumbaga en hızlı 0.067 m (kare 109), en sert 0.036 (kare 12), ortanca 0.009
+00:00.413  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE hareket kiyi kaplumbaga en hızlı 0.050 m (kare 60), en sert 0.018 (kare 68), ortanca 0.006
 KARE hareket kiyi kayman en hızlı 0.015 m (kare 136), en sert 0.002 (kare 96), ortanca 0.000
 KARE değen kareler kiyi [(0, 0), (6, 0), (12, 0), (18, 0), (24, 0), (30, 0), (36, 0), (42, 0), (48, 0), (54, 0), (60, 0), (66, 0), (72, 0), (78, 0), (84, 0), (90, 0), (96, 0), (102, 0), (108, 0), (114, 0), (120, 0), (126, 0), (132, 0), (138, 0), (144, 0), (150, 0), (156, 0), (162, 0), (168, 0), (174, 0), (180, 0), (186, 0), (192, 0), (198, 0), (204, 0), (210, 0)]
 
-== bl/saldiri_1.5,2.3,2.6,3.4_50_28.txt
-00:00.278  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 36 28.3
-KARE 55 29.2
-KARE 62 30.8
-KARE 81 29.6
-
-== bl/saldiri_2.45_100_32.txt
-00:00.356  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 58 166.6
+== bl/saldiri_2.5,2.9,3.8,5_50_24.txt
+00:00.350  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 60 39.6
+KARE 69 37.5
+KARE 91 34.3
+KARE 120 31.6
 
 == bl/saldiri_k.txt
-00:00.424  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE hareket saldiri kaplumbaga en hızlı 0.129 m (kare 80), en sert 0.039 (kare 68), ortanca 0.010
+00:00.378  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE hareket saldiri kaplumbaga en hızlı 0.088 m (kare 97), en sert 0.020 (kare 63), ortanca 0.006
 KARE hareket saldiri kayman en hızlı 0.462 m (kare 52), en sert 0.236 (kare 62), ortanca 0.003
-KARE değen kareler saldiri [(0, 0), (6, 0), (12, 0), (18, 0), (24, 0), (30, 0), (36, 0), (42, 0), (48, 0), (54, 0), (60, 0), (66, 586), (72, 320), (78, 1081), (84, 1047), (90, 1116), (96, 1065), (102, 1008), (108, 970), (114, 553), (120, 595), (126, 639)]
+KARE değen kareler saldiri [(0, 0), (6, 0), (12, 0), (18, 0), (24, 0), (30, 0), (36, 0), (42, 0), (48, 0), (54, 0), (60, 0), (66, 802), (72, 715), (78, 1128), (84, 1329), (90, 1294), (96, 1245), (102, 1235), (108, 1254), (114, 778), (120, 747), (126, 704)]
 
-== bl/son_1.5,6_50_28.txt
-00:00.325  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 36 40.2
-KARE 144 33.3
-
-== bl/su_1,6.8_50_28.txt
-00:00.413  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 24 125.0
-KARE 163 123.7
+== bl/son_1,4,7_50_24.txt
+00:00.425  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 51.5
+KARE 96 44.7
+KARE 168 37.3
