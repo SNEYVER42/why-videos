@@ -1,0 +1,14 @@
+name: varlik
+on: {push: {branches: [main], paths: ['.github/workflows/varlik.yml']}}
+permissions: {contents: write}
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: film/varlik, key: "varlik-${{ hashFiles('film/hazirla.py','film/kimlik.json') }}", fail-on-cache-miss: true}
+      - working-directory: film/varlik
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          ls -la | head -40; gh release create varlik kayman.npz kayman*.png fil.npz fil*.png --title "Hazırlanmış modeller" --notes "Kaynaklar: KAYNAKLAR.md"
