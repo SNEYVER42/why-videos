@@ -24,7 +24,7 @@ for ad,sn in SURE.items():
     if ad in GIT:q=round(GIT[ad]*24);v+=f',fade=out:{n-q}:{q}'
     a=['ffmpeg','-y','-loglevel','error','-framerate','24','-i',f'sira/{ad}/%04d.jpg']
     if ad in YAZI:
-        m,b,c=YAZI[ad];yazi(ad,m);a+=['-loop','1','-framerate','24','-t',str(sn),'-i',f'cikti/{ad}.png'];v=f'[0]{v}[a];[1]format=rgba,fade=in:st={b}:d=.5:alpha=1,fade=out:st={c-.4}:d=.4:alpha=1[b];[a][b]overlay=shortest=1'
+        m,b,c=YAZI[ad];yazi(ad,m);a+=['-loop','1','-framerate','24','-t',str(sn),'-i',f'cikti/{ad}.png'];v=f'[0]{v}[a];[1]format=rgba,fade=in:st={b}:d=0.5:alpha=1,fade=out:st={c-.4}:d=0.4:alpha=1[b];[a][b]overlay=shortest=1'
     v+=',noise=alls=5:allf=t,scale=out_range=tv:out_color_matrix=bt709,format=yuv420p'
     subprocess.run(a+['-filter_complex',v,'-frames:v',str(n),'-c:v','libx264','-crf','18','-preset','slow','-maxrate','45M','-bufsize','90M','-r','24','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',f'cikti/{ad}.mp4'],check=True);S.append(ad)
 open('cikti/l.txt','w').write(''.join(f"file '{a}.mp4'\n" for a in S));subprocess.run('ffmpeg -y -loglevel error -f concat -safe 0 -i cikti/l.txt -c copy -movflags +faststart cikti/library_of_why_01_scenes.mp4 && ffmpeg -y -loglevel error -i cikti/library_of_why_01_scenes.mp4 -vf scale=1280:-2 -crf 23 -preset medium -c:v libx264 cikti/onizleme.mp4 && ffmpeg -y -loglevel error -i cikti/onizleme.mp4 -vf "fps=1/2,scale=384:-2,tile=6x9" -frames:v 1 cikti/kareler.jpg && ls -la cikti && ffprobe -v error -show_entries stream=width,height,avg_frame_rate,pix_fmt,color_space -show_entries format=duration,size -of compact cikti/library_of_why_01_scenes.mp4',shell=True,check=True)

@@ -1,0 +1,17 @@
+name: birlestir
+on: {push: {branches: [main], paths: ['film/birlestir.txt']}}
+permissions: {contents: write, actions: read}
+jobs:
+  birlestir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: echo "r=$(cat film/birlestir.txt)" >> $GITHUB_OUTPUT
+      - uses: actions/download-artifact@v4
+        with: {pattern: "f-*", path: film/bl, merge-multiple: true, run-id: "${{ steps.r.outputs.r }}", github-token: "${{ github.token }}"}
+      - working-directory: film
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null); pip install -q pillow; set -o pipefail; python3 birlestir.py 2>&1 | tee rapor.txt
+          gh release delete bolum-1 -y --cleanup-tag || true; gh release create bolum-1 cikti/*.mp4 cikti/kareler.jpg rapor.txt --title "Bölüm 1 sahneleri" --notes "The Bite That Took 13 Million Years to Solve"
