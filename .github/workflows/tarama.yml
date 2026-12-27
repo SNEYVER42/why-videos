@@ -13,8 +13,7 @@ jobs:
         run: |
           for i in 1 2 3 4; do sudo timeout 90 sh -c 'apt-get update -qq && apt-get install -y -qq libxkbcommon0 libsm6 libice6 libxi6 libxrender1 libxfixes3 libxxf86vm1 libgl1 libegl1' >/dev/null && break; done
           pip install -q bpy==5.3.1 numpy pillow; mkdir -p sonuc
-          python3 hdri.py 2>&1 | tail -3 > sonuc/gunluk.txt
-          for h in timsah boyali fil filyuru fil35; do python3 hareket.py $h 2>&1 | grep -E 'TAMAM|rror|line' >> sonuc/gunluk.txt || true; done
+          (python3 yakin.py 2>&1 | grep -E 'TAMAM|rror|line' > sonuc/gunluk.txt) || true
           python3 ara.py 2>&1 | tee -a sonuc/gunluk.txt
           for p in 0 1 2 3; do (python3 goster.py $p/4 2>&1 | grep -E 'rror' > g$p.txt || true) & done; wait; cat g?.txt >> sonuc/gunluk.txt
           python3 tablo.py 2>&1 | tee -a sonuc/gunluk.txt

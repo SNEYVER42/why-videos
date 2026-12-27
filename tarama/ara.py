@@ -2,9 +2,7 @@
 import gzip,json,re,urllib.request as U,os,sys,math
 from concurrent.futures import ThreadPoolExecutor as TP
 K='https://huggingface.co/datasets/allenai/objaverse/resolve/main/'
-GR={'kabuk':(r'turtle shell|tortoise shell|carapace|fossil (turtle|tortoise)|turtle fossil',8),
-    'kemik':(r'\\b(tibia|femur|humerus|sloth|megatherium|ground sloth|glyptodon)\\b',10),
-    'dalgic':(r'scuba|\\bdiver\\b|freediv',8)}
+GR={'kemik':(r'tibia|femur|humerus|ground sloth|megatherium|glyptodon|bison bone|metacarp',10)}
 YOK=r'ninja|lego|toy|origami|cartoon|low.?poly|lowpoly|voxel|minecraft|chibi|cute|statue|sculpt|figur|carv|pot\b|vase|ring|necklace|logo|print|puzzle|stl|bank|slide|plush|robot|mask|head\b|tmnt|pokemon|squirtle|sword|bag|boot|shoe|tank|elephant seal|trunk only'
 def al(u,n=4):
     for i in range(n):
