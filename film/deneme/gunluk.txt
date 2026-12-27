@@ -1,0 +1,70 @@
+== bl/bosluk.txt
+00:00.309  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 48 67.0
+KARE 103 64.9
+
+== bl/boy.txt
+00:00.366  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 60 162.6
+KARE 120 171.4
+
+== bl/buluntu.txt
+00:00.414  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 54.5
+KARE 132 53.5
+
+== bl/dis.txt
+00:00.415  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 52.8
+KARE 120 48.8
+
+== bl/fil1.txt
+00:00.308  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 36 18.8
+KARE 76 19.7
+
+== bl/fil2.txt
+00:00.395  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 19 31.1
+KARE 72 35.0
+
+== bl/iyilesme.txt
+00:00.301  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 30.1
+KARE 132 25.9
+
+== bl/kabuk.txt
+00:00.417  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 37.0
+KARE 204 47.3
+
+== bl/kacis.txt
+00:00.335  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 14 178.5
+KARE 108 186.9
+
+== bl/kemik.txt
+00:00.346  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 48 29.0
+KARE 132 27.4
+
+== bl/kiyi.txt
+00:00.419  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 36 121.4
+KARE 180 114.2
+
+== bl/saldiri.txt
+00:00.411  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 86.8
+KARE 58 86.7
+KARE 74 87.4
+
+== bl/son.txt
+00:00.423  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 48 119.1
+KARE 144 106.4
+
+== bl/su.txt
+00:00.357  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 102.7
+KARE 163 95.0
