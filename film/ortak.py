@@ -157,8 +157,8 @@ def tortu(n,kutu,mt,tohum=1,r=(.0015,.006),ak=(.05,.02,.015)):
 # --- dev kayman (Purussaurus): kara kayman taraması omurga boyunca yeniden dizilir ---
 def dismt():
     n=N('dis');y=n.oz('boyun').outputs['Fac'];g=n('TexNoise',{'Vector':n('Mapping',{'Vector':n('UVMap').outputs[0],'Scale':(26,1.5,1)}).outputs[0],'Scale':1.,'Detail':5.}).outputs[0]
-    c=n.mix(n.ara(y,.10,.62),(.20,.145,.075),(.66,.58,.40));c=n.mix(n.ara(g,.45,.75,0,.5),c,(.27,.17,.08));c=n.mix(n.ara(y,.0,.07),(.05,.045,.028),c);return n.bag(Base_Color=c,Roughness=n.ara(g,.3,.7,.16,.36),Subsurface_Weight=.12,Subsurface_Scale=.01,Coat_Weight=.4,Coat_Roughness=.06,Normal=n.kab(g,.35,.002))
-def disler(S,a,b,ust,alt,men,ns=12,nr=9):
+    c=n.mix(n.ara(y,.10,.62),(.20,.145,.075),(.66,.58,.40));c=n.mix(n.ara(g,.45,.75,0,.5),c,(.27,.17,.08));c=n.mix(n.ara(y,.075,.10),(.16,.145,.085),c);return n.bag(Base_Color=c,Roughness=n.ara(g,.3,.7,.16,.36),Subsurface_Weight=.12,Subsurface_Scale=.01,Coat_Weight=.4,Coat_Roughness=.06,Normal=n.kab(g,.35,.002))
+def disler(S,a,b,ust,alt,men,ns=16,nr=14):
     """Çene kenarına oturan iri, konik, geriye kıvrık dişler; tarama uzayında (S,a,b) kurulur, çeneyle birlikte döner."""
     hs,hb=men;r=np.random.RandomState(4);V_=[[] for _ in range(6)];Fs=[];Us=[];k=0;UZ=[.62,.74,.86,1.0,.80,.58,.62,.80,.92,.88,.74,.64,.60,.55,.50,.46,.42]
     for tur,w,u in(('ust',ust,-math.radians(23)*.98),('alt',alt,math.radians(4))): # u: kapalı ağza döndürme
@@ -167,9 +167,9 @@ def disler(S,a,b,ust,alt,men,ns=12,nr=9):
             for i,z in enumerate(UZ):
                 xs=x0*(1-.045-.79*(i/16)**1.0)+r.normal(0,.6);q=(np.abs(X-xs)<2.6)&(A_*yan>0)
                 if q.sum()<8 or i>(12 if tur=='alt' else 13):continue
-                e=A_[q]*yan;h=Y[q]*yon_;j=np.argmax(e*.62+h*.78);yer=np.array([xs,yan*(e[j]-(3.3 if tur=='ust' else 4.0)),yon_*(h[j]-1.0)])
-                bo=12.4*z*(1 if tur=='ust' else .92)*r.uniform(.93,1.05);yr=bo*.235;t=np.linspace(-.28,1,nr);p=np.linspace(0,2*PI,ns,endpoint=False);T,P=np.meshgrid(t,p,indexing='ij')
-                R=yr*np.where(T<0,np.sqrt(np.clip(1-(T/.285)**2,0,1)),(1-np.clip(T,0,1)**1.55)**.86)+.02;egik=.17*np.clip(T,0,1)**2*bo;dx=R*np.cos(P)*1.08+egik+T*bo*r.normal(-.05,.05);dy=R*np.sin(P)*.92+yan*(.10*T*bo-.13*np.clip(T,0,1)**2*bo)*(1 if tur=='ust' else .4);dz=yon_*T*bo
+                e=A_[q]*yan;h=Y[q]*yon_;j=np.argmax(e*.62+h*.78);e0=e[j]-(3.3 if tur=='ust' else 4.0);yk=(np.abs(e-e0)<2.2)&(h>h[j]-6);yh=np.median(h[yk]) if yk.sum()>3 else h[j]-1.;yer=np.array([xs,yan*e0,yon_*(min(yh,h[j])-.6)])
+                bo=12.4*z*(1 if tur=='ust' else .92)*r.uniform(.93,1.05);yr=bo*.235;t=np.r_[-.17,-.10,-.04,.03,.09,np.linspace(.13,1,nr-5)];p=np.linspace(0,2*PI,ns,endpoint=False);T,P=np.meshgrid(t,p,indexing='ij')
+                R=yr*np.where(T<.10,np.interp(T,[-.17,-.10,-.04,.03,.09],[.55,1.12,1.24,1.16,1.0]),(1-np.clip(T,0,1)**1.55)**.86)+.02;egik=.17*np.clip(T,0,1)**2*bo;dx=R*np.cos(P)*1.08+egik+T*bo*r.normal(-.05,.05);dy=R*np.sin(P)*.92+yan*(.10*T*bo-.13*np.clip(T,0,1)**2*bo)*(1 if tur=='ust' else .4);dz=yon_*T*bo
                 G=np.stack([yer[0]+dx,yer[1]+dy,yer[2]+dz],-1).reshape(-1,3);xx=G[:,0]*ca-G[:,2]*sa+hs;yy=G[:,0]*sa+G[:,2]*ca+hb;n=len(G)
                 for l,v in zip(V_,(xx,G[:,1],yy,np.full(n,float(tur=='ust')),np.full(n,float(tur=='alt')),T.ravel().clip(0,1))):l.append(v)
                 c=np.arange(ns);d_=(c+1)%ns
