@@ -1,7 +1,7 @@
 # python3 sahne.py <sahne> <kare,kare | parça/toplam> [ölçek%] [örnek] → bl/<sahne>/0000.png
 import sys
 from ortak import *
-SURE=dict(kemik=6.5,kurban=8,su=8,pusu=5.5,patlama=5.5,harita1=8.5,kesit=10,kazi=7,izdis=6,batak=7,yedi=8,kurek=5.5,ince=5,yassi=5,kucuk=4.5,supheli=8,olcu=7,cene=6,genc=7.5,harita2=8,col=7,kusbacak=6,buluntu=6,kabuk=10,bosluk=5,kiyi=9,boy=8,dis=6,saldiri=5.5,fil1=4,fil2=3.5,kalca=6,iyilesme=6,kacis=7.5,son=9,daglar=9,kuru=6.5,gece=9.5) # sıra = kurgu sırası
+SURE=dict(kemik=6.5,kurban=8,su=8,pusu=5.5,patlama=5.5,harita1=8.5,kesit=10,kazi=7,izdis=6,batak=7,yedi=8,kurek=5.5,ince=5,yassi=5,kucuk=4.5,supheli=8,olcu=7,cene=6,genc=7.5,harita2=8,col=7,kusbacak=6,kus=6,kuspusu=6,buluntu=6,kabuk=10,bosluk=5,kiyi=9,boy=8,dis=6,saldiri=5.5,fil1=4,fil2=3.5,kalca=6,iyilesme=6,kacis=7.5,son=9,daglar=9,kuru=6.5,gece=9.5) # sıra = kurgu sırası
 def cam(P,H,mm,fs,T,oda=None): # tek yönlü, yumuşak kamera
     k=lambda t:t/T*.55+.45*float(ss(0,T,t));return lambda t:(tuple(lerp(P[0],P[1],k(t))),tuple(lerp(H[0],H[1],k(t))),mm,fs)+((oda(t),) if oda else ())
 def kcam(*a,**k): # kamera toprağın hep en az 30 cm üstünde
@@ -130,7 +130,7 @@ ONCE=[]
 F=dict(kemik=kemik,su=su_,buluntu=buluntu,kabuk=kabuk,bosluk=bosluk,kiyi=kiyi_,boy=boy,dis=dis,saldiri=saldiri,fil1=fil1,fil2=fil2,iyilesme=iyilesme,kacis=kacis,son=son)
 if __name__=='__main__':
     ad,kr=sys.argv[1:3];ol=int(sys.argv[3]) if len(sys.argv)>3 else 100;orn=int(sys.argv[4]) if len(sys.argv)>4 else 48;n=round(SURE[ad]*FPS);kur(ol,orn)
-    if ad not in F:import sahne2;import sahne3,sahne4;F.update(sahne2.F2);F.update(sahne4.F4);F.update(sahne3.F3);ONCE=sahne2.S.ONCE
+    if ad not in F:import sahne2;import sahne3,sahne4,sahne5;F.update(sahne5.F5);F.update(sahne2.F2);F.update(sahne4.F4);F.update(sahne3.F3);ONCE=sahne2.S.ONCE
     F[ad]();cik=f'bl/{ad}';os.makedirs(cik,exist_ok=True)
     if kr=='k':
         for t in(.3,SURE[ad]*.5,SURE[ad]-.3): # önü kapanıyor mu, kamera bir şeyin içinde mi
