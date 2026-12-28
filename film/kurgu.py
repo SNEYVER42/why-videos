@@ -2,23 +2,24 @@
 # Kullanım: python3 kurgu.py plan (yalnız denetim) | python3 kurgu.py
 import re,os,sys,glob,subprocess
 from concurrent.futures import ProcessPoolExecutor
-FPS=24;W,H=2560,1440;ON=.6;SON=549.4 # ON: konuşmadan önceki görüntü; zamanlar ses dosyasının saniyesi
+FPS=24;W,H=2560,1440;ON=3.6;SON=549.4 # ON: konuşmadan önceki görüntü; zamanlar ses dosyasının saniyesi
 ORTA=(.5,.5);CAMUR=(.48,.50)
 # başlangıç sn, görüntü, görüntünün kaçıncı saniyesinden, yakınlaştırma, yakınlaştırma merkezi
-K=[(-0.6, 'kemik', 0),(3.6, 'kemik_b', 0),(7.2, 'kurban', 0),(13.5, 'su', 0),(16.7, 'kurban_b', 0),(19.0, 'patlama', 0),(24.8, 'sayim', 0),(37.0, 'klip2', 0),(43.2, 'supheli', 0),
-(48.2, 'dis_b', 0),(52.0, 'boy_c', 2.5),(55.5, 'harita1', 0),(63.9, 'klip1', 0),(69.0, 'kazi', 1),(73.3, 'kurban_d', 0),(79.2, 'kemik_c', 0),(84.0, 'kemik_b', 3.6),(87.2, 'izdis_b', 0),
+A=lambda t,k,b,ad,b2,*e:(t,k,b) if os.path.exists(f'../flow/{k}.mp4') else (t,ad,b2,*e) # Flow klibi gelince o, yoksa 3D sahne
+K=[(-3.6, 'klip7', 0),(-0.2, 'kemik', .4),(3.6, 'kemik_b', 0),A(7.2, 'klip8', 0, 'kurban', 0),(13.5, 'batak_c', 0),*([(16.7, 'klip9', 0)] if os.path.exists('../flow/klip9.mp4') else [(16.7, 'kurban_b', 0),(19.0, 'patlama', 0)]),(24.8, 'sayim', 0),(37.0, 'klip2', 0),(43.2, 'supheli', 0),
+(48.2, 'dis_b', 0),A(51.6, 'klip17', 0, 'boy', 3.9),(55.5, 'harita1', 0),(63.9, 's03', 0),(66.4, 'klip1', 0),(69.0, 'kazi', 1),(73.3, 'kurban_d', 0),(79.2, 'kemik_c', 0),(84.0, 'kemik_b', 3.6),(87.2, 'izdis_b', 0),
 (90.4, 'kesit', 3.8),(96.5, 'batak', 0),(103.0, 'kiyi', 0),(110.2, 'batak_b', 0),(116.4, 'kazi_b', 0),(122.0, 'yedi', 0),(130.5, 'yedi_b', 0),(135.0, 'izdis', 1),(139.0, 'dis', 0),
 (143.0, 'supheli_b', 0),(146.1, 'sayim', 2),(152.6, 'kurek', 0),(158.2, 'batak_d', 0),(164.0, 'ince', 0),(167.6, 'yassi', 0),(172.6, 'yassi_b', 0),(177.2, 'kucuk', 0),(182.0, 'sayim', 4, 1.15, (0.48, 0.5)),
-(187.3, 'cene', 0),(190.8, 'genc', 2),(194.3, 'klip3', 0),(202.5, 'dis_c', 2.8),(205.7, 'cene_b', 0),(210.1, 's07', 0),(215.0, 'olcu', 0),(221.6, 'olcu_b', 4.5),(223.8, 'genc', 5.8),(225.5, 'kurban_b', 0),
-(229.8, 'su_b', 0),(233.3, 'su', 2.6, 1.2, (0.6, 0.5)),(241.4, 'kurban', 0, 1.2),(244.2, 'su', 6.2, 2.0, (0.6, 0.5)),(246.1, 'patlama', 0),(250.0, 'cene_b', 3.4),(252.6, 'kemik_d', 0),(257.3, 'izdis_b', 3),(260.9, 'su', 4.5, 1.3, (0.6, 0.5)),
-(263.1, 'kemik_e', 0),(268.5, 'kurban', 5),(271.2, 'batak_c', 0),(276.2, 's04', 0),(278.3, 'klip2', 2),(284.2, 'kemik_c', 4),(286.3, 'su_b', 3),(289.2, 'kazi_c', 0),(293.4, 's05', 0),
+(187.3, 'cene', 0),(190.8, 'genc', 2),(194.3, 'klip3', 0),(202.5, 'dis_c', 2.8),(205.7, 'cene_b', 0),(210.1, 's07', 0),(215.0, 'olcu', 0),(221.6, 'olcu_b', 4.5),(223.8, 'genc', 5.8),A(225.5, 'klip12', 0, 'kurban_b', 0),
+(229.8, 'batak_c', 2.4),*([(233.3, 'klip11', 0)] if os.path.exists('../flow/klip11.mp4') else [(233.3, 'batak_b', .5),(238.0, 'kucuk', 0, 1.4)]),A(241.4, 'klip12', 4.6, 'kurban', 0, 1.2),A(244.2, 'klip11', 8, 'kucuk', 2.6, 2.0),A(246.1, 'klip10', 0, 'patlama', 0),(250.0, 'cene_b', 3.4),(252.6, 'kemik_d', 0),(257.3, 'izdis_b', 3),A(260.9, 'klip11', 1, 'batak_d', 3.6),
+(263.1, 'kemik_e', 0),A(268.5, 'klip8', 5.2, 'kurban', 5),(271.2, 's04', 0),(278.3, 'klip2', 2),(284.2, 'kemik_c', 4),(286.3, 'kiyi_b', 3),(289.2, 'kazi_c', 0),(293.4, 's05', 0),
 (299.9, 'harita2', 2.4),(305.5, 'col', 0),(308.5, 'klip4', 0),(313.0, 'kus', 0),(316.6, 'kus_b', 0),(321.7, 'kusbacak', 0),(326.8, 'klip5', 0),(334.6, 'genc_b', 0),(341.4, 'kusbacak_b', 0),
-(344.2, 'kuspusu', 0),(349.8, 'kemik_b', 2),(352.6, 'kusbacak_b', 2.9),(355.7, 'genc_c', 0),(361.9, 'buluntu', 0),(367.0, 'kabuk', 1),(375.0, 'bosluk', 0),(378.0, 'saldiri', 0),(381.0, 'saldiri_b', 0),
+A(344.2, 'klip18', 0, 'kuspusu', 0),(349.8, 'kemik_b', 2),(352.6, 'kusbacak_b', 2.9),A(355.7, 'klip15', 0, 'genc', 0),(361.9, 'buluntu', 0),(367.0, 'kabuk', 1),(375.0, 'bosluk', 0),*([(378.0, 'klip13', 0)] if os.path.exists('../flow/klip13.mp4') else [(378.0, 'saldiri', 0),(381.0, 'saldiri_b', 0)]),
 (385.4, 'boy', 0),(392.5, 'cene', 2),(395.9, 'fil1', 0),(398.7, 'fil2', 0),(402.0, 'kiyi', 7.2),(403.8, 'kalca', 0),(411.9, 'kalca_b', 0),(416.2, 'iyilesme', 0),(422.0, 'kacis', 0),
-(424.5, 'kacis_b', 2),(427.6, 'sayim', 0),(434.2, 'yedi_c', 0),(438.2, 'supheli', 5),(441.2, 'kemik_d', 3),(444.2, 'sayim', 6.8, 1.25, (0.48, 0.5)),(447.4, 'yedinci', 0),(456.0, 'kiyi_b', 0),(460.9, 'pusu', 0),
-(465.2, 'yedinci', 5.5, 1.1, (0.48, 0.5)),(467.5, 'saldiri_c', 0),(472.5, 'kuru', 0),(476.5, 'daglar', 0),(481.5, 'daglar_c', 0),(484.4, 'klip6', 4.7),(487.9, 'kuru_b', 0),(490.4, 'saldiri', 2.4),(494.3, 'buluntu_b', 0),
-(497.6, 'daglar_b', 0),(503.0, 'kucuk_b', 0),(505.4, 'klip2', 6),(508.0, 'buluntu_c', 0),(510.4, 'patlama_b', 0),(515.2, 'dis_c', 0),(518.2, 'kurban_c', 0),(521.3, 'sayim', 2),(526.6, 'kucuk_b', 2.4),
-(531.8, 'klip7', 0),(535.6, 'gece', 3),(541.6, 'son', 2),(544.3, 'sayim', 0, 1.6, (0.48, 0.5))]
+A(424.5, 'klip14', 0, 'kacis_b', 2),(427.6, 'sayim', 0),(434.2, 'yedi_c', 0),(438.2, 'supheli', 5),(441.2, 'kemik_d', 3),(444.2, 'sayim', 6.8, 1.25, (0.48, 0.5)),(447.4, 'yedinci', 0),(456.0, 'kiyi_b', 0),A(460.9, 'klip10', 3.7, 'pusu', 0),
+(465.2, 'yedinci', 5.5, 1.1, (0.48, 0.5)),A(467.5, 'klip17', 3.4, 'saldiri_c', 0),A(472.5, 'klip16', 0, 'kuru', 0),(476.5, 'daglar', 0),(484.4, 'klip6', 4.7),(487.9, 'kuru', 4),(490.4, 'saldiri', 2.4),(494.3, 'buluntu_b', 0),
+(497.6, 'col_c', 0),(503.0, 'kucuk_b', 0),(505.4, 'klip2', 6),(508.0, 'buluntu_c', 0),(510.4, 'patlama_b', 0),(515.2, 'dis_c', 0),(518.2, 'kurban_c', 0),(521.3, 'sayim', 2),A(526.6, 'klip19', 0, 'kucuk_b', 2.4),
+(531.8, 'gece', 0),(541.6, 'son', 2),(544.3, 'sayim', 0, 1.6, (0.48, 0.5))]
 YAZI=[('NEAR IQUITOS, PERU',61.7,63.8),('13 MILLION YEARS DOWN',94.0,96.4),('7 KINDS OF CROCS. 1 SWAMP.',127.0,130.3),('ABOUT 13 FEET',219.4,221.5),('500 MILES NORTH: COLOMBIA',303.0,305.4),('ABOUT 2 FEET',372.4,374.9),('OVER 30 FEET',389.2,392.4),('7 TONS OF BITE FORCE',396.6,398.6),('3 INSTEAD OF 2',410.2,412.8)]
 oku=lambda d,ad:eval(re.search(rf'^(?:.*;)?{ad}=(dict\(.*?\n?.*?\))(?: #|;|\n)',open(d).read(),re.M|re.S).group(1))
 SURE=eval(re.search(r'^SURE=(dict\(.*?\))',open('sahne.py').read(),re.M).group(1))
@@ -85,7 +86,7 @@ def yazilar():
         for c in m:d.text((x,1225),c,font=f,fill=255,stroke_width=11);e.text((x,1225),c,font=f,fill=255);x+=f.getlength(c)+12
         e.line((150,1212,240,1212),fill=250,width=3);g=np.asarray(I.filter(ImageFilter.GaussianBlur(30)),np.float32)[1140:1390]/255;g=np.minimum(g,.53);y=np.asarray(T,np.float32)[1140:1390]/255
         A=y+g*(1-y);R=np.zeros((250,W,4),np.float32);R[...,:3]=np.float32((238,246,250))*(y/np.maximum(A,1e-4))[...,None];R[...,3]=A;np.save(f'cikti/y{k}.npy',R)
-P=plan();s=open('birlestir.py').read();RENK=eval(re.search(r'^RENK=(dict\(.*?\)) # karanlık',s,re.M|re.S).group(1));RENK['harita1']=RENK['harita2']="curves=all='0/0 0.12/0.20 0.4/0.56 0.75/0.88 1/1'"
+P=plan();s=open('birlestir.py').read();RENK=eval(re.search(r'^RENK=(dict\(.*?\)) # karanlık',s,re.M|re.S).group(1));RENK.update({q:"curves=all='0/0 0.25/0.17 0.5/0.52 0.75/0.86 1/1',colorbalance=rs=-.07:bs=.07:rm=-.05:bm=.05,eq=saturation=1.25" for q in('genc','boy','ince','yassi','kurek','kacis','bosluk')});RENK['harita1']=RENK['harita2']="curves=all='0/0 0.12/0.20 0.4/0.56 0.75/0.88 1/1'"
 if __name__=='__main__':
     yavas=[(p[1],round(p[2]/FPS-ON,1),round(p[5],2)) for p in P if p[5]<.8];print(len(P),'çekim,',P[-1][3]/FPS,'sn; belirgin yavaşlayan:',yavas);assert all(p[5]>.55 for p in P),'görüntü yetmiyor'
     gor={};tek=0
