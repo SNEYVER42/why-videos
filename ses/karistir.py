@@ -17,11 +17,15 @@ for ad,(l,ar) in O.items():
 # Flow kliplerinin kendi sesi: çekim zamanı kurgu.py'nin K listesinden, görüntüyle aynı an
 q=open('../film/kurgu.py').read();G={};exec('import os\n'+q[q.index('A=lambda'):q.index('YAZI=')],G)
 SERT={'klip9':-19,'klip10':-20,'klip13':-22,'klip18':-26} # LUFS; öbür klipler -32, en çok 12 dB yükseltilir
+ARSIV={q:('sualti_3.mp3',-36) for q in('genc','boy','ince','yassi','kurek','kacis','bosluk')}|{'kazi':('kazi_0.mp3',-33),'daglar':('gumbur_2.mp3',-33)}
 for c,d in zip(G['K'],G['K'][1:]+[(549.4,)]):
-    if c[1][:4]!='klip':continue
+    q=c[1].split('_')[0]
+    if q in ARSIV: # 3D sahnelere Openverse cc0 kaydı
+        x=ac('arsiv/'+ARSIV[q][0],ARSIV[q][1]);E+=np.roll(np.tile(x,(N//len(x)+1,1))[:N],int((c[0]+ON)*SR),0)*rampa(c[0]-.2,d[0]+.2,.4)
+    if q[:4]!='klip' or q in('klip3','klip8'):continue # klip3'ün sesinde müzik, klip8'de konuşmaya benzer ses var (arsiv/rapor.txt)
     x=ac(f'../flow/{c[1]}.mp4');L=ac.L;h=SERT.get(c[1],-32);a=int(c[2]*SR);x=x[a:a+int((d[0]-c[0])*SR)]*10**(min(12,h-L)/20)
     r=np.clip(np.minimum(np.arange(len(x)),len(x)-np.arange(len(x)))/(.12*SR),0,1).astype(np.float32)[:,None];E+=koy(x*r,c[0])
-E+=koy(ac('muzik/su1.mp3',-29),490.6) # 3D saldırının su vuruşu
+E+=koy(ac('arsiv/kemik_2.mp3',-27),23.4)+koy(ac('muzik/su1.mp3',-29),490.6) # 3D saldırının su vuruşu
 # konuşurken müzik 5 dB, ortam 2 dB kısılır
 k=SR//20;r=np.sqrt((V[:N//k*k,0].reshape(-1,k)**2).mean(1));g=np.zeros_like(r);u=0.
 for i,q in enumerate(r):u+=(float(q>.012)-u)*(.35 if q>.012 else .05);g[i]=u
