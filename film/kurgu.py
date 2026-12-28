@@ -100,3 +100,16 @@ if __name__=='__main__':
     c=lambda k:subprocess.run(k,shell=True,check=True)
     c(f"ffmpeg -y -loglevel error -f concat -safe 0 -i cikti/k.txt -i ../ses/library_of_why_01_mix.mp3 -filter_complex '[1:a]apad[a]' -map 0:v -map '[a]' -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart cikti/library_of_why_01_cut.mp4")
     c("ffmpeg -y -loglevel error -i cikti/library_of_why_01_cut.mp4 -vf scale=1280:-2 -c:v libx264 -crf 25 -preset medium -c:a aac -b:a 128k -movflags +faststart cikti/kurgu_onizleme.mp4 && ffmpeg -y -loglevel error -i cikti/kurgu_onizleme.mp4 -vf fps=1/4,scale=320:-2,tile=10x14 -frames:v 1 cikti/kurgu_kareler.jpg && ls -la cikti/*cut* cikti/kurgu* && ffprobe -v error -show_entries format=duration,size -of compact cikti/library_of_why_01_cut.mp4")
+    # denetim: her çekimin ilk, orta ve son karesi (satırda 2 çekim, sayfada 20) + donmuş/siyah bölümler
+    import cv2,numpy as np
+    ist={n:(i,j) for i,_,a,b,*_ in P for j,n in enumerate((a+2,(a+b)//2,b-3))};v=cv2.VideoCapture('cikti/kurgu_onizleme.mp4');S=[np.zeros((2250,2400,3),np.uint8) for _ in range((len(P)+19)//20)];n=0
+    while True:
+        o,f=v.read()
+        if not o:break
+        if n in ist:
+            i,j=ist[n];f=cv2.resize(f,(400,225),interpolation=cv2.INTER_AREA);cv2.putText(f,f'{i} {P[i][1]} {n/FPS:.0f}s',(8,22),0,.6,(0,0,0),4);cv2.putText(f,f'{i} {P[i][1]} {n/FPS:.0f}s',(8,22),0,.6,(255,255,255),1);q=i%20;y=q//2*225;x=(q%2*3+j)*400;S[i//20][y:y+225,x:x+400]=f
+        n+=1
+    os.makedirs('deneme',exist_ok=True)
+    for k,z in enumerate(S):cv2.imwrite(f'deneme/cekim{k}.jpg',z,[1,85])
+    r=subprocess.run("ffmpeg -hide_banner -i cikti/kurgu_onizleme.mp4 -vf freezedetect=n=-52dB:d=0.8,blackdetect=d=0.3 -an -f null -",shell=True,capture_output=True,text=True).stderr
+    print('DENETİM kare',n);print('\n'.join(re.findall(r'(freeze_start: [\d.]+|freeze_duration: [\d.]+|black_start.*)',r)))
