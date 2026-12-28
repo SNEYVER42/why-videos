@@ -1,879 +1,816 @@
 [
  {
-  "g": "tembel",
-  "uid": "216182910e0345d2a021d56787a63b96",
-  "ad": "Eremotherium laurillardi",
-  "lis": "cc0",
-  "kim": "Smithsonian",
-  "url": "https://sketchfab.com/3d-models/216182910e0345d2a021d56787a63b96",
-  "yuz": 149999,
+  "g": "kus",
+  "uid": "4831861efd9a43feb072830a35635316",
+  "ad": "Ostrich foot (dorsal/Cranial surface)",
+  "lis": "by",
+  "kim": "pfalkingham1",
+  "url": "https://sketchfab.com/3d-models/4831861efd9a43feb072830a35635316",
+  "yuz": 500000,
   "anim": 0,
-  "beg": 85,
-  "gor": 2740,
-  "etk": "Eremotherium laurillardi mammal pleistocene fossil geography terrestrial smithsonian nmm quaternary paleobiology nmnh mammalia smithsonian-institution smithsoni",
-  "mb": 11.5,
+  "beg": 52,
+  "gor": 1402,
+  "etk": "Ostrich foot (dorsal/Cranial surface) anatomy bird foot dissection ostrich",
+  "mb": 23.5,
   "eylem": [],
   "kemik": 0,
   "boyut": [
-   1784.53,
-   4335.74,
-   1942.78
+   55.19,
+   31.72,
+   21.55
   ]
  },
  {
-  "g": "tembel",
-  "uid": "d7bae9d2c58a4673a203d7031dea2aec",
-  "ad": "Sloth",
+  "g": "kus",
+  "uid": "2870bcd0f5414976a7c31b01d95ff8d0",
+  "ad": "Emu animation",
   "lis": "by",
-  "kim": "7deadlysins",
-  "url": "https://sketchfab.com/3d-models/d7bae9d2c58a4673a203d7031dea2aec",
-  "yuz": 9074,
-  "anim": 0,
-  "beg": 29,
-  "gor": 1263,
-  "etk": "Sloth 7 seven deadly sloth sins 7deadlysins 7-deadly-sins seven-deadly-sins dark evil zombie",
-  "mb": 2.5,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   6.85,
-   1.41,
-   6.77
-  ]
- },
- {
-  "g": "tembel",
-  "uid": "c59657cdc8d24570951fa2d6cf15b198",
-  "ad": "Sloth from Ice Age",
-  "lis": "by",
-  "kim": "filip.hans.nyberg",
-  "url": "https://sketchfab.com/3d-models/c59657cdc8d24570951fa2d6cf15b198",
-  "yuz": 29154,
-  "anim": 0,
-  "beg": 18,
-  "gor": 2215,
-  "etk": "Sloth from Ice Age artwork ice fur movie age sloth iceage sid movie-character animal",
-  "mb": 3.5,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   8.0,
-   3.29,
-   6.94
-  ]
- },
- {
-  "g": "tembel",
-  "uid": "783d7af55a334608996b127461c5f825",
-  "ad": "Sloth",
-  "lis": "by",
-  "kim": "sdpm",
-  "url": "https://sketchfab.com/3d-models/783d7af55a334608996b127461c5f825",
-  "yuz": 22704,
-  "anim": 0,
-  "beg": 14,
-  "gor": 906,
-  "etk": "Sloth sloth",
-  "mb": 2.7,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   4.18,
-   2.78,
-   4.65
-  ]
- },
- {
-  "g": "tembel",
-  "uid": "4a4c2f4b82fc4ecd8c70f90f18e8a845",
-  "ad": "Day 300: The Megatherium (Giant ground sloth)",
-  "lis": "by",
-  "kim": "edemaistre",
-  "url": "https://sketchfab.com/3d-models/4a4c2f4b82fc4ecd8c70f90f18e8a845",
-  "yuz": 91810,
-  "anim": 0,
-  "beg": 11,
-  "gor": 431,
-  "etk": "Day 300: The Megatherium (Giant ground sloth) scenario megatherium iphone13pro",
-  "mb": 4.9,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   5.03,
-   1.97,
-   3.98
-  ]
- },
- {
-  "g": "tembel",
-  "uid": "c5530ac7fa2b4d8f88a87a8227a9699b",
-  "ad": "Sloth",
-  "lis": "by",
-  "kim": "cmarrero01",
-  "url": "https://sketchfab.com/3d-models/c5530ac7fa2b4d8f88a87a8227a9699b",
-  "yuz": 95000,
-  "anim": 13,
-  "beg": 0,
-  "gor": 21,
-  "etk": "Sloth bear sloth creature animal",
-  "mb": 5.7,
-  "eylem": [
-   [
-    "Armature|ArmatureAction",
-    4.0
-   ],
-   [
-    "Armature|Cube.001Action",
-    4.0
-   ],
-   [
-    "Armature|Cube.003Action",
-    4.0
-   ],
-   [
-    "Armature|CubeAction",
-    4.0
-   ],
-   [
-    "Cube.001|Cube.001Action",
-    4.0
-   ],
-   [
-    "Cube.001|Cube.003Action",
-    4.0
-   ],
-   [
-    "Cube.001|CubeAction",
-    4.0
-   ],
-   [
-    "Cube.003|Cube.001Action",
-    4.0
-   ],
-   [
-    "Cube.003|Cube.003Action",
-    4.0
-   ],
-   [
-    "Cube.003|CubeAction",
-    4.0
-   ],
-   [
-    "Cube|Cube.001Action",
-    4.0
-   ],
-   [
-    "Cube|Cube.003Action",
-    4.0
-   ]
-  ],
-  "kemik": 70,
-  "boyut": [
-   1046.91,
-   993.04,
-   1749.19
-  ]
- },
- {
-  "g": "tembel",
-  "uid": "0e5d2efa1d6a4d02aaaf9b8134a45cae",
-  "ad": "Fast Food superhero - Fred the sloth",
-  "lis": "by",
-  "kim": "Illuminattie",
-  "url": "https://sketchfab.com/3d-models/0e5d2efa1d6a4d02aaaf9b8134a45cae",
-  "yuz": 4590,
+  "kim": "dinomaster",
+  "url": "https://sketchfab.com/3d-models/2870bcd0f5414976a7c31b01d95ff8d0",
+  "yuz": 94567,
   "anim": 1,
-  "beg": 5,
-  "gor": 193,
-  "etk": "Fast Food superhero - Fred the sloth sloth uongamesart3dmodelling",
-  "mb": 3.5,
+  "beg": 23,
+  "gor": 209,
+  "etk": "Emu animation bird birds animals emu animal",
+  "mb": 10.3,
   "eylem": [
    [
-    "Take 001",
-    1.3
+    "emu_fix",
+    15.0
    ]
   ],
-  "kemik": 28,
-  "boyut": [
-   59.81,
-   70.27,
-   131.24
-  ]
- },
- {
-  "g": "tembel",
-  "uid": "508e0b5ff0c54107ad9bc7ef9b085eb9",
-  "ad": "Megatherium americanum (giant ground sloth)",
-  "lis": "by",
-  "kim": "istvanbacskulin",
-  "url": "https://sketchfab.com/3d-models/508e0b5ff0c54107ad9bc7ef9b085eb9",
-  "yuz": 977797,
-  "anim": 0,
-  "beg": 2,
-  "gor": 805,
-  "etk": "Megatherium americanum (giant ground sloth) skeleton london mammal giant museum natual history",
-  "mb": 49.6,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   19.15,
-   7.72,
-   15.71
-  ]
- },
- {
-  "g": "tembel",
-  "uid": "057cc422b2db4498852306189e565699",
-  "ad": "sloth",
-  "lis": "by",
-  "kim": "rhicks0614",
-  "url": "https://sketchfab.com/3d-models/057cc422b2db4498852306189e565699",
-  "yuz": 75106,
-  "anim": 0,
-  "beg": 2,
-  "gor": 760,
-  "etk": "sloth 3df-zephyr",
-  "mb": 2.9,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   521.9,
-   859.19,
-   975.01
-  ]
- },
- {
-  "g": "tembel",
-  "uid": "b6731b0a4265430da5c130114be88623",
-  "ad": "Nothrotheriops Shastensis",
-  "lis": "cc0",
-  "kim": "Smithsonian",
-  "url": "https://sketchfab.com/3d-models/b6731b0a4265430da5c130114be88623",
-  "yuz": 150000,
-  "anim": 0,
-  "beg": 2,
-  "gor": 157,
-  "etk": "Nothrotheriops Shastensis biology fossil paleontology terrestrial smithsonian vertebrata arizona paleobiology nmnh mammalia chordata animalia smithsonian-instit",
-  "mb": 11.6,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   0.18,
-   0.16,
-   0.12
-  ]
- },
- {
-  "g": "tembel",
-  "uid": "8031eab91478461fbe4ad7b4ce670b05",
-  "ad": "Jefferson's Ground sloth, Humerus",
-  "lis": "by",
-  "kim": "ilstatemuseum",
-  "url": "https://sketchfab.com/3d-models/8031eab91478461fbe4ad7b4ce670b05",
-  "yuz": 82399,
-  "anim": 0,
-  "beg": 2,
-  "gor": 139,
-  "etk": "Jefferson's Ground sloth, Humerus fossils",
-  "mb": 2.0,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   67.16,
-   181.09,
-   65.43
-  ]
- },
- {
-  "g": "tembel",
-  "uid": "8ee486a0d62c4723a5432c35384d17a5",
-  "ad": "Sloth Mug",
-  "lis": "by",
-  "kim": "s10204922",
-  "url": "https://sketchfab.com/3d-models/8ee486a0d62c4723a5432c35384d17a5",
-  "yuz": 19162,
-  "anim": 0,
-  "beg": 2,
-  "gor": 132,
-  "etk": "Sloth Mug mug sloth substancepainter maya animal cup homedeco",
-  "mb": 4.7,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   108.16,
-   82.13,
-   85.49
-  ]
- },
- {
-  "g": "tembel",
-  "uid": "fea6d0d4106347d68fa917fd7db79654",
-  "ad": "Twerking Sloth",
-  "lis": "by",
-  "kim": "tattooedtheory",
-  "url": "https://sketchfab.com/3d-models/fea6d0d4106347d68fa917fd7db79654",
-  "yuz": 190710,
-  "anim": 1,
-  "beg": 1,
-  "gor": 25,
-  "etk": "Twerking Sloth ",
-  "mb": 11.9,
-  "eylem": [
-   [
-    "mixamo.com",
-    15.2
-   ]
-  ],
-  "kemik": 66,
+  "kemik": 79,
   "boyut": [
    1.9,
    2.0,
-   2.89
+   2.0
   ]
  },
  {
-  "g": "tembel",
-  "uid": "1f12ee4c015740919c7c410339f97b17",
-  "ad": "Vertebra Cervical. Megatherium sp. Tamarugal.",
+  "g": "kus",
+  "uid": "3f3fd65493ee43ce947b57bb44a63014",
+  "ad": "Terror Bird NHMW - Retopology vs Decimation",
   "lis": "by",
-  "kim": "MuseoRegionaldeIquique",
-  "url": "https://sketchfab.com/3d-models/1f12ee4c015740919c7c410339f97b17",
-  "yuz": 600398,
-  "anim": 0,
-  "beg": 2,
-  "gor": 84,
-  "etk": "Vertebra Cervical. Megatherium sp. Tamarugal. peru fossil chile fosil pica tarapaca iquique megatherium museoregionaldeiquique matilla la-huayca pozo-almonte oa",
-  "mb": 19.8,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   158.91,
-   154.88,
-   175.05
-  ]
- },
- {
-  "g": "kafa",
-  "uid": "4fbe50652b8d4ab69accf82b653f9416",
-  "ad": "Alligator - hatchling skull",
-  "lis": "by",
-  "kim": "witmerlab",
-  "url": "https://sketchfab.com/3d-models/4fbe50652b8d4ab69accf82b653f9416",
-  "yuz": 1431188,
-  "anim": 0,
-  "beg": 80,
-  "gor": 3837,
-  "etk": "Alligator - hatchling skull crocodile alligator skull",
-  "mb": 35.7,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   18.23,
-   33.84,
-   25.14
-  ]
- },
- {
-  "g": "kafa",
-  "uid": "47e21ba8ab594048a5e6174938a46665",
-  "ad": "Alligator Skull",
-  "lis": "by",
-  "kim": "RISDNaturelab",
-  "url": "https://sketchfab.com/3d-models/47e21ba8ab594048a5e6174938a46665",
-  "yuz": 600000,
-  "anim": 0,
-  "beg": 57,
-  "gor": 2861,
-  "etk": "Alligator Skull skeleton anatomy biology jaw alligator risd skull bones",
-  "mb": 65.4,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   159.49,
-   345.22,
-   202.17
-  ]
- },
- {
-  "g": "kafa",
-  "uid": "3c393dba840b4c03b7ce1da205a08df3",
-  "ad": "Alligator Skull",
-  "lis": "by",
-  "kim": "ebauer4",
-  "url": "https://sketchfab.com/3d-models/3c393dba840b4c03b7ce1da205a08df3",
-  "yuz": 517892,
-  "anim": 0,
-  "beg": 33,
-  "gor": 760,
-  "etk": "Alligator Skull bone alligator skull alligator-skull",
-  "mb": 14.1,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   0.47,
-   0.64,
-   0.39
-  ]
- },
- {
-  "g": "kafa",
-  "uid": "55415425fd744e55a5a2265510aa3de7",
-  "ad": "Alligator Mandible",
-  "lis": "by",
-  "kim": "ebauer4",
-  "url": "https://sketchfab.com/3d-models/55415425fd744e55a5a2265510aa3de7",
-  "yuz": 953664,
-  "anim": 0,
-  "beg": 29,
-  "gor": 355,
-  "etk": "Alligator Mandible bone mandible alligator alligator-mandible",
-  "mb": 26.8,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   0.45,
-   0.59,
-   0.32
-  ]
- },
- {
-  "g": "kafa",
-  "uid": "c4004ef20f2a4f4da80feb55ff9a44f5",
-  "ad": "UWYMV:5840, Crocuta crocuta, skull",
-  "lis": "by",
-  "kim": "uwlibraries",
-  "url": "https://sketchfab.com/3d-models/c4004ef20f2a4f4da80feb55ff9a44f5",
-  "yuz": 1859846,
+  "kim": "nebulousflynn",
+  "url": "https://sketchfab.com/3d-models/3f3fd65493ee43ce947b57bb44a63014",
+  "yuz": 207160,
   "anim": 0,
   "beg": 25,
-  "gor": 567,
-  "etk": "UWYMV:5840, Crocuta crocuta, skull metashape agisoft uwyo museum-of-vertebrates",
-  "mb": 61.0,
+  "gor": 495,
+  "etk": "Terror Bird NHMW - Retopology vs Decimation ",
+  "mb": 17.2,
   "eylem": [],
   "kemik": 0,
   "boyut": [
-   1.98,
-   3.11,
-   2.95
+   360.77,
+   125.21,
+   194.95
   ]
  },
  {
-  "g": "kafa",
-  "uid": "3a62d2c6bbbc436dadb1afd23854d6ff",
-  "ad": "Aligator Skull",
-  "lis": "by",
-  "kim": "valchanov",
-  "url": "https://sketchfab.com/3d-models/3a62d2c6bbbc436dadb1afd23854d6ff",
-  "yuz": 1600344,
-  "anim": 0,
-  "beg": 14,
-  "gor": 1279,
-  "etk": "Aligator Skull skeleton ct reptile aligator skull scan",
-  "mb": 43.5,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   186.87,
-   383.5,
-   131.5
-  ]
- },
- {
-  "g": "kafa",
-  "uid": "7e389853aa9f4723b824b166491ab150",
-  "ad": "Alligator skull 🐊",
-  "lis": "by",
-  "kim": "edemaistre",
-  "url": "https://sketchfab.com/3d-models/7e389853aa9f4723b824b166491ab150",
-  "yuz": 90884,
-  "anim": 0,
-  "beg": 17,
-  "gor": 254,
-  "etk": "Alligator skull 🐊 scenario iphone13pro californiaacademyofsciences",
-  "mb": 4.2,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   0.3,
-   0.27,
-   0.13
-  ]
- },
- {
-  "g": "kafa",
-  "uid": "7503d210775d431cb22908a5ef17bd31",
-  "ad": "UWYMV:5840, Crocuta crocuta, mandible",
-  "lis": "by",
-  "kim": "uwlibraries",
-  "url": "https://sketchfab.com/3d-models/7503d210775d431cb22908a5ef17bd31",
-  "yuz": 629318,
-  "anim": 0,
-  "beg": 11,
-  "gor": 173,
-  "etk": "UWYMV:5840, Crocuta crocuta, mandible metashape agisoft uwyo museum-of-vertebrates",
-  "mb": 20.5,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   1.91,
-   2.03,
-   2.07
-  ]
- },
- {
-  "g": "kafa",
-  "uid": "98c9ca48f3a3408f8c64d6c6d4256aee",
-  "ad": "Alligator Skull and Cranial Nerves",
-  "lis": "by",
-  "kim": "holliday",
-  "url": "https://sketchfab.com/3d-models/98c9ca48f3a3408f8c64d6c6d4256aee",
-  "yuz": 5986658,
-  "anim": 0,
-  "beg": 6,
-  "gor": 1058,
-  "etk": "Alligator Skull and Cranial Nerves anatomy muscles paleontology alligator nerves skull",
-  "mb": 502.8,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   27.29,
-   114.73,
-   41.2
-  ]
- },
- {
-  "g": "kafa",
-  "uid": "4ca134f776174df6bb188ecb064ddc77",
-  "ad": "Alligator Skull and Mandible",
-  "lis": "by",
-  "kim": "ebauer4",
-  "url": "https://sketchfab.com/3d-models/4ca134f776174df6bb188ecb064ddc77",
-  "yuz": 1001714,
-  "anim": 0,
-  "beg": 9,
-  "gor": 241,
-  "etk": "Alligator Skull and Mandible alligator skull alligator-skull",
-  "mb": 28.6,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   0.29,
-   0.48,
-   0.24
-  ]
- },
- {
-  "g": "kafa",
-  "uid": "91e799db93ea4742acbae3f8fd917fb5",
-  "ad": "UWYMV:5840, Crocuta crocuta, crania",
-  "lis": "by",
-  "kim": "uwlibraries",
-  "url": "https://sketchfab.com/3d-models/91e799db93ea4742acbae3f8fd917fb5",
-  "yuz": 1217304,
-  "anim": 0,
-  "beg": 8,
-  "gor": 312,
-  "etk": "UWYMV:5840, Crocuta crocuta, crania metashape agisoft uwyo museum-of-vertebrates",
-  "mb": 40.1,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   1.78,
-   2.1,
-   1.51
-  ]
- },
- {
-  "g": "kafa",
-  "uid": "c22de2dd3ede4328939552e30cbf8e55",
-  "ad": "Skull of Caiman crocodilus (spectacled caiman)",
-  "lis": "by",
-  "kim": "GigaDB",
-  "url": "https://sketchfab.com/3d-models/c22de2dd3ede4328939552e30cbf8e55",
-  "yuz": 1791568,
-  "anim": 0,
-  "beg": 9,
-  "gor": 147,
-  "etk": "Skull of Caiman crocodilus (spectacled caiman) reptile micro-ct skull",
-  "mb": 57.6,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   81.46,
-   42.14,
-   29.97
-  ]
- },
- {
-  "g": "ayi",
-  "uid": "1d1bb459a39a428282ce4cb46bdc3ed5",
-  "ad": "Strong Bear",
-  "lis": "by",
-  "kim": "Pebegou",
-  "url": "https://sketchfab.com/3d-models/1d1bb459a39a428282ce4cb46bdc3ed5",
-  "yuz": 42444,
-  "anim": 0,
-  "beg": 226,
-  "gor": 14803,
-  "etk": "Strong Bear bear butterfly free",
-  "mb": 5.4,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   3.06,
-   3.15,
-   2.53
-  ]
- },
- {
-  "g": "ayi",
-  "uid": "95baabcbc8634f6dace4376767a6024e",
-  "ad": "Grizzly Bear",
-  "lis": "by",
-  "kim": "freddy1231",
-  "url": "https://sketchfab.com/3d-models/95baabcbc8634f6dace4376767a6024e",
-  "yuz": 34060,
-  "anim": 0,
-  "beg": 242,
-  "gor": 11034,
-  "etk": "Grizzly Bear bear free3dmodel grizzly-bear animal",
-  "mb": 15.2,
-  "eylem": [],
-  "kemik": 108,
-  "boyut": [
-   1.9,
-   3.6,
-   3.07
-  ]
- },
- {
-  "g": "ayi",
-  "uid": "ce0d5eb86cf5459bb6bd20244cb44b27",
-  "ad": "Bear",
-  "lis": "by",
-  "kim": "Nyilonelycompany",
-  "url": "https://sketchfab.com/3d-models/ce0d5eb86cf5459bb6bd20244cb44b27",
-  "yuz": 12126,
-  "anim": 1,
-  "beg": 115,
-  "gor": 8346,
-  "etk": "Bear bear myanmar nyi",
-  "mb": 3.7,
-  "eylem": [
-   [
-    "metarig|metarigAction",
-    8.0
-   ]
-  ],
-  "kemik": 230,
-  "boyut": [
-   64.81,
-   135.21,
-   146.2
-  ]
- },
- {
-  "g": "ayi",
-  "uid": "e01dc94d20df4b888c7a6979bffb45a9",
-  "ad": "Brown Bear skull",
-  "lis": "cc0",
-  "kim": "uod_museums",
-  "url": "https://sketchfab.com/3d-models/e01dc94d20df4b888c7a6979bffb45a9",
-  "yuz": 1016628,
-  "anim": 0,
-  "beg": 231,
-  "gor": 9169,
-  "etk": "Brown Bear skull bear artec dundee zoology skull scan animal",
-  "mb": 74.7,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   330.01,
-   449.7,
-   227.19
-  ]
- },
- {
-  "g": "ayi",
-  "uid": "034173cfbf0a43448153157fa2a57f9a",
-  "ad": "The littly bear winery",
-  "lis": "by",
-  "kim": "tim.van.wassenhove",
-  "url": "https://sketchfab.com/3d-models/034173cfbf0a43448153157fa2a57f9a",
-  "yuz": 287804,
-  "anim": 0,
-  "beg": 277,
-  "gor": 4412,
-  "etk": "The littly bear winery winery daehowest ancientchina stylized gameart2020 daevillages",
-  "mb": 17.6,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   1593.1,
-   1542.29,
-   1369.08
-  ]
- },
- {
-  "g": "ayi",
-  "uid": "9d194a5f60cc4d478e2ccab40e007dfe",
-  "ad": "Bear Detector - STALKER Fan Art",
-  "lis": "by",
-  "kim": "roganzu",
-  "url": "https://sketchfab.com/3d-models/9d194a5f60cc4d478e2ccab40e007dfe",
-  "yuz": 8551,
-  "anim": 0,
-  "beg": 183,
-  "gor": 4795,
-  "etk": "Bear Detector - STALKER Fan Art bear retro unreal stalker detector ue4 unity pbr gameready",
-  "mb": 4.0,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   8.0,
-   14.24,
-   4.4
-  ]
- },
- {
-  "g": "ayi",
-  "uid": "4e2c181f9ed14dd7b7bf40dd7e871fe1",
-  "ad": "S.T.A.L.K.E.R. \"Bear\" detector (Fan Art)",
-  "lis": "by",
-  "kim": "Dolgov12",
-  "url": "https://sketchfab.com/3d-models/4e2c181f9ed14dd7b7bf40dd7e871fe1",
-  "yuz": 56958,
-  "anim": 0,
-  "beg": 148,
-  "gor": 5827,
-  "etk": "S.T.A.L.K.E.R. \"Bear\" detector (Fan Art) games stalker gadgets",
-  "mb": 10.0,
-  "eylem": [],
-  "kemik": 0,
-  "boyut": [
-   162.88,
-   361.0,
-   207.06
-  ]
- },
- {
-  "g": "ayi",
-  "uid": "85f5ec1643244f02af59342f631a75b3",
-  "ad": "Black Bear Skull",
+  "g": "kus",
+  "uid": "31cee04c463f405eb1220bfdf8bd6370",
+  "ad": "Ostrich Skull",
   "lis": "by",
   "kim": "RISDNaturelab",
-  "url": "https://sketchfab.com/3d-models/85f5ec1643244f02af59342f631a75b3",
-  "yuz": 406854,
+  "url": "https://sketchfab.com/3d-models/31cee04c463f405eb1220bfdf8bd6370",
+  "yuz": 498788,
   "anim": 0,
-  "beg": 81,
-  "gor": 6033,
-  "etk": "Black Bear Skull bear anatomy biology risd skull animal bones",
-  "mb": 33.7,
+  "beg": 18,
+  "gor": 949,
+  "etk": "Ostrich Skull birds cranium ostrich ornithology risd skull bones",
+  "mb": 17.2,
   "eylem": [],
   "kemik": 0,
   "boyut": [
-   164.06,
-   275.33,
-   155.47
+   188.37,
+   89.46,
+   84.02
   ]
  },
  {
-  "g": "ayi",
-  "uid": "bb4cbf36165e47a2a1331be6a968c4f6",
-  "ad": "Bear Walk Animation 🐻",
+  "g": "kus",
+  "uid": "e62ff74f060a4dba8ab189800bb6538c",
+  "ad": "Ostrich foot ventral surface",
   "lis": "by",
-  "kim": "Nyilonelycompany",
-  "url": "https://sketchfab.com/3d-models/bb4cbf36165e47a2a1331be6a968c4f6",
-  "yuz": 4412,
-  "anim": 1,
-  "beg": 101,
-  "gor": 6085,
-  "etk": "Bear Walk Animation 🐻 bear myanmar animation nyi",
-  "mb": 2.9,
-  "eylem": [
-   [
-    "Bear_Walk_0",
-    1.1
-   ]
-  ],
-  "kemik": 42,
-  "boyut": [
-   1.9,
-   2.51,
-   2.29
-  ]
- },
- {
-  "g": "ayi",
-  "uid": "ddc544aeb6974ec8afdce879963f60c1",
-  "ad": "Handicapped Bear By Luiz Craft327 FBX",
-  "lis": "by",
-  "kim": "thecoolgamez78",
-  "url": "https://sketchfab.com/3d-models/ddc544aeb6974ec8afdce879963f60c1",
-  "yuz": 312251,
-  "anim": 1,
-  "beg": 36,
-  "gor": 5284,
-  "etk": "Handicapped Bear By Luiz Craft327 FBX sfm fnaf fnaf6 lefty iyan_3d_pro ffps blender",
-  "mb": 15.9,
-  "eylem": [
-   [
-    "lefty.qc_skeleton|idle",
-    0.0
-   ]
-  ],
-  "kemik": 91,
-  "boyut": [
-   10994.5,
-   2874.38,
-   9972.51
-  ]
- },
- {
-  "g": "ayi",
-  "uid": "9f3a031f0d6e4d39904014723614ac43",
-  "ad": "Nekomori Toast Bear",
-  "lis": "by",
-  "kim": "Joaquim.Falo",
-  "url": "https://sketchfab.com/3d-models/9f3a031f0d6e4d39904014723614ac43",
-  "yuz": 4845,
+  "kim": "pfalkingham1",
+  "url": "https://sketchfab.com/3d-models/e62ff74f060a4dba8ab189800bb6538c",
+  "yuz": 500001,
   "anim": 0,
-  "beg": 212,
-  "gor": 2491,
-  "etk": "Nekomori Toast Bear stylised-handpainted stylizedmodel handpainted 3dsmax 3dmodel",
-  "mb": 0.5,
+  "beg": 17,
+  "gor": 499,
+  "etk": "Ostrich foot ventral surface anatomy bird foot dissection ostrich",
+  "mb": 22.9,
   "eylem": [],
   "kemik": 0,
   "boyut": [
-   1.97,
-   0.44,
+   53.78,
+   40.84,
+   30.46
+  ]
+ },
+ {
+  "g": "kus",
+  "uid": "53ee65be18f64f06bf4571f2e2a67fdd",
+  "ad": "Model 30 - Ostrich egg",
+  "lis": "by",
+  "kim": "DigitalLife3D",
+  "url": "https://sketchfab.com/3d-models/53ee65be18f64f06bf4571f2e2a67fdd",
+  "yuz": 500001,
+  "anim": 0,
+  "beg": 6,
+  "gor": 410,
+  "etk": "Model 30 - Ostrich egg birds animals eggs photogrammetry 3d",
+  "mb": 15.5,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   23.11,
+   22.74,
+   17.46
+  ]
+ },
+ {
+  "g": "kus",
+  "uid": "3c6e09d5d0e542c08d74decdd68ed16a",
+  "ad": "Terror Bird",
+  "lis": "by",
+  "kim": "michaelmedina3d",
+  "url": "https://sketchfab.com/3d-models/3c6e09d5d0e542c08d74decdd68ed16a",
+  "yuz": 58444,
+  "anim": 0,
+  "beg": 6,
+  "gor": 227,
+  "etk": "Terror Bird substancepainter substance",
+  "mb": 8.4,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   0.98,
+   2.0,
+   1.91
+  ]
+ },
+ {
+  "g": "kus",
+  "uid": "01680c5bad224c5ba0b5dbf2b7cd79ad",
+  "ad": "Dino-Camel-Ostrich Thing",
+  "lis": "by",
+  "kim": "JustBK",
+  "url": "https://sketchfab.com/3d-models/01680c5bad224c5ba0b5dbf2b7cd79ad",
+  "yuz": 11326,
+  "anim": 0,
+  "beg": 3,
+  "gor": 201,
+  "etk": "Dino-Camel-Ostrich Thing purdue cgt241",
+  "mb": 0.4,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   5.68,
+   9.6,
+   9.13
+  ]
+ },
+ {
+  "g": "kus",
+  "uid": "420070f950c54558b9f652a8da139120",
+  "ad": "Titanis bird",
+  "lis": "by",
+  "kim": "Epic_dev",
+  "url": "https://sketchfab.com/3d-models/420070f950c54558b9f652a8da139120",
+  "yuz": 993574,
+  "anim": 0,
+  "beg": 3,
+  "gor": 74,
+  "etk": "Titanis bird bird titanis",
+  "mb": 31.1,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   2.09,
+   2.31,
    2.19
   ]
  },
  {
-  "g": "ayi",
-  "uid": "6aeccf197f124b259a6d12a12e632972",
-  "ad": "Cave Bear Skull Animation",
-  "lis": "cc0",
-  "kim": "DigitalAtlasOfAncientLife",
-  "url": "https://sketchfab.com/3d-models/6aeccf197f124b259a6d12a12e632972",
-  "yuz": 458716,
-  "anim": 1,
-  "beg": 32,
-  "gor": 2420,
-  "etk": "Cave Bear Skull Animation ",
-  "mb": 50.8,
+  "g": "kus",
+  "uid": "094bd2d5cfcd4d7b864b27edddde40fd",
+  "ad": "Raised Tomb - Emu Plains General Cememtery",
+  "lis": "by",
+  "kim": "rookwoodgothica",
+  "url": "https://sketchfab.com/3d-models/094bd2d5cfcd4d7b864b27edddde40fd",
+  "yuz": 197328,
+  "anim": 0,
+  "beg": 2,
+  "gor": 113,
+  "etk": "Raised Tomb - Emu Plains General Cememtery monument cemetery gravestone headstone memoria tomb",
+  "mb": 8.9,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   15.61,
+   9.15,
+   13.58
+  ]
+ },
+ {
+  "g": "kus",
+  "uid": "03409fc426c24ed487dfbeb7961bfc51",
+  "ad": "Ostrich",
+  "lis": "by",
+  "kim": "jacobkjaergaard",
+  "url": "https://sketchfab.com/3d-models/03409fc426c24ed487dfbeb7961bfc51",
+  "yuz": 779678,
+  "anim": 0,
+  "beg": 2,
+  "gor": 74,
+  "etk": "Ostrich school disabled teaching blind tactile disability",
+  "mb": 23.3,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   239.87,
+   31.4,
+   339.06
+  ]
+ },
+ {
+  "g": "kus",
+  "uid": "434dbf63fb294eb88b2422ab6752c76e",
+  "ad": "Hogan the Ostrich",
+  "lis": "by",
+  "kim": "Logan_Brown",
+  "url": "https://sketchfab.com/3d-models/434dbf63fb294eb88b2422ab6752c76e",
+  "yuz": 2072300,
+  "anim": 0,
+  "beg": 2,
+  "gor": 50,
+  "etk": "Hogan the Ostrich sculptgl",
+  "mb": 68.4,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   35.83,
+   64.95,
+   102.12
+  ]
+ },
+ {
+  "g": "kus",
+  "uid": "f3a0279c7b5b4e0893b9d92e303a13d0",
+  "ad": "Ostrich 3D Jaw Muscle Forces",
+  "lis": "by",
+  "kim": "holliday",
+  "url": "https://sketchfab.com/3d-models/f3a0279c7b5b4e0893b9d92e303a13d0",
+  "yuz": 164844,
+  "anim": 0,
+  "beg": 2,
+  "gor": 43,
+  "etk": "Ostrich 3D Jaw Muscle Forces anatomy muscles paleontology ostrich biomechanics dinosaur",
+  "mb": 13.9,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   2.08,
+   0.89,
+   0.83
+  ]
+ },
+ {
+  "g": "kus",
+  "uid": "3439eede26b04e558c0a89d1e707dc39",
+  "ad": "Ozzie Ostrich By DOM Studio",
+  "lis": "by",
+  "kim": "Enzogolcalves",
+  "url": "https://sketchfab.com/3d-models/3439eede26b04e558c0a89d1e707dc39",
+  "yuz": 917016,
+  "anim": 0,
+  "beg": 1,
+  "gor": 172,
+  "etk": "Ozzie Ostrich By DOM Studio movie fnaf willywonderland",
+  "mb": 69.7,
+  "eylem": [],
+  "kemik": 27,
+  "boyut": [
+   12.32,
+   25.04,
+   34.99
+  ]
+ },
+ {
+  "g": "kus",
+  "uid": "7121a8aaff30496c9401be8f1b6e3486",
+  "ad": "Emu",
+  "lis": "by",
+  "kim": "PhillipsC",
+  "url": "https://sketchfab.com/3d-models/7121a8aaff30496c9401be8f1b6e3486",
+  "yuz": 1739,
+  "anim": 0,
+  "beg": 3,
+  "gor": 389,
+  "etk": "Emu ",
+  "mb": 0.1,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   0.62,
+   1.5,
+   1.83
+  ]
+ },
+ {
+  "g": "kus",
+  "uid": "79dc836779d8496282cb3a046ec19515",
+  "ad": "Ceramic Ostrich by Fany Gaillard",
+  "lis": "by",
+  "kim": "Berr",
+  "url": "https://sketchfab.com/3d-models/79dc836779d8496282cb3a046ec19515",
+  "yuz": 214940,
+  "anim": 0,
+  "beg": 0,
+  "gor": 1698,
+  "etk": "Ceramic Ostrich by Fany Gaillard bird ceramic ostrich photoscan photogrammetry sculpture",
+  "mb": 8.6,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   1.67,
+   2.41,
+   5.03
+  ]
+ },
+ {
+  "g": "kus",
+  "uid": "64365cb84f7b42178b7bb84a45bad14f",
+  "ad": "Saturn & Rhea",
+  "lis": "by",
+  "kim": "edsontales",
+  "url": "https://sketchfab.com/3d-models/64365cb84f7b42178b7bb84a45bad14f",
+  "yuz": 6268,
+  "anim": 0,
+  "beg": 3,
+  "gor": 111,
+  "etk": "Saturn & Rhea ",
+  "mb": 0.3,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   222080.0,
+   283424.0,
+   176144.81
+  ]
+ },
+ {
+  "g": "kus",
+  "uid": "95bf6acfcbc943b1a3a7d1145908a327",
+  "ad": "Ostrich Egg Painted",
+  "lis": "by",
+  "kim": "Domuk",
+  "url": "https://sketchfab.com/3d-models/95bf6acfcbc943b1a3a7d1145908a327",
+  "yuz": 30000,
+  "anim": 0,
+  "beg": 0,
+  "gor": 113,
+  "etk": "Ostrich Egg Painted egg-eggs-art",
+  "mb": 2.6,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   1.1,
+   1.12,
+   1.25
+  ]
+ },
+ {
+  "g": "kus",
+  "uid": "c27165c83e9040fb88e50eb3d3d88f08",
+  "ad": "WTP Cassowary B300-3",
+  "lis": "by",
+  "kim": "winggar1228",
+  "url": "https://sketchfab.com/3d-models/c27165c83e9040fb88e50eb3d3d88f08",
+  "yuz": 13492,
+  "anim": 0,
+  "beg": 0,
+  "gor": 27,
+  "etk": "WTP Cassowary B300-3 spaceship-spacecraft starmade starmade-ships",
+  "mb": 6.3,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   39.0,
+   58.0,
+   20.0
+  ]
+ },
+ {
+  "g": "kus",
+  "uid": "cd8bbc8a28bc4c9da6db22327c933a38",
+  "ad": "Cassowary",
+  "lis": "by",
+  "kim": "n9954309",
+  "url": "https://sketchfab.com/3d-models/cd8bbc8a28bc4c9da6db22327c933a38",
+  "yuz": 5024,
+  "anim": 0,
+  "beg": 1,
+  "gor": 90,
+  "etk": "Cassowary ",
+  "mb": 1.3,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   12.32,
+   28.27,
+   32.05
+  ]
+ },
+ {
+  "g": "kus",
+  "uid": "c4c36da309374d88afe4a751b78d02f7",
+  "ad": "Ostrich Less LP",
+  "lis": "by",
+  "kim": "juansalasheredia",
+  "url": "https://sketchfab.com/3d-models/c4c36da309374d88afe4a751b78d02f7",
+  "yuz": 167744,
+  "anim": 0,
+  "beg": 0,
+  "gor": 24,
+  "etk": "Ostrich Less LP ",
+  "mb": 12.8,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   5.17,
+   1.94,
+   10.56
+  ]
+ },
+ {
+  "g": "kus",
+  "uid": "64e32a409f53496c8fa09955ebb79687",
+  "ad": "Emu",
+  "lis": "by",
+  "kim": "AITORGAMES1",
+  "url": "https://sketchfab.com/3d-models/64e32a409f53496c8fa09955ebb79687",
+  "yuz": 144,
+  "anim": 4,
+  "beg": 1,
+  "gor": 27,
+  "etk": "Emu ",
+  "mb": 0.0,
   "eylem": [
    [
-    "PRI_50009_jawAction",
-    3.7
+    "attack.model.new",
+    2.5
+   ],
+   [
+    "eat.model.new",
+    2.3
+   ],
+   [
+    "idle.model.new",
+    5.0
+   ],
+   [
+    "walk.model.new",
+    1.0
    ]
   ],
   "kemik": 0,
   "boyut": [
-   10.59,
-   7.08,
-   8.45
+   0.75,
+   3.03,
+   1.31
+  ]
+ },
+ {
+  "g": "balik",
+  "uid": "bb152157e08d4c2087d244b9542d4581",
+  "ad": "Mutant Piranha",
+  "lis": "by",
+  "kim": "FreddyFoxFreddy",
+  "url": "https://sketchfab.com/3d-models/bb152157e08d4c2087d244b9542d4581",
+  "yuz": 203876,
+  "anim": 0,
+  "beg": 87,
+  "gor": 2409,
+  "etk": "Mutant Piranha fish piranha",
+  "mb": 10.2,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   154.84,
+   423.27,
+   281.01
+  ]
+ },
+ {
+  "g": "balik",
+  "uid": "aef97f0bb30b4e7da58986723507ac6d",
+  "ad": "Carp Flag Koinobori",
+  "lis": "by",
+  "kim": "dustyrusty",
+  "url": "https://sketchfab.com/3d-models/aef97f0bb30b4e7da58986723507ac6d",
+  "yuz": 16128,
+  "anim": 0,
+  "beg": 72,
+  "gor": 1672,
+  "etk": "Carp Flag Koinobori flag cabinet koinobori",
+  "mb": 1.6,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   2.93,
+   17.41,
+   18.55
+  ]
+ },
+ {
+  "g": "balik",
+  "uid": "cde3fbf23ed64366b5eb953a0bb27510",
+  "ad": "Piranha",
+  "lis": "by",
+  "kim": "FreddyFoxFreddy",
+  "url": "https://sketchfab.com/3d-models/cde3fbf23ed64366b5eb953a0bb27510",
+  "yuz": 24308,
+  "anim": 0,
+  "beg": 65,
+  "gor": 1755,
+  "etk": "Piranha fish piranha",
+  "mb": 3.6,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   0.1,
+   0.5,
+   0.26
+  ]
+ },
+ {
+  "g": "balik",
+  "uid": "319bd7aaefc849119148e6bffeb455a3",
+  "ad": "Goonch Catfishman",
+  "lis": "by",
+  "kim": "sciamop",
+  "url": "https://sketchfab.com/3d-models/319bd7aaefc849119148e6bffeb455a3",
+  "yuz": 338734,
+  "anim": 1,
+  "beg": 28,
+  "gor": 604,
+  "etk": "Goonch Catfishman rockie",
+  "mb": 20.5,
+  "eylem": [
+   [
+    "mixamo.com",
+    4.5
+   ]
+  ],
+  "kemik": 34,
+  "boyut": [
+   1.9,
+   2.21,
+   3.11
+  ]
+ },
+ {
+  "g": "balik",
+  "uid": "77662aa896374e1ab039faedbedff374",
+  "ad": "Plante Piranha",
+  "lis": "by",
+  "kim": "yacinebel",
+  "url": "https://sketchfab.com/3d-models/77662aa896374e1ab039faedbedff374",
+  "yuz": 92340,
+  "anim": 0,
+  "beg": 35,
+  "gor": 1582,
+  "etk": "Plante Piranha eevee blender-3d blender28",
+  "mb": 2.7,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   490.3,
+   401.44,
+   633.47
+  ]
+ },
+ {
+  "g": "balik",
+  "uid": "d68d50e2a5e54ec8ac8634ada064417d",
+  "ad": "Goldfish/ crucian carp",
+  "lis": "by",
+  "kim": "usagijin",
+  "url": "https://sketchfab.com/3d-models/d68d50e2a5e54ec8ac8634ada064417d",
+  "yuz": 7656,
+  "anim": 0,
+  "beg": 78,
+  "gor": 2615,
+  "etk": "Goldfish/ crucian carp fish goldfish carp crucian substancepainter substance",
+  "mb": 3.1,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   0.53,
+   2.0,
+   1.02
+  ]
+ },
+ {
+  "g": "balik",
+  "uid": "744c5a1c3a4d4a73aeed6c19fa94c4a0",
+  "ad": "コイ 鯉 Carp, Cyprinus carpio",
+  "lis": "by",
+  "kim": "ffishAsia-and-floraZia",
+  "url": "https://sketchfab.com/3d-models/744c5a1c3a4d4a73aeed6c19fa94c4a0",
+  "yuz": 2579778,
+  "anim": 0,
+  "beg": 32,
+  "gor": 1026,
+  "etk": "コイ 鯉 Carp, Cyprinus carpio fish koi carp cyprinus ffishasia carpio",
+  "mb": 108.3,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   26.93,
+   8.4,
+   27.02
+  ]
+ },
+ {
+  "g": "balik",
+  "uid": "2d664e9899ad46a787d5549ed8c42241",
+  "ad": "Bass - Fish",
+  "lis": "by",
+  "kim": "simonustal",
+  "url": "https://sketchfab.com/3d-models/2d664e9899ad46a787d5549ed8c42241",
+  "yuz": 9856,
+  "anim": 1,
+  "beg": 13,
+  "gor": 984,
+  "etk": "Bass - Fish fish underwater bass water",
+  "mb": 1.3,
+  "eylem": [
+   [
+    "Armature|ArmatureAction",
+    1.6
+   ]
+  ],
+  "kemik": 19,
+  "boyut": [
+   582.27,
+   150.87,
+   162.28
+  ]
+ },
+ {
+  "g": "balik",
+  "uid": "bc26cd19f4ce4f96b08eebb6e28d6f97",
+  "ad": "ゲンゴロウブナ Flat Crucian Carp, Carassius cuvieri",
+  "lis": "by",
+  "kim": "ffishAsia-and-floraZia",
+  "url": "https://sketchfab.com/3d-models/bc26cd19f4ce4f96b08eebb6e28d6f97",
+  "yuz": 791780,
+  "anim": 0,
+  "beg": 27,
+  "gor": 447,
+  "etk": "ゲンゴロウブナ Flat Crucian Carp, Carassius cuvieri fish flat carp carassius crucian ffishasia herabuna gengoroubuna cuvieri",
+  "mb": 33.2,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   15.56,
+   8.44,
+   13.12
+  ]
+ },
+ {
+  "g": "balik",
+  "uid": "0e111b02a36d418da5e9264d2ab7ccbb",
+  "ad": "WipeOut - Piranha",
+  "lis": "by",
+  "kim": "nobbyt76",
+  "url": "https://sketchfab.com/3d-models/0e111b02a36d418da5e9264d2ab7ccbb",
+  "yuz": 9326,
+  "anim": 1,
+  "beg": 10,
+  "gor": 716,
+  "etk": "WipeOut - Piranha rift oculus",
+  "mb": 3.0,
+  "eylem": [
+   [
+    "Base Stack",
+    4.0
+   ]
+  ],
+  "kemik": 0,
+  "boyut": [
+   0.09,
+   0.27,
+   0.07
+  ]
+ },
+ {
+  "g": "balik",
+  "uid": "bef9411700e742e1943416057919e8b1",
+  "ad": "ゲンゴロウブナ ♂ Flat Crucian Carp, Carassius cuvieri",
+  "lis": "by",
+  "kim": "ffishAsia-and-floraZia",
+  "url": "https://sketchfab.com/3d-models/bef9411700e742e1943416057919e8b1",
+  "yuz": 1509160,
+  "anim": 0,
+  "beg": 23,
+  "gor": 575,
+  "etk": "ゲンゴロウブナ ♂ Flat Crucian Carp, Carassius cuvieri fish carp carassius crucian ffishasia herabuna gengoroubuna cuvieri",
+  "mb": 62.2,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   17.69,
+   18.43,
+   12.88
+  ]
+ },
+ {
+  "g": "balik",
+  "uid": "62643dfb143a48ca97bdb09cd075e680",
+  "ad": "ナマズ （マナマズ）♀ Amur Catfish, Silurus asotus",
+  "lis": "by",
+  "kim": "ffishAsia-and-floraZia",
+  "url": "https://sketchfab.com/3d-models/62643dfb143a48ca97bdb09cd075e680",
+  "yuz": 1205858,
+  "anim": 0,
+  "beg": 19,
+  "gor": 725,
+  "etk": "ナマズ （マナマズ）♀ Amur Catfish, Silurus asotus fish catfish amur ffishasia silurus asotus manamazu",
+  "mb": 50.6,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   23.59,
+   12.37,
+   17.27
+  ]
+ },
+ {
+  "g": "omur",
+  "uid": "ea13cdfc024e47c4a3ef81c983e9fbe0",
+  "ad": "Vertebrate: Crocodile jaw (PRI)",
+  "lis": "cc0",
+  "kim": "DigitalAtlasOfAncientLife",
+  "url": "https://sketchfab.com/3d-models/ea13cdfc024e47c4a3ef81c983e9fbe0",
+  "yuz": 127326,
+  "anim": 0,
+  "beg": 5,
+  "gor": 511,
+  "etk": "Vertebrate: Crocodile jaw (PRI) crocodile bone teeth jaw fossil paleontology montana cretaceous fossils vertebrate chordata chordate",
+  "mb": 4.3,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   1.93,
+   0.88,
+   1.22
+  ]
+ },
+ {
+  "g": "omur",
+  "uid": "a32df78095fa42ca96c631d03022a890",
+  "ad": "Phalacrocorax aristotelis, pelvis",
+  "lis": "by",
+  "kim": "laboratorinatura",
+  "url": "https://sketchfab.com/3d-models/a32df78095fa42ca96c631d03022a890",
+  "yuz": 3378526,
+  "anim": 0,
+  "beg": 1,
+  "gor": 96,
+  "etk": "Phalacrocorax aristotelis, pelvis osteology",
+  "mb": 140.4,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   47.74,
+   39.37,
+   126.5
+  ]
+ },
+ {
+  "g": "omur",
+  "uid": "15e14fc01aa6477d8fb81e215a04a7d9",
+  "ad": "Phalacrocorax carbo, pelvis",
+  "lis": "by",
+  "kim": "laboratorinatura",
+  "url": "https://sketchfab.com/3d-models/15e14fc01aa6477d8fb81e215a04a7d9",
+  "yuz": 3062709,
+  "anim": 0,
+  "beg": 1,
+  "gor": 61,
+  "etk": "Phalacrocorax carbo, pelvis osteology",
+  "mb": 127.4,
+  "eylem": [],
+  "kemik": 0,
+  "boyut": [
+   75.42,
+   75.65,
+   146.93
   ]
  }
 ]
