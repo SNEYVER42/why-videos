@@ -1,33 +1,107 @@
-== bl/kucuk_1,3.5_50_24.txt
-00:00.414  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 24 111.8
-KARE 84 101.8
+== bl/batak_b_3_50_24.txt
+00:00.423  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 72 135.7
 
-== bl/kuru_1,5_50_24.txt
-00:00.338  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 24 21.9
-KARE 120 19.4
+== bl/boy_b_1.5,4.5_50_24.txt
+00:00.418  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 36 54.9
+KARE 108 58.3
 
-== bl/kuspusu_1,3_50_24.txt
-00:00.410  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 24 109.2
-KARE 72 102.6
+== bl/buluntu_b_3_50_24.txt
+00:00.492  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 72 35.1
 
-== bl/kuspusu_5_50_24.txt
-00:00.420  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 120 111.3
+== bl/col_b_3_50_24.txt
+00:00.419  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 72 58.2
 
-== bl/patlama_2.4,4_50_24.txt
-00:00.387  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 57 117.8
-KARE 96 105.9
+== bl/daglar_b_1,5_50_24.txt
+00:00.409  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 40.8
+KARE 120 51.3
 
-PARLAKLIK kucuk/0024 ort 108 üst%5 231
-PARLAKLIK kucuk/0084 ort 113 üst%5 238
-PARLAKLIK kuru/0024 ort 177 üst%5 244
-PARLAKLIK kuru/0120 ort 178 üst%5 244
-PARLAKLIK kuspusu/0024 ort 97 üst%5 147
-PARLAKLIK kuspusu/0072 ort 96 üst%5 141
-PARLAKLIK kuspusu/0120 ort 95 üst%5 141
-PARLAKLIK patlama/0057 ort 89 üst%5 151
-PARLAKLIK patlama/0096 ort 89 üst%5 155
+== bl/dis_b_3_50_24.txt
+00:00.431  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 72 50.2
+
+== bl/gece_b_4.5_50_24.txt
+00:00.343  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 108 96.4
+
+== bl/genc_b_4_50_24.txt
+00:00.326  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 96 45.6
+
+== bl/kazi_b_3_50_24.txt
+00:00.355  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 72 41.2
+
+== bl/kemik_b_1,5_50_24.txt
+00:00.336  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 19.0
+KARE 120 20.0
+
+== bl/kurban_b_3_50_24.txt
+00:00.406  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 72 59.0
+
+== bl/kus_b_4_50_24.txt
+00:00.348  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 96 91.5
+
+== bl/olcu_b_2_50_24.txt
+00:00.418  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 48 33.5
+
+== bl/saldiri_b_2,4_50_24.txt
+00:00.374  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 48 24.3
+KARE 96 25.8
+
+== bl/sayim_3_50_24.txt
+00:00.403  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 72 130.8
+
+== bl/son_b_3_50_24.txt
+00:00.335  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 72 68.6
+
+== bl/supheli_b_1,4.5_50_24.txt
+00:00.298  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 11.9
+KARE 108 11.8
+
+== bl/yedi_b_4_50_24.txt
+00:00.339  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 96 108.4
+
+== bl/yedinci_2.9,7_50_24.txt
+00:00.425  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 69 135.3
+KARE 168 137.5
+
+PARLAKLIK batak_b/0072 ort 79 üst%5 174
+PARLAKLIK boy_b/0036 ort 64 üst%5 153
+PARLAKLIK boy_b/0108 ort 62 üst%5 153
+PARLAKLIK buluntu_b/0072 ort 113 üst%5 126
+PARLAKLIK col_b/0072 ort 163 üst%5 237
+PARLAKLIK daglar_b/0024 ort 113 üst%5 146
+PARLAKLIK daglar_b/0120 ort 109 üst%5 142
+PARLAKLIK dis_b/0072 ort 46 üst%5 148
+PARLAKLIK gece_b/0108 ort 31 üst%5 65
+PARLAKLIK genc_b/0096 ort 85 üst%5 175
+PARLAKLIK kazi_b/0072 ort 109 üst%5 171
+PARLAKLIK kemik_b/0024 ort 41 üst%5 131
+PARLAKLIK kemik_b/0120 ort 36 üst%5 135
+PARLAKLIK kurban_b/0072 ort 73 üst%5 169
+PARLAKLIK kus_b/0096 ort 72 üst%5 133
+PARLAKLIK olcu_b/0048 ort 29 üst%5 116
+PARLAKLIK saldiri_b/0048 ort 114 üst%5 198
+PARLAKLIK saldiri_b/0096 ort 122 üst%5 207
+PARLAKLIK sayim/0072 ort 82 üst%5 164
+PARLAKLIK son_b/0072 ort 0 üst%5 0 KARANLIK
+PARLAKLIK supheli_b/0024 ort 15 üst%5 70 KARANLIK
+PARLAKLIK supheli_b/0108 ort 20 üst%5 81 KARANLIK
+PARLAKLIK yedi_b/0096 ort 20 üst%5 34 KARANLIK
+PARLAKLIK yedinci/0069 ort 82 üst%5 165
+PARLAKLIK yedinci/0168 ort 109 üst%5 155
