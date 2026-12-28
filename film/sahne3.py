@@ -52,7 +52,7 @@ def kure(lo,la,h=0.):
     lo,la=np.radians(np.asarray(lo,float)-IQ[0]),np.radians(np.asarray(la,float));p0=math.radians(IQ[1]);x=np.cos(la)*np.sin(lo);y=np.cos(p0)*np.sin(la)-np.sin(p0)*np.cos(la)*np.cos(lo);z=np.sin(p0)*np.sin(la)+np.cos(p0)*np.cos(la)*np.cos(lo);r=RD+np.asarray(h,float);return np.stack([x*r,y*r,z*r-RD],-1)
 yuk_=lambda h:np.where(h>0,h,h*.10)/63710.*7. # yükseklik 7 kat
 def dunya(gun=(-60,45,60)):
-    gok(None,0,.05,(.02,.03,.05));isik('SUN',gun,(0,0,0),4.6,(1,.95,.87),.01);hafif(1,3);G=np.load(V3('dunya_h.npy')).astype(float);nx,ny=1440,720
+    gok(None,0,.05,(.02,.03,.05));isik('SUN',gun,(0,0,0),4.6,(1,.95,.87),.01);hafif(1,3);V3('dunya.jpg');V3('yama.jpg');G=np.load(V3('dunya_h.npy')).astype(float);nx,ny=1440,720
     def agk(lo,la,h,uv,res,ad,al):
         n,m=lo.shape;i=np.arange(n*m).reshape(n,m);f=np.stack([i[:-1,:-1],i[:-1,1:],i[1:,1:],i[1:,:-1]],-1).reshape(-1,4);q=N(ad);t=q.res(res);b=q('RGBToBW',{0:t}).outputs[0];kr=q('SeparateColor',{0:t});de=q.ara(q.mt('SUBTRACT',kr.outputs[2],q.mt('MAXIMUM',kr.outputs[0],kr.outputs[1])),.0,.03);c=q('HueSaturation',{'Color':t,'Saturation':1.12,'Value':1.25}).outputs[0]
         o=ag(ad,kure(lo,la,h).reshape(-1,3),f,[q.bag(Base_Color=c,Roughness=q.ara(de,0,1,.95,.42),Specular_IOR_Level=q.ara(de,0,1,.05,.4),Normal=q.kab(b,.25,.03))],uv.reshape(-1,2)[f]);return o
@@ -125,6 +125,6 @@ def cene():
     for m in list(k.o.data.materials)[:-1]: # deri: ısırıkta saydamlaşır, dişler ve kemik görünür
         q=N('',m);out=next(x for x in q.t.nodes if x.type=='OUTPUT_MATERIAL');yz=out.inputs[0].links[0].from_socket;lw=q('LayerWeight',{'Blend':.35}).outputs[1];w=q('Value');SF.append(w.outputs[0]);fa=q.mt('ADD',q.mt('MULTIPLY',q.mt('SUBTRACT',1.,w.outputs[0]),1.),q.mt('MULTIPLY',w.outputs[0],q.mt('ADD',.05,q.mt('MULTIPLY',q.mt('POWER',lw,2.2),.75))));q.t.links.new(q('MixShader',{0:fa,1:q('BsdfTransparent',{'Color':(.93,.95,.97)}).outputs[0],2:yz}).outputs[0],out.inputs[0])
     bpy.context.scene.cycles.transparent_max_bounces=24;S.ONCE.append(lambda t:[setattr(x,'default_value',float(ss(TB+.15,TB+1.2,t))) for x in SF] and 0)
-    dyn(k.o,lambda t:k.poz(kp(t),.03,.3));har(k.o,lambda t:yon((-xm,0,z0+.004*math.sin(max(0,t-TB)*38)*math.exp(-max(0,t-TB)*7)*(t>TB))));o=S.kemikag();sg=.80;har(o,lambda t:Matrix.LocRotScale((0,0,-.004+.003*math.sin(max(0,t-TB)*38)*math.exp(-max(0,t-TB)*7)*(t>TB)),Euler((.3,0,PI/2)),(sg*1.25,sg,sg)))
+    dyn(k.o,lambda t:k.poz(kp(t),.03,.3));har(k.o,lambda t:yon((-xm,0,z0+.004*math.sin(max(0,t-TB)*38)*math.exp(-max(0,t-TB)*7)*(t>TB))));o=S.kemikag();sg=.80;har(o,lambda t:Matrix.LocRotScale((0,0,.005+.003*math.sin(max(0,t-TB)*38)*math.exp(-max(0,t-TB)*7)*(t>TB)),Euler((.3,0,PI/2)),(sg*1.25,sg,sg)))
     isik('AREA',(.9,1.5,1.2),(-.05,0,.02),88,(1,.88,.70),.4,1.2);isik('AREA',(-1.2,-1.4,.7),(0,0,0),46,(.5,.68,1),.4,1.4);isik('AREA',(1.6,-.5,.1),(0,0,0),30,(1,.92,.82),.5,.5)
     kamera(cam(((.62,1.42,.20),(.36,1.02,.12)),((-.10,0,.03),(-.05,0,.02)),50,5.6,T))
