@@ -1,0 +1,17 @@
+name: arsiv
+on: {push: {branches: [main], paths: ['ses/arsiv/liste.txt', 'ses/arsiv/cek.py']}}
+permissions: {contents: write}
+jobs:
+  arsiv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - working-directory: ses/arsiv
+        run: |
+          set -eo pipefail
+          sudo apt-get install -yq ffmpeg >/dev/null; pip install -q tensorflow-cpu tensorflow_hub 'setuptools<80'
+          python cek.py 2>&1 | grep -v tensorflow | tee rapor.txt || true
+          git config user.name arsiv; git config user.email noreply@anthropic.com
+          git add -A .; git commit -qm "Arşiv sesleri"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 4; done

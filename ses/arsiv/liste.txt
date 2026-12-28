@@ -1,0 +1,7 @@
+kazi 3000 20000 digging dirt trowel
+kemik 200 4000 bone crack
+sualti 8000 90000 underwater ambience
+gecis 700 5000 soft whoosh
+gumbur 4000 60000 earth rumble
+kus 500 12000 ostrich
+tepe 700 8000 bear growl
