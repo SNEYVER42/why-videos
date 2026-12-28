@@ -1,0 +1,19 @@
+name: kurgu
+on: {push: {branches: [main], paths: ['film/kurgu.txt']}}
+permissions: {contents: write, actions: read}
+jobs:
+  kurgu:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc; df -h / | tail -1
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p film/bl; for r in $(cat film/kurgu.txt); do gh run download $r -D /tmp/r$r -p 'f-*'; for d in /tmp/r$r/*/; do cp -r "$d". film/bl/; done; rm -rf /tmp/r$r; done
+          for b in $(git ls-remote --heads origin 'kareler*' | sed 's#.*heads/##'); do git clone -q --depth 1 -b $b https://github.com/SNEYVER42/why-videos /tmp/$b; for t in /tmp/$b/*.tar; do tar -xf $t -C film/bl; done; rm -rf /tmp/$b; done; df -h / | tail -1
+      - working-directory: film
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null); pip install -q pillow numpy opencv-python-headless; set -o pipefail; python3 kurgu.py 2>&1 | tee kurgu_rapor.txt
+          gh release upload bolum-1 cikti/library_of_why_01_cut.mp4 cikti/kurgu_onizleme.mp4 --clobber
+          mkdir -p deneme; cp cikti/kurgu_kareler.jpg deneme/; git config user.name kurgu; git config user.email noreply@anthropic.com; git add -f deneme/kurgu_kareler.jpg kurgu_rapor.txt; git commit -qm "Kurgu taslağı kareleri"; git pull -q --rebase; git push -q
