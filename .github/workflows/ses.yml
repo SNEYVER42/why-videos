@@ -1,5 +1,5 @@
 name: ses
-on: {push: {branches: [main], paths: ['ses/adres.txt', '.github/workflows/ses.yml']}}
+on: {push: {branches: [main], paths: ['ses/adres.txt', 'ses/kontrol.py', '.github/workflows/ses.yml']}}
 permissions: {contents: write}
 jobs:
   ses:

@@ -1,9 +1,12 @@
 # Okunan sesi yazıya döker, metinle karşılaştırır; kelime zamanlarını kurgu için kaydeder.
-import re,json,difflib
+import re,json,difflib,subprocess
+import numpy as np
 from faster_whisper import WhisperModel
 N=lambda s:re.sub(r"[^a-z0-9' ]",' ',re.sub(r'\[.*?\]',' ',s.lower().replace('’',"'")).replace('-',' ')).split()
+# dosyayı ffmpeg açar: faster-whisper'ın kendi okuyucusu yeni PyAV ile düşüyor
+X=np.frombuffer(subprocess.run('ffmpeg -v error -i ses/anlatim.wav -ac 1 -ar 16000 -f f32le -',shell=True,capture_output=True,check=True).stdout,np.float32)
 m=WhisperModel('small.en',compute_type='int8');W=[]
-for s in m.transcribe('ses/anlatim.wav',word_timestamps=True)[0]:W+=[(w.word.strip(),round(w.start,2),round(w.end,2)) for w in s.words]
+for s in m.transcribe(X,word_timestamps=True)[0]:W+=[(w.word.strip(),round(w.start,2),round(w.end,2)) for w in s.words]
 json.dump(W,open('ses/zaman.json','w'))
 a=N(' '.join(open(f'ses/{i}.txt').read() for i in(1,2,3)));b=[];Z=[]
 for w,x,_ in W:
