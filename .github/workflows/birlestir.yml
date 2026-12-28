@@ -9,6 +9,7 @@ jobs:
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           mkdir -p film/bl; for r in $(cat film/birlestir.txt); do gh run download $r -D /tmp/r$r -p 'f-*'; for d in /tmp/r$r/*/; do cp -r "$d". film/bl/; done; rm -rf /tmp/r$r; done
+          git clone -q --depth 1 -b kareler https://github.com/SNEYVER42/why-videos /tmp/k && for t in /tmp/k/*.tar; do tar -xf $t -C film/bl; done || echo 'Colab karesi yok'
       - working-directory: film
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |

@@ -4,5 +4,7 @@
 - Eastern Painted Turtle (Model 64A): DigitalLife3D, CC BY 4.0, changed. https://sketchfab.com/3d-models/154214dec4c14e959e975aa8d17b1578
 - Elephant: onderonvermez, CC BY 4.0, changed. https://sketchfab.com/3d-models/93c389f9be37411c9ae4e97ef08bbeee
 - Turtle Shell scan: tyjajack, CC BY 4.0, changed. https://sketchfab.com/3d-models/7687e23fc367473f8680dc4029545cb3
+- Eremotherium laurillardi skeleton: Smithsonian Institution, CC0. https://sketchfab.com/3d-models/216182910e0345d2a021d56787a63b96
+- Alligator Skull: RISDNaturelab, CC BY 4.0, changed. https://sketchfab.com/3d-models/47e21ba8ab594048a5e6174938a46665
 - Plants, ground, sky: Poly Haven, CC0. https://polyhaven.com
 - Models found through Objaverse (Allen Institute for AI), ODC-By.
