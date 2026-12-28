@@ -98,5 +98,5 @@ if __name__=='__main__':
     open('cikti/k.txt','w').write(''.join(f"file '{x}'\n" for x in L))
     if secim is not P:sys.exit()
     c=lambda k:subprocess.run(k,shell=True,check=True)
-    c(f"ffmpeg -y -loglevel error -f concat -safe 0 -i cikti/k.txt -i ../ses/library_of_why_01_voice.mp3 -filter_complex '[1:a]adelay={int(ON*1000)}:all=1,loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000,apad[a]' -map 0:v -map '[a]' -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart cikti/library_of_why_01_cut.mp4")
+    c(f"ffmpeg -y -loglevel error -f concat -safe 0 -i cikti/k.txt -i ../ses/library_of_why_01_mix.mp3 -filter_complex '[1:a]apad[a]' -map 0:v -map '[a]' -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart cikti/library_of_why_01_cut.mp4")
     c("ffmpeg -y -loglevel error -i cikti/library_of_why_01_cut.mp4 -vf scale=1280:-2 -c:v libx264 -crf 25 -preset medium -c:a aac -b:a 128k -movflags +faststart cikti/kurgu_onizleme.mp4 && ffmpeg -y -loglevel error -i cikti/kurgu_onizleme.mp4 -vf fps=1/4,scale=320:-2,tile=10x14 -frames:v 1 cikti/kurgu_kareler.jpg && ls -la cikti/*cut* cikti/kurgu* && ffprobe -v error -show_entries format=duration,size -of compact cikti/library_of_why_01_cut.mp4")
