@@ -1,14 +1,16 @@
 name: varlik
-on: {push: {branches: [main], paths: ['.github/workflows/varlik.yml']}}
+on: {push: {branches: [main], paths: ['film/hazirla2.py','film/kimlik2.json','.github/workflows/varlik.yml']}}
 permissions: {contents: write}
 jobs:
   ver:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/cache/restore@v4
-        with: {path: film/varlik, key: "varlik-${{ hashFiles('film/hazirla.py','film/kimlik.json') }}", fail-on-cache-miss: true}
-      - working-directory: film/varlik
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - uses: actions/cache@v4
+        with: {path: film/varlik2, key: "varlik2-${{ hashFiles('film/hazirla2.py','film/kimlik2.json') }}"}
+      - working-directory: film
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          ls -la | head -40; gh release create varlik kayman.npz kayman*.png fil.npz fil*.png --title "Hazırlanmış modeller" --notes "Kaynaklar: KAYNAKLAR.md"
+          bash kur.sh; pip install -q scipy scikit-image; set -o pipefail; python3 hazirla2.py 2>&1 | grep -vE 'INFO|^$' | tail -20; ls -la varlik2; gh release upload varlik varlik2/* --clobber
