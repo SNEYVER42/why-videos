@@ -24,8 +24,8 @@ def zaman(hizli):
     return UniPCMultistepScheduler(**a,solver_order=1,disable_corrector=[0,1,2,3]) if hizli else UniPCMultistepScheduler(**a)
 
 def lora_oku(k):
-    # düşük gürültü dosyasında Wan 2.2'de bulunmayan görsel kolu (add_k/add_v) da var; atılıyor
-    return {a:v for a,v in WanImageToVideoPipeline.lora_state_dict(LORA,weight_name=L%k).items() if '.add_k_proj' not in a and '.add_v_proj' not in a}
+    # düşük gürültü dosyasında Wan 2.2'de bulunmayan görsel kolu (add_k, add_v, image_embedder) da var; atılıyor
+    return {a:v for a,v in WanImageToVideoPipeline.lora_state_dict(LORA,weight_name=L%k).items() if not any(x in a for x in('.add_k_proj','.add_v_proj','.image_embedder'))}
 
 def lora_tak(p,sd=None):
     y,d=sd or map(lora_oku,('high','low'))
