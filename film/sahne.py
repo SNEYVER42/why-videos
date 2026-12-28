@@ -4,6 +4,23 @@ from ortak import *
 SURE=dict(kemik=6.5,kurban=8,su=8,pusu=5.5,patlama=5.5,harita1=8.5,kesit=10,kazi=7,izdis=6,batak=7,yedi=8,sayim=10,kurek=5.5,ince=5,yassi=5,kucuk=4.5,supheli=8,olcu=7,cene=6,genc=7.5,harita2=8,col=7,kusbacak=6,kus=6,kuspusu=6,buluntu=6,kabuk=10,bosluk=5,kiyi=9,boy=8,dis=6,saldiri=5.5,fil1=4,fil2=3.5,kalca=6,iyilesme=6,kacis=7.5,yedinci=8,son=9,daglar=9,kuru=6.5,gece=9.5) # sıra = kurgu sırası
 # İkinci açılar: "<sahne>_b" aynı seti başka kameradan çizer. (kamera ilk/son, bakılan ilk/son, mm, f, odak ya da None)
 IKINCI=dict(
+kemik_c=(((-.26,-.10,.16),(-.16,-.14,.10)),((-.05,0,.01),(.03,0,.01)),85,8.,None),
+kemik_d=(((.05,-.05,.36),(-.03,-.06,.30)),((.03,0,0),(-.03,0,0)),60,8.,None),
+izdis_b=(((.10,-.13,.07),(.06,-.12,.045)),((0,0,.004),(0,0,0)),70,11.,None),
+kurban_c=(((1.4,.9,.35),(1.1,.6,.36)),((-.7,-1.1,.38),(-.7,-1.1,.36)),45,4.,None),
+patlama_b=(((1.6,.8,.50),(1.4,.6,.45)),((-.6,-1.1,.35),(-.6,-1.1,.30)),45,4.,None),
+batak_c=(((1.6,1.2,.55),(1.2,.4,.45)),((2.5,-9,.1),(1.2,-9,.1)),70,4.,None),
+yedi_c=(((1.2,-.6,.35),(.8,-1.4,.30)),((1.5,-6.5,.05),(1.5,-6.5,.05)),85,4.,None),
+genc_c=(((5.2,-2.4,-2.9),(6.0,-2.2,-2.6)),((-3,-.5,-1.9),(2,-.4,-1.8)),32,4.,None),
+boy_c=(((.5,-1.2,-4.0),(1.5,-1.4,-3.9)),((-3.5,.3,-1.6),(2,.7,-1.5)),24,4.,None),
+cene_b=(((-.75,1.1,.35),(-.45,.95,.22)),((-.10,0,.03),(-.05,0,.02)),60,5.6,None),
+col_c=(((-3,-5,2.2),(-1,-6,2.0)),((5,-18,1.2),(4,-18,1.2)),35,8.,None),
+kuru_b=(((1.6,1.0,.35),(1.0,.3,.30)),((-1.5,-5,0),(-.8,-5,0)),50,5.6,None),
+daglar_c=(((30,-48,16),(16,-50,20)),((-10,60,8),(0,60,8)),60,11,90.),
+buluntu_c=(((-1.6,-.9,.35),(-1.1,-1.1,.30)),((.1,0,.14),(0,0,.14)),60,4.,None),
+kiyi_b=(((-2.9,.2,.40),(-2.2,.3,.38)),((-1.6,-1.55,.10),(-.8,-1.55,.10)),60,4.,None),
+saldiri_c=(((.9,.5,.50),(.7,.3,.48)),((-1.0,-2.6,.30),(-1.1,-2.6,.34)),60,4.,None),
+kucuk_b=(((-1.3,.1,.16),(-1.15,-.1,.14)),((-.72,-1.02,.04),(-.62,-1.02,.04)),70,4.,None),
 su_b=(((2.3,-1.4,.36),(1.9,-2.5,.28)),((1.2,-6.3,.08),(1.2,-6.0,.08)),60,4.,None),
 kurek_b=(((-3.9,-1.7,-1.95),(-1.7,-2.1,-1.75)),((-2.0,0,-1.75),(.7,0,-1.74)),38,4.,None),
 ince_b=(((-2.9,-.95,-2.25),(-1.3,-1.15,-2.25)),((-1.5,0,-2.44),(.1,0,-2.44)),45,4.,None),
@@ -32,7 +49,8 @@ kus_b=(((-.2,-1.7,1.9),(4.4,-1.8,2.2)),((-.2,1,2.1),(4.4,1,2.3)),42,4.,None),
 _S={};
 for _k,_v in SURE.items(): # ikinci açı kurguda aslından hemen sonra gelir
     _S[_k]=_v
-    if _k+'_b' in IKINCI:_S[_k+'_b']=6.
+    for _e in '_b','_c','_d':
+        if _k+_e in IKINCI:_S[_k+_e]=6.
 SURE=_S
 def cam(P,H,mm,fs,T,oda=None): # tek yönlü, yumuşak kamera
     k=lambda t:t/T*.55+.45*float(ss(0,T,t));return lambda t:(tuple(lerp(P[0],P[1],k(t))),tuple(lerp(H[0],H[1],k(t))),mm,fs)+((oda(t),) if oda else ())
@@ -158,11 +176,12 @@ def kacis():
 def son():
     T=SURE['son'];KARSI[0]=0;gok('river_walk_1',1.5,.85);isik('SUN',(-6,4,7),(0,0,0),3.6,(1,.88,.66),.03);orman(lambda x,y:abs(x+.1)<1.8 and y<2.6,1.2,False,12);a=Kaplumbaga(1.9,True);k=Kayman(10,kuru=1.);Yk=-1.35;X=lambda t:-.2-.21*t;ip=[(X(i*.62)-.55,Yk,i*.62-3,.011) for i in range(22)];E=[(1.7,-8.2,1.0,.012),(1.7,-7.9,6.6,.02)]
     su(SX,sik(-2.5,-46,6,330),lambda x,y,t:(halka(x,y,t,ip+E),0*x));dyn(a.o,lambda t:a.poz(t/4.6));har(a.o,lambda t:yon((X(t),Yk,-.24+.012*math.sin(t*1.9)),PI-.05,.02*math.sin(t*1.9),.015*math.sin(t*1.3)));dyn(k.o,lambda t:k.poz(0,.3,t*.4));har(k.o,lambda t:yon((1.7,-7.4,-k.tepe+.15-.62*float(ss(6.3,8.8,t))),PI/2+.15,0));sis(.005,(.14,.17,.09),(.36,.40,.25));kamera(kcam(((-.55,1.25,.62),(.30,.95,.52)),((-.6,-1.4,.12),(1.1,-4.5,.08)),37,2.8,T,lambda t:float(lerp(2.75,8.4,ss(4.2,6.2,t)))))
+taban=lambda a:a[:-2] if a in IKINCI else a
 ONCE=[];AGIR={'su','kiyi','sayim','yedinci','batak','patlama','kus','kurban','saldiri','dis','yedi','son','kuspusu'}
 F=dict(kemik=kemik,su=su_,buluntu=buluntu,kabuk=kabuk,bosluk=bosluk,kiyi=kiyi_,boy=boy,dis=dis,saldiri=saldiri,fil1=fil1,fil2=fil2,iyilesme=iyilesme,kacis=kacis,son=son)
 if __name__=='__main__':
     ad,kr=sys.argv[1:3];ol=int(sys.argv[3]) if len(sys.argv)>3 else 100;orn=int(sys.argv[4]) if len(sys.argv)>4 else 48;n=round(SURE[ad]*FPS)
-    if os.environ.get('KART') and ad.removesuffix('_b') in AGIR: # Colab: ağaçlı 5 sahne birden 40 GB kartı doldurdu
+    if os.environ.get('KART') and taban(ad) in AGIR: # Colab: ağaçlı 5 sahne birden 40 GB kartı doldurdu
         import fcntl,time;yer=[open(f'/tmp/agir{i}','w') for i in range(3)]
         def al(y):
             try:fcntl.flock(y,fcntl.LOCK_EX|fcntl.LOCK_NB);return True
@@ -172,7 +191,7 @@ if __name__=='__main__':
     if ad not in F:import sahne2;import sahne3,sahne4,sahne5;F.update(sahne5.F5);F.update(sahne2.F2);F.update(sahne4.F4);F.update(sahne3.F3);ONCE=sahne2.S.ONCE
     if ad in IKINCI:
         import ortak;P,H,mm,fs,o=IKINCI[ad];SURE[ad[:-2]]=max(SURE[ad],SURE[ad[:-2]]);ortak.ACI.append(cam(P,H,mm,fs,SURE[ad],(lambda t:o) if o else None))
-    F[ad.removesuffix('_b')]();cik=f'bl/{ad}';os.makedirs(cik,exist_ok=True)
+    F[taban(ad)]();cik=f'bl/{ad}';os.makedirs(cik,exist_ok=True)
     if kr=='k':
         for t in(.3,SURE[ad]*.5,SURE[ad]-.3): # önü kapanıyor mu, kamera bir şeyin içinde mi
             i=int(t*FPS);[g(t) for g in ONCE];hazir(i);sc=bpy.context.scene;dg=bpy.context.evaluated_depsgraph_get();c=sc.camera;fr=[c.matrix_world@v for v in c.data.view_frame(scene=sc)];o=c.matrix_world.translation;fd=c.data.dof.focus_distance;Y=[]
