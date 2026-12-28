@@ -87,7 +87,7 @@ def harita2(): # Peru → Kolombiya, 800 km kuzey
 # --- toprak kesiti: bugünün ormanından 13 milyon yıl aşağı ---
 @sahne
 def kesit():
-    T=SURE['kesit'];gok('river_walk_1',1.05,.75);isik('SUN',(3.2,7,7.5),(0,0,0),3.4,(1,.88,.68),.02);hafif(2);bpy.context.scene.render.motion_blur_shutter=.16;DB=-12.6;ust=lambda x,y:.10+.07*np.sin(x*.9+.6)+.05*np.sin(x*2.3+y)+puruz(x,y)*.8;yz=lambda x:-.02+0*x
+    T=SURE['kesit'];gok('river_walk_1',1.05,1.5);isik('SUN',(3.2,9,5.2),(0,0,0),4.4,(1,.88,.68),.02);hafif(2);bpy.context.scene.render.motion_blur_shutter=.16;DB=-12.6;ust=lambda x,y:.10+.07*np.sin(x*.9+.6)+.05*np.sin(x*2.3+y)+puruz(x,y)*.8;yz=lambda x:-.02+0*x
     toprak(lambda x,y:ust(x,y),sik(0,-24,24,420),.03-np.r_[0,np.geomspace(.02,30,300)][::-1],'forest_ground_04',.5,(.80,.72,.55),False,.03)
     nx,nz=640,1500;X=np.linspace(-4.6,4.6,nx);q=np.linspace(0,1,nz);x,q=np.meshgrid(X,q,indexing='ij');us=ust(X,0*X-.06)[:,None];z=us+(DB-2.6-us)*q
     kat=[-.55,-1.7,-2.5,-4.1,-4.7,-6.5,-7.1,-8.9,-9.5,-11.2];dal=lambda x,i:.10*np.sin(x*(.5+.13*i)+i*1.7)+.05*np.sin(x*1.9+i*2.9)+.03*np.sin(x*4.7+i);A_=A2._alan(512,512,1.5,31,3);B_=A2._alan(512,512,.9,32,10);al=lambda Z,o:Z[(x*o*51).astype(int)%512,(z*o*51).astype(int)%512];cik=np.zeros_like(x);id_=np.zeros_like(x)
@@ -125,6 +125,6 @@ def cene():
     for m in list(k.o.data.materials)[:-1]: # deri: ısırıkta saydamlaşır, dişler ve kemik görünür
         q=N('',m);out=next(x for x in q.t.nodes if x.type=='OUTPUT_MATERIAL');yz=out.inputs[0].links[0].from_socket;lw=q('LayerWeight',{'Blend':.35}).outputs[1];w=q('Value');SF.append(w.outputs[0]);fa=q.mt('ADD',q.mt('MULTIPLY',q.mt('SUBTRACT',1.,w.outputs[0]),1.),q.mt('MULTIPLY',w.outputs[0],q.mt('ADD',.05,q.mt('MULTIPLY',q.mt('POWER',lw,2.2),.75))));q.t.links.new(q('MixShader',{0:fa,1:q('BsdfTransparent',{'Color':(.93,.95,.97)}).outputs[0],2:yz}).outputs[0],out.inputs[0])
     bpy.context.scene.cycles.transparent_max_bounces=24;S.ONCE.append(lambda t:[setattr(x,'default_value',float(ss(TB+.15,TB+1.2,t))) for x in SF] and 0)
-    dyn(k.o,lambda t:k.poz(kp(t),.03,.3));har(k.o,lambda t:yon((-xm,0,z0+.004*math.sin(max(0,t-TB)*38)*math.exp(-max(0,t-TB)*7)*(t>TB))));o=S.kemikag();sg=.80;har(o,lambda t:Matrix.LocRotScale((0,0,.010+.003*math.sin(max(0,t-TB)*38)*math.exp(-max(0,t-TB)*7)*(t>TB)),Euler((.3,0,PI/2)),(sg*1.25,sg,sg)))
-    isik('AREA',(.9,1.5,1.2),(-.05,0,.02),34,(1,.86,.66),.4,1.2);isik('AREA',(-1.2,-1.4,.7),(0,0,0),20,(.5,.68,1),.4,1.4);isik('AREA',(1.6,-.5,.1),(0,0,0),9,(1,.92,.82),.5,.5)
+    dyn(k.o,lambda t:k.poz(kp(t),.03,.3));har(k.o,lambda t:yon((-xm,0,z0+.004*math.sin(max(0,t-TB)*38)*math.exp(-max(0,t-TB)*7)*(t>TB))));o=S.kemikag();sg=.80;har(o,lambda t:Matrix.LocRotScale((0,0,-.004+.003*math.sin(max(0,t-TB)*38)*math.exp(-max(0,t-TB)*7)*(t>TB)),Euler((.3,0,PI/2)),(sg*1.25,sg,sg)))
+    isik('AREA',(.9,1.5,1.2),(-.05,0,.02),88,(1,.88,.70),.4,1.2);isik('AREA',(-1.2,-1.4,.7),(0,0,0),46,(.5,.68,1),.4,1.4);isik('AREA',(1.6,-.5,.1),(0,0,0),30,(1,.92,.82),.5,.5)
     kamera(cam(((.62,1.42,.20),(.36,1.02,.12)),((-.10,0,.03),(-.05,0,.02)),50,5.6,T))
