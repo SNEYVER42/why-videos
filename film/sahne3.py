@@ -30,15 +30,15 @@ def patlama():
         u=np.clip((x-x0)/dx,0,nx-1.001);v=np.clip((y-y0)/dx,0,ny-1.001);a,b=u.astype(int),v.astype(int);u=u-a;v=v-b;return Z[i][a,b]*(1-u)*(1-v)+Z[i][a+1,b]*u*(1-v)+Z[i][a,b+1]*(1-u)*v+Z[i][a+1,b+1]*u*v
     def yuzey(hal):
         def fn(x,y,t):
-            q=np.clip(t*FPS,0,n-1.001);i=int(q);w=q-i;m=ara(MA[None],x,y,0)*((x>x0)&(x<X_[-1])&(y>y0)&(y<Y_[-1]));h=ara(H,x,y,i)*(1-w)+ara(H,x,y,i+1)*w;k=ara(KP,x,y,i)*(1-w)+ara(KP,x,y,i+1)*w;return hal(x,y,t)*(1-.7*m)+h*m,k*m*.85
+            q=np.clip(t*FPS,0,n-1.001);i=int(q);w=q-i;m=ara(MA[None],x,y,0)*((x>x0)&(x<X_[-1])&(y>y0)&(y<Y_[-1]));h=ara(H,x,y,i)*(1-w)+ara(H,x,y,i+1)*w;k=ara(KP,x,y,i)*(1-w)+ara(KP,x,y,i+1)*w;return hal(x,y,t)*(1-.7*m)+h*m,k*m*.55
         return su(sik(-.9,-42,42,560),sik(-1.5,-46,6,480),fn)
-    A2.pusu(yuzey);mt=duz('sicrama',(.80,.77,.70),.07,Transmission_Weight=.80,IOR=1.33);E=[]
+    A2.pusu(yuzey);bpy.context.scene.cycles.transmission_bounces=8;bpy.context.scene.cycles.max_bounces=8;mt=duz('sicrama',(.80,.77,.70),.07,Transmission_Weight=.80,IOR=1.33);E=[]
     def kare(t):
         while E:o=E.pop();m=o.data;bpy.data.objects.remove(o);bpy.data.meshes.remove(m)
         i=min(n-1,int(round(t*FPS)));p=P[B[i]:B[i+1]].astype(np.float64);w=W[B[i]:B[i+1]].astype(np.float64);kid=I[B[i]:B[i+1]];q=p[:,2]>ara(H,p[:,0],p[:,1],i)*ara(MA[None],p[:,0],p[:,1],0)+.4*dx;p,w,kid=p[q],w[q],kid[q]
         if len(p)<30:return 0
         # toplu parçacıklar tek su tabakası, tek kalanlar ince damla
-        g=dx*.36;lo=p.min(0)-6*g;hi=p.max(0)+6*g;N_=np.ceil((hi-lo)/g).astype(int)+1;D=np.zeros(N_,np.float32);u=((p-lo)/g).astype(int);np.add.at(D,tuple(u.T),1.);D=gf(D,1.45);es=.0135;iz=D[tuple(u.T)]<.030
+        g=dx*.36;lo=p.min(0)-6*g;hi=p.max(0)+6*g;N_=np.ceil((hi-lo)/g).astype(int)+1;D=np.zeros(N_,np.float32);u=((p-lo)/g).astype(int);np.add.at(D,tuple(u.T),1.);D=gf(D,1.15);es=.030;wn=(np.indices(N_).reshape(3,-1).T*g+lo);D*=(.62+.38*np.sin(wn@np.array([61.,37,23])+3*np.sin(wn@np.array([19.,-47,31])))*np.sin(wn@np.array([-29.,53,41])+2)).reshape(N_).astype(np.float32);iz=D[tuple(u.T)]<.045
         if D.max()>es*1.5:
             v,f,_,_=marching_cubes(D,es);s=np.zeros((*N_,3),np.float32);np.add.at(s,tuple(u.T),w.astype(np.float32));vj=np.round(v).astype(int);vz=np.stack([gf(s[...,l],2.)[tuple(vj.T)] for l in range(3)],1)/np.maximum(gf((lambda z:(np.add.at(z,tuple(u.T),1.),z)[1])(np.zeros(N_,np.float32)),2.)[tuple(vj.T)],1e-5)[:,None];E.append(agkur('tabaka',v*g+lo,f[:,::-1],mt,vz))
         z=np.flatnonzero(iz)
@@ -87,8 +87,8 @@ def harita2(): # Peru → Kolombiya, 800 km kuzey
 # --- toprak kesiti: bugünün ormanından 13 milyon yıl aşağı ---
 @sahne
 def kesit():
-    T=SURE['kesit'];gok('river_walk_1',1.05,.75);isik('SUN',(3.2,7,7.5),(0,0,0),3.4,(1,.88,.68),.02);hafif(2);DB=-12.6;ust=lambda x,y:.10+.07*np.sin(x*.9+.6)+.05*np.sin(x*2.3+y)+puruz(x,y)*.8;yz=lambda x:-.02+0*x
-    toprak(lambda x,y:ust(x,y),sik(0,-24,24,420),-.06-np.r_[0,np.geomspace(.02,30,300)][::-1],'forest_ground_04',.5,(.80,.72,.55),False,.03)
+    T=SURE['kesit'];gok('river_walk_1',1.05,.75);isik('SUN',(3.2,7,7.5),(0,0,0),3.4,(1,.88,.68),.02);hafif(2);bpy.context.scene.render.motion_blur_shutter=.16;DB=-12.6;ust=lambda x,y:.10+.07*np.sin(x*.9+.6)+.05*np.sin(x*2.3+y)+puruz(x,y)*.8;yz=lambda x:-.02+0*x
+    toprak(lambda x,y:ust(x,y),sik(0,-24,24,420),.03-np.r_[0,np.geomspace(.02,30,300)][::-1],'forest_ground_04',.5,(.80,.72,.55),False,.03)
     nx,nz=640,1500;X=np.linspace(-4.6,4.6,nx);q=np.linspace(0,1,nz);x,q=np.meshgrid(X,q,indexing='ij');us=ust(X,0*X-.06)[:,None];z=us+(DB-2.6-us)*q
     kat=[-.55,-1.7,-2.5,-4.1,-4.7,-6.5,-7.1,-8.9,-9.5,-11.2];dal=lambda x,i:.10*np.sin(x*(.5+.13*i)+i*1.7)+.05*np.sin(x*1.9+i*2.9)+.03*np.sin(x*4.7+i);A_=A2._alan(512,512,1.5,31,3);B_=A2._alan(512,512,.9,32,10);al=lambda Z,o:Z[(x*o*51).astype(int)%512,(z*o*51).astype(int)%512];cik=np.zeros_like(x);id_=np.zeros_like(x)
     for i,k in enumerate(kat):b=ss(.03,-.03,z-(k+dal(x,i)));id_+=b;cik+=b*(.10 if i%2 else -.10)
@@ -97,7 +97,7 @@ def kesit():
     R=[(.050,.030,.016),(.20,.105,.050),(.30,.175,.085),(.36,.25,.14),(.17,.115,.072),(.33,.22,.12),(.050,.040,.034),(.21,.19,.155),(.036,.032,.030),(.155,.175,.17),(.115,.140,.145)];rm=n('ValToRGB',{0:n.mt('DIVIDE',kt,10.)});e=rm.color_ramp.elements
     while len(e)<11:e.new(.5)
     for j,c in enumerate(R):e[j].position=j/10;e[j].color=(*c,1)
-    c=n.mix(1.,rm.outputs[0],n.mix(n.ara(n.mt('ADD',n.mt('MULTIPLY',ip,.6),n.mt('MULTIPLY',g,.4)),.34,.64),(.55,.52,.50),(1.35,1.30,1.22)),blend_type='MULTIPLY');ta=n('TexVoronoi',{'Vector':n('Mapping',{'Vector':p,'Scale':(1,1,1.5)}).outputs[0],'Scale':7.});cak=n.mt('MULTIPLY',n.ara(ta.outputs[0],.30,.22),n.ara(n('SeparateColor',{0:ta.outputs[1]}).outputs[0],.80,.84));c=n.mix(cak,c,n.mix(g2,(.16,.12,.09),(.46,.40,.33)));is_=n.ara(n.mt('ADD',sz,n.mt('MULTIPLY',g,1.2)),-6.2,-8.4)
+    c=n.mix(1.,rm.outputs[0],n.mix(n.ara(n.mt('ADD',n.mt('MULTIPLY',ip,.6),n.mt('MULTIPLY',g,.4)),.34,.64),(.55,.52,.50),(1.35,1.30,1.22)),blend_type='MULTIPLY');ta=n('TexVoronoi',{'Vector':n('Mapping',{'Vector':p,'Scale':(1,1,1.5)}).outputs[0],'Scale':7.});cak=n.mt('MULTIPLY',n.ara(ta.outputs[0],.30,.22),n.ara(n('SeparateColor',{0:ta.outputs[1]}).outputs[0],.80,.84));c=n.mix(cak,c,n.mix(g2,(.13,.10,.075),(.30,.25,.20)));is_=n.ara(n.mt('ADD',sz,n.mt('MULTIPLY',g,1.2)),-6.2,-8.4)
     o=ag('kesit',np.stack([x,y,z],-1).reshape(-1,3),f,[n.bag(Base_Color=c,Roughness=n.mix(is_,(.92,)*3,n.mix(g2,(.34,)*3,(.72,)*3)),Specular_IOR_Level=.3,Normal=n.kab(n.mt('ADD',n.mt('ADD',n.mt('MULTIPLY',g2,.8),n.gur(38,8,p)),n.mt('ADD',n.mt('MULTIPLY',ip,.6),n.mt('MULTIPLY',cak,1.2))),.75,.03))]);oznitelik(o,'kat',id_)
     r=np.random.RandomState(8);yy=lambda a,b:float(y[int((a+4.6)/9.2*(nx-1)),min(nz-1,int(np.interp(-b,-z[int((a+4.6)/9.2*(nx-1))],np.arange(nz))))])
     def boru(P,r0,r1,mt,ns=9):

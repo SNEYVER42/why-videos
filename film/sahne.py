@@ -1,7 +1,7 @@
 # python3 sahne.py <sahne> <kare,kare | parça/toplam> [ölçek%] [örnek] → bl/<sahne>/0000.png
 import sys
 from ortak import *
-SURE=dict(kemik=6.5,kurban=8,su=8,pusu=5.5,patlama=5.5,harita1=8.5,kesit=9,kazi=7,izdis=6,yedi=8,supheli=8,olcu=7,cene=6,genc=7.5,harita2=8,buluntu=6,kabuk=10,bosluk=5,kiyi=9,boy=8,dis=6,saldiri=5.5,fil1=4,fil2=3.5,iyilesme=6,kacis=7.5,son=9,daglar=9,gece=9.5) # sıra = kurgu sırası
+SURE=dict(kemik=6.5,kurban=8,su=8,pusu=5.5,patlama=5.5,harita1=8.5,kesit=10,kazi=7,izdis=6,yedi=8,supheli=8,olcu=7,cene=6,genc=7.5,harita2=8,buluntu=6,kabuk=10,bosluk=5,kiyi=9,boy=8,dis=6,saldiri=5.5,fil1=4,fil2=3.5,iyilesme=6,kacis=7.5,son=9,daglar=9,gece=9.5) # sıra = kurgu sırası
 def cam(P,H,mm,fs,T,oda=None): # tek yönlü, yumuşak kamera
     k=lambda t:t/T*.55+.45*float(ss(0,T,t));return lambda t:(tuple(lerp(P[0],P[1],k(t))),tuple(lerp(H[0],H[1],k(t))),mm,fs)+((oda(t),) if oda else ())
 def kcam(*a,**k): # kamera toprağın hep en az 30 cm üstünde
