@@ -3,7 +3,7 @@ import subprocess as sp,re,os,numpy as np
 os.chdir(os.path.dirname(os.path.abspath(__file__)));SR=48000;ON=3.6;N=int(553*SR);t=np.arange(N)/SR-ON
 def ac(p,hedef=None): # hedef: LUFS
     x=np.frombuffer(sp.run(['ffmpeg','-v','error','-i',p,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2)
-    L=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',sp.run(['ffmpeg','-hide_banner','-i',p,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr)[-1]);print(p,round(len(x)/SR,1),'sn',L,'LUFS',flush=True)
+    L=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',sp.run(['ffmpeg','-hide_banner','-i',p,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr)[-1]);ac.L=L;print(p,round(len(x)/SR,1),'sn',L,'LUFS',flush=True)
     return x if hedef is None else x*10**((hedef-L)/20)
 def koy(x,s):
     y=np.zeros((N,2),np.float32);a=int((s+ON)*SR);n=min(len(x),N-a);y[a:a+n]=x[:n];return y
@@ -14,7 +14,14 @@ O={'bataklik':(-37,[(7.2,37),(96.5,122),(146.1,187.3),(225.5,250),(427.6,438),(4
 E=np.zeros((N,2),np.float32)
 for ad,(l,ar) in O.items():
     x=ac(f'muzik/{ad}.mp3',l);E+=np.tile(x,(N//len(x)+1,1))[:N]*sum(rampa(a-.5,b+.5,1.) for a,b in ar)
-for p,s,l in(('su1',19.9,-24),('su2',248.5,-24),('su2',379.5,-28),('su1',464.2,-28),('su1',490.6,-29)):E+=koy(ac(f'muzik/{p}.mp3',l),s) # vuruş anları karelerden okundu
+# Flow kliplerinin kendi sesi: çekim zamanı kurgu.py'nin K listesinden, görüntüyle aynı an
+q=open('../film/kurgu.py').read();G={};exec('import os\n'+q[q.index('A=lambda'):q.index('YAZI=')],G)
+SERT={'klip9':-19,'klip10':-20,'klip13':-22,'klip18':-26} # LUFS; öbür klipler -32, en çok 12 dB yükseltilir
+for c,d in zip(G['K'],G['K'][1:]+[(549.4,)]):
+    if c[1][:4]!='klip':continue
+    x=ac(f'../flow/{c[1]}.mp4');L=ac.L;h=SERT.get(c[1],-32);a=int(c[2]*SR);x=x[a:a+int((d[0]-c[0])*SR)]*10**(min(12,h-L)/20)
+    r=np.clip(np.minimum(np.arange(len(x)),len(x)-np.arange(len(x)))/(.12*SR),0,1).astype(np.float32)[:,None];E+=koy(x*r,c[0])
+E+=koy(ac('muzik/su1.mp3',-29),490.6) # 3D saldırının su vuruşu
 # konuşurken müzik 5 dB, ortam 2 dB kısılır
 k=SR//20;r=np.sqrt((V[:N//k*k,0].reshape(-1,k)**2).mean(1));g=np.zeros_like(r);u=0.
 for i,q in enumerate(r):u+=(float(q>.012)-u)*(.35 if q>.012 else .05);g[i]=u
