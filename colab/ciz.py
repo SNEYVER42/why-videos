@@ -49,6 +49,9 @@ def isci():
             su_an.discard(i)
             if ok:bitti.add(i)
         son=time.time()
+for x in ['fil.npz','fil0.png','fil2.png','iskelet.npz','iskelet0.png','kafa.npz','kafa0.png','kayman.npz','kayman0.png','kayman1.png','kus.npz']: # Release varlik: sonradan eklenen modeller
+    h=f'{KOK}/film/varlik2/{x}'
+    if not os.path.exists(h):sp.run(['curl','-sSfL','--retry','5','-o',h,'https://github.com/SNEYVER42/why-videos/releases/download/varlik/'+x],check=True)
 su_an=set();W=[threading.Thread(target=isci) for _ in range(2)];print('Çizim başladı. Bu sayfayı kapatma.',flush=True);[w.start() for w in W];[w.join() for w in W]
 print(f'\n===== BİTTİ: {len(bitti)} parça, {(time.time()-T)/60:.0f} dakika. Kareler GitHub\'da, ekran kartı bırakılıyor. =====',flush=True);time.sleep(5)
 from google.colab import runtime;runtime.unassign()
