@@ -46,7 +46,7 @@ def kurban():
     T=SURE['kurban'];nehir(lambda x,y:abs(x-.1)<2.1 and y<3.0,arka=False);s=Tembel(.95);s.hal=lambda t:yurur(s,t);H=[(XS-1.2-i*.02,YS+.1,i*.5-3,.008) for i in range(8)]+ayakhalka(s,s.hal,T)+[(XS+1.02*.95,YS+.03,5.6+i*.45,.007) for i in range(6)]
     su(SX,sik(-1.6,-46,6,360),lambda x,y,t:(halka(x,y,t,H),0*x));sis(.005,(.14,.17,.09),(.34,.38,.24));kamera(kcam(((.75,2.75,.95),(.05,2.15,.72)),((-.85,-1.1,.34),(-.35,-1.15,.24)),36,4.,T,lambda t:float(lerp(4.0,3.35,t/T))))
 @sahne
-def pusu():
+def pusu(gercek=False): # gercek: su fizik hesabından gelir (sahne3.patlama)
     T=SURE['pusu'];TB=1.72;nehir(lambda x,y:x<-1.2 and y<2.4 or abs(x+.2)<1.6 and y<1.2,gun=(.5,7,5.5));s=Tembel(.95);k=Kayman(4.1,kuru=.5);z0=zy(XS);yaw=.86;il=Vector((math.cos(yaw),math.sin(yaw),0));du=lambda t:yurur(s,20.+t)
     inc=(s.J['aG'][1]*.45+s.J['aG'][2]*.55)*s.k;isir=Vector((XS+inc[0],YS+inc[1],0.));kap=lambda t:.05+1.75*float(ss(1.02,1.50,t))-1.42*float(ss(1.54,TB,t))
     def uc(t): # burun ucu: bekler, fırlar, ısırır, dibe çeker
@@ -58,12 +58,13 @@ def pusu():
             w0=np.array([x,y,z])+(s.J[q][2]+np.array(e[q]))*s.k;w=w0+np.array(by)*(.78 if q!='aS' else .9);w[2]=float(kiyi(np.array(w[0]),np.array(w[1])))+s.J[q][2][2]*s.k+.05*abs(sar)*(q!='aS')*b;A[q]=tuple((R.T@(w-yy))/s.k-s.J[q][2])
         w=np.array([x,y,z])+(s.J['aG'][2]+np.array(e['aG']))*s.k+np.array(c)+np.array([0,0,.06*b]);A['aG']=tuple((R.T@(w-yy))/s.k-s.J['aG'][2]);h['ayak']=A;return h
     s.hal=hal;dyn(k.o,lambda t:k.poz(kap(t),.16+.20*float(ss(.8,1.4,t)),t*1.5+3*float(ss(.9,2,t))));har(k.o,lambda t:yon(uc(t),yaw,.09*float(ss(1.0,1.5,t))-.10*float(ss(TB,TB+1.,t)),.35*math.sin((t-TB)*3.2)*float(ss(TB+.3,TB+1.2,t))))
-    mt=damlamt();c=(isir.x-.15,isir.y-.15)
-    for n,p,an,h,ac,sr,sd in((2600,(c[0]-.5,c[1]-.6),1.12,4.2,(35,84),.45,1),(5200,c,TB-.14,5.2,(25,86),.45,2),(3200,(c[0]-.2,c[1]-.25),TB+.35,3.8,(20,80),1.1,3),(2600,(c[0]-.6,c[1]-.65),TB+1.3,3.2,(20,80),1.6,4)):y,r=damla(n,p,.30,h,ac,an,sr,sd,(.0018,.009));tane('d',y,r,mt)
+    mt=damlamt();c=(isir.x-.15,isir.y-.15);pusu.K=dict(T=T,TB=TB,k=k,s=s,merkez=c)
+    if gercek=='kati':return
+    for n,p,an,h,ac,sr,sd in(() if gercek else ((2600,(c[0]-.5,c[1]-.6),1.12,4.2,(35,84),.45,1),(5200,c,TB-.14,5.2,(25,86),.45,2),(3200,(c[0]-.2,c[1]-.25),TB+.35,3.8,(20,80),1.1,3),(2600,(c[0]-.6,c[1]-.65),TB+1.3,3.2,(20,80),1.6,4))):y,r=damla(n,p,.30,h,ac,an,sr,sd,(.0018,.009));tane('d',y,r,mt)
     B=[(XS+1.0,YS,i*.45-3,.006) for i in range(9)]+[(c[0]-.5,c[1]-.6,1.05,.10),(c[0],c[1],TB-.1,.17),(c[0]-.3,c[1]-.3,TB+.5,.12),(c[0]-.5,c[1]-.5,TB+1.2,.10),(c[0]-.7,c[1]-.7,TB+2,.08)]
     def dalga(x,y,t):
         r=np.hypot(x-c[0]+.2,y-c[1]+.2);u=max(0,t-1.1);k_=np.exp(-(r/(.30+.85*u**.8+.01))**4)*min(1,u*3)*math.exp(-u/3.);cal=sum(np.sin((x*math.cos(q)+y*math.sin(q))*f-t*math.sqrt(9.8*f)+q*5)/f**.75 for q,f in((.3,5.1),(1.5,6.7),(2.8,8.9),(4.1,11.8),(5.2,14.7),(.9,18.1),(3.5,23.3)));return halka(x,y,t,B)+.075*k_*cal,k_*.60*(.6+.9*np.clip(cal,-.4,.8))
-    su(sik(-.9,-42,42,420),sik(-1.5,-46,6,380),dalga);sis(.005,(.14,.17,.09),(.34,.38,.24));kamera(kcam(((-3.75,.75,.80),(-3.55,.35,.66)),((-.85,-1.30,.30),(-1.25,-1.65,.22)),30,4.,T,lambda t:float(lerp(3.4,3.35,t/T))))
+    su(sik(-.9,-42,42,420),sik(-1.5,-46,6,380),dalga) if not gercek else gercek(lambda x,y,t:halka(x,y,t,B[:9]));sis(.005,(.14,.17,.09),(.34,.38,.24));kamera(kcam(((-3.75,.75,.80),(-3.55,.35,.66)),((-.85,-1.30,.30),(-1.25,-1.65,.22)),30,4.,T,lambda t:float(lerp(3.4,3.35,t/T))))
 @sahne
 def kazi():
     T=SURE['kazi'];gok('river_walk_1',2.3,.62);isik('SUN',(5,3.5,4.2),(0,0,0),3.8,(1,.84,.62),.02);L,W=1.55,.95

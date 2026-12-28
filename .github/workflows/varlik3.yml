@@ -1,0 +1,32 @@
+name: varlik3
+on: {push: {branches: [main], paths: ['film/hazirla3.py','film/fizik.py','film/fizik.c','.github/workflows/varlik3.yml']}}
+permissions: {contents: write}
+jobs:
+  harita:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - working-directory: film
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          pip install -q numpy pillow scipy; python3 hazirla3.py; ls -la varlik3
+          gh release view varlik3 >/dev/null 2>&1 || gh release create varlik3 --title "Harita ve su verisi" --notes "NASA Blue Marble, Terrain Tiles, Natural Earth; pusu sahnesinin su hesabi" || true
+          gh release upload varlik3 varlik3/* --clobber
+  su:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: film/varlik, key: "varlik-${{ hashFiles('film/hazirla.py','film/kimlik.json') }}", fail-on-cache-miss: true}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - working-directory: film
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          bash kur.sh; set -o pipefail; python3 fizik.py 3 2>&1 | grep -E 'kare|parcacik|SU|rror|File|^    '; ls -la su.npz
+          gh release view varlik3 >/dev/null 2>&1 || gh release create varlik3 --title "Harita ve su verisi" --notes "pusu sahnesinin su hesabi" || true
+          gh release upload varlik3 su.npz --clobber

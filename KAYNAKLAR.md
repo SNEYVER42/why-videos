@@ -8,3 +8,6 @@
 - Alligator Skull: RISDNaturelab, CC BY 4.0, changed. https://sketchfab.com/3d-models/47e21ba8ab594048a5e6174938a46665
 - Plants, ground, sky: Poly Haven, CC0. https://polyhaven.com
 - Models found through Objaverse (Allen Institute for AI), ODC-By.
+- Earth imagery: NASA Blue Marble Next Generation, public domain. https://visibleearth.nasa.gov/collection/1484/blue-marble
+- Elevation: Terrain Tiles (Mapzen / AWS Open Data; SRTM, GMTED2010, ETOPO1). https://registry.opendata.aws/terrain-tiles/
+- Rivers: Natural Earth, public domain. https://www.naturalearthdata.com

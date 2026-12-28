@@ -1,7 +1,7 @@
 # python3 sahne.py <sahne> <kare,kare | parça/toplam> [ölçek%] [örnek] → bl/<sahne>/0000.png
 import sys
 from ortak import *
-SURE=dict(kemik=6.5,kurban=8,su=8,pusu=5.5,kazi=7,izdis=6,yedi=8,supheli=8,olcu=7,genc=7.5,buluntu=6,kabuk=10,bosluk=5,kiyi=9,boy=8,dis=6,saldiri=5.5,fil1=4,fil2=3.5,iyilesme=6,kacis=7.5,son=9,daglar=9,gece=9.5) # sıra = kurgu sırası
+SURE=dict(kemik=6.5,kurban=8,su=8,pusu=5.5,patlama=5.5,harita1=8.5,kesit=9,kazi=7,izdis=6,yedi=8,supheli=8,olcu=7,cene=6,genc=7.5,harita2=8,buluntu=6,kabuk=10,bosluk=5,kiyi=9,boy=8,dis=6,saldiri=5.5,fil1=4,fil2=3.5,iyilesme=6,kacis=7.5,son=9,daglar=9,gece=9.5) # sıra = kurgu sırası
 def cam(P,H,mm,fs,T,oda=None): # tek yönlü, yumuşak kamera
     k=lambda t:t/T*.55+.45*float(ss(0,T,t));return lambda t:(tuple(lerp(P[0],P[1],k(t))),tuple(lerp(H[0],H[1],k(t))),mm,fs)+((oda(t),) if oda else ())
 def kcam(*a,**k): # kamera toprağın hep en az 30 cm üstünde
@@ -16,7 +16,7 @@ def orman(kac,yogun=1.,arka=True,tohum=3):
     if arka:
         sac(['jacaranda_tree','island_tree_01','island_tree_02','tree_small_02'],26,(-34,34),(-44,-31),kiyi,(.9,1.5),tohum+3,.3);sac(['shrub_02','shrub_04','fern_02','pachira_aquatica_01'],70,(-34,34),(-36,-28.5),kiyi,(1.6,3.2),tohum+4,-.05)
 # --- 1: tek kemik, kırk altı diş izi ---
-def kemik():
+def kemikag(): # fosil kaval kemiği (x boyunca 27 cm)
     nu,nv=760,520;U=np.linspace(0,1,nu);A=np.linspace(0,2*PI,nv,endpoint=False);u,a=np.meshgrid(U,A,indexing='ij');L=.27;uc=ss(.30,0,u);us=ss(.68,1,u);kap=np.sqrt(np.clip(1-((np.abs(u-.5)-.43)/.07).clip(0,1)**2,0,1))
     rx=(.0205+.030*uc**1.2+.023*us**1.3)*kap;ry=(.0165+.021*uc**1.3+.016*us)*kap;rx=rx*(1+.10*np.cos(2*a+.6)*uc+.07*np.cos(3*a)*us);ry=ry*(1+.05*np.cos(3*a+1))
     x=(u-.5)*L;y=np.cos(a)*rx+.006*np.sin(u*PI)-.012*np.exp(-((u-.05)/.06)**2)*np.cos(a)**2;z=np.sin(a)*ry+.004*np.sin(u*5);r=np.random.RandomState(9);p=np.stack([x,y,z],-1);n=np.stack([0*a,np.cos(a)/rx.clip(.003),np.sin(a)/ry.clip(.003)],-1);n/=np.linalg.norm(n,axis=-1,keepdims=True)
@@ -30,7 +30,9 @@ def kemik():
         q=np.sqrt(((u-c)*L/1.25)**2+(((a-b+PI)%(2*PI)-PI)*.021)**2)/w;de+=d*np.clip(1-q*(1+.10*np.sin(9*a+u*140+c*50)),0,1)**1.1-d*.055*np.exp(-((q-1.2)/.22)**2)+(d*.10*np.exp(-(((a-b+PI)%(2*PI)-PI)*.021/w/.09)**2)*(q<1))
     p=p-n*de[...,None];v=p.reshape(-1,3);i=np.arange(nu*nv).reshape(nu,nv);j=np.roll(i,-1,1);f=np.stack([i[:-1],i[1:],j[1:],j[:-1]],-1).reshape(-1,4)
     m=N('kemik');oy=m.oz('oyuk').outputs['Fac'];g=m.gur(24,9);c=m.mix(m.ara(g,.3,.7),(.13,.085,.05),(.40,.31,.21));ck=m('TexNoise',{'Vector':m('Mapping',{'Vector':m.obj(),'Scale':(16,150,150)}).outputs[0],'Scale':1.,'Detail':6.}).outputs[0];ck=m.ara(m.mt('ABSOLUTE',m.mt('SUBTRACT',ck,.5)),.0,.022);ck=m.mt('MAXIMUM',ck,m.ara(m.gur(11,3),.46,.56));c=m.mix(ck,(.03,.018,.011),c);c=m.mix(m.ara(m.gur(60,8),.55,.75),c,(.10,.055,.03));c=m.mix(m.ara(oy,.0006,.005),c,(.045,.022,.012));o=ag('kemik',v,f,[m.bag(Base_Color=c,Roughness=m.ara(g,.3,.7,.38,.66),Subsurface_Weight=.08,Subsurface_Scale=.004,Normal=m.kab(m.mt('ADD',m.mt('ADD',m.gur(420,6),m.gur(1500,3)),m.mt('MULTIPLY',ck,.8)),.42,.0008))]);oznitelik(o,'oyuk',np.maximum(de,0).ravel())
-    gok(None,0,.02,(.5,.6,.8));T=SURE['kemik'];ag('zemin',[(-3,-3,-.045),(3,-3,-.045),(3,3,-.045),(-3,3,-.045)],[(0,1,2,3)],[duz('kadife',(.006,.006,.007),.9)])
+    return o
+def kemik():
+    o=kemikag();gok(None,0,.02,(.5,.6,.8));T=SURE['kemik'];ag('zemin',[(-3,-3,-.045),(3,-3,-.045),(3,3,-.045),(-3,3,-.045)],[(0,1,2,3)],[duz('kadife',(.006,.006,.007),.9)])
     S=isik('AREA',(0,0,1),(0,0,0),1.,(1,.80,.58),.05,.30);har(S,lambda t:Matrix.LocRotScale(Vector((-.36+.30*float(ss(0,5,t)),.16,.13+.05*float(ss(0,5,t)))),(Vector((.02,0,.01))-Vector((-.36+.30*float(ss(0,5,t)),.16,.13+.05*float(ss(0,5,t))))).to_track_quat('-Z','Y'),None));S.data.energy=1.5;isik('AREA',(.25,.35,.02),(0,0,0),.45,(.45,.62,1),.05,.3)
     har(o,lambda t:Matrix.Rotation(.16*t/T-.05,4,'Z')@Matrix.Rotation(.30-.42*float(ss(0,T,t)),4,'X'));kamera(cam(((-.10,-.46,.52),(.012,-.15,.21)),((-.004,.0,.0),(.006,.0,.006)),85,5.6,T))
 # --- 2: kahverengi su; hiçbir şey kıpırdamıyor, sonra gözler ---
@@ -128,7 +130,7 @@ ONCE=[]
 F=dict(kemik=kemik,su=su_,buluntu=buluntu,kabuk=kabuk,bosluk=bosluk,kiyi=kiyi_,boy=boy,dis=dis,saldiri=saldiri,fil1=fil1,fil2=fil2,iyilesme=iyilesme,kacis=kacis,son=son)
 if __name__=='__main__':
     ad,kr=sys.argv[1:3];ol=int(sys.argv[3]) if len(sys.argv)>3 else 100;orn=int(sys.argv[4]) if len(sys.argv)>4 else 48;n=round(SURE[ad]*FPS);kur(ol,orn)
-    if ad not in F:import sahne2;F.update(sahne2.F2);ONCE=sahne2.S.ONCE
+    if ad not in F:import sahne2;import sahne3;F.update(sahne2.F2);F.update(sahne3.F3);ONCE=sahne2.S.ONCE
     F[ad]();cik=f'bl/{ad}';os.makedirs(cik,exist_ok=True)
     if kr=='k':
         for t in(.3,SURE[ad]*.5,SURE[ad]-.3): # önü kapanıyor mu, kamera bir şeyin içinde mi
