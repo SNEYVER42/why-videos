@@ -1,6 +1,6 @@
 """Wan 2.2 I2V A14B (Apache 2.0) denemesi: Blender'ın ilk karesinden 5 sn'lik klip, Blender'la yan yana.
 Colab: python yz.py   |   GitHub denetimi (kart yok): python yz.py dene"""
-import sys, os, time, subprocess as sp, urllib.request, torch
+import sys, os, time, shutil, signal, glob, subprocess as sp, urllib.request, torch
 from diffusers import WanImageToVideoPipeline, WanTransformer3DModel, AutoencoderKLWan, UniPCMultistepScheduler
 from diffusers.utils import load_image, export_to_video
 ANA='Wan-AI/Wan2.2-I2V-A14B-Diffusers'; BF='cbensimon/Wan2.2-I2V-A14B-bf16-Diffusers'
@@ -44,10 +44,34 @@ def yanyana(ad,adim,yz,cikti,bl):
       f"[0:v]{o},{d('BLENDER')}[a];[1:v]{o},{d(f'YAPAY ZEKA {adim} ADIM')}[b];[a][b]hstack=shortest=1[v]",'-map','[v]','-an',
       '-c:v','libx264','-crf','17','-pix_fmt','yuv420p',cikti],check=True)
 
+DEPO='ssh://git@ssh.github.com:443/SNEYVER42/why-videos.git'
+def g(k,d,a): return sp.run('git '+k,shell=True,cwd=d,capture_output=True,text=True,env=dict(os.environ,GIT_SSH_COMMAND=f'ssh -i {a} -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new'))
+def anahtar(a):
+    # oturumda üretilir; yalnız açık kısmı yazdırılır ve bu deponun Deploy keys sayfasına eklenir
+    if not os.path.exists(a): os.makedirs(os.path.dirname(a),exist_ok=True); sp.run(['ssh-keygen','-q','-t','ed25519','-N','','-C','colab-yz','-f',a],check=True)
+    return open(a+'.pub').read().strip()
+def gonder(d,a,uzak=DEPO):
+    """Klipleri "yz" dalına yükler; anahtar henüz eklenmediyse False döner, sonraki denemede hepsi birden gider."""
+    os.makedirs(d,exist_ok=True)
+    if not os.path.exists(d+'/.git'): g('init -q -b yz',d,a); g('config user.name Colab',d,a); g('config user.email noreply@anthropic.com',d,a)
+    for y in glob.glob(f'{CIKTI}/*_*.mp4')+glob.glob(f'{CIKTI}/gunluk.txt'):
+        if not os.path.basename(y).startswith('bl_'): shutil.copy(y,d)
+    g('add -A',d,a); g('commit -q -m klipler',d,a); return g(f'push -q -f {uzak} HEAD:yz',d,a).returncode==0
+def eskiyi_durdur():
+    # yeniden başlatmada önceki süreç ekran kartını tutmasın
+    for p in glob.glob('/proc/[0-9]*/cmdline'):
+        try:
+            n=int(p.split('/')[2]); k=open(p,'rb').read().split(b'\0')
+            if n!=os.getpid() and b'python' in k[0] and any(x.endswith(b'colab/yz.py') for x in k[1:]): os.kill(n,signal.SIGKILL)
+        except (OSError,ProcessLookupError): pass
+
 def ana():
     kart=torch.cuda.get_device_properties(0).total_memory/1e9 if torch.cuda.is_available() else 0
     if kart<38: sys.exit(f'DURDU: bu kart yetmez ({kart:.0f} GB). Çalışma zamanı > Çalışma zamanı türünü değiştir > G4 GPU > Kaydet, sonra yeniden ▶')
-    os.makedirs(CIKTI,exist_ok=True); t=time.time(); say=lambda s:print(f'[{(time.time()-t)/60:.0f} dk] {s}',flush=True)
+    eskiyi_durdur(); shutil.rmtree(CIKTI,ignore_errors=True); os.makedirs(CIKTI); t=time.time(); A='/root/.ssh/yz'; D='/content/yzdal'
+    def say(s):
+        s=f'[{(time.time()-t)/60:.0f} dk] {s}'; print(s,flush=True); open(f'{CIKTI}/gunluk.txt','a').write(s+'\n')
+    print('[ANAHTAR] Bu satırı kopyalayıp Claude\'a gönder (gizli değil):\n['+anahtar(A)+']',flush=True)
     say('1/3 Model iniyor (yaklaşık 70 GB)')
     tr={k:WanTransformer3DModel.from_pretrained(BF,subfolder=k,revision='1f424b0c',torch_dtype=torch.bfloat16) for k in('transformer','transformer_2')}
     p=WanImageToVideoPipeline.from_pretrained(ANA,vae=AutoencoderKLWan.from_pretrained(ANA,subfolder='vae',torch_dtype=torch.float32),torch_dtype=torch.bfloat16,**tr)
@@ -66,6 +90,11 @@ def ana():
         open(f'{CIKTI}/l.txt','w').writelines(parca)
         sp.run(['ffmpeg','-y','-loglevel','error','-f','concat','-i',f'{CIKTI}/l.txt','-c','copy',f'{CIKTI}/s.mp4'],check=True); os.replace(f'{CIKTI}/s.mp4',f'{CIKTI}/karsilastirma.mp4')
         say(f'HAZIR {ad} {adim} adım: {(time.time()-z)/60:.1f} dakikada, en çok {torch.cuda.max_memory_allocated()/1e9:.0f} GB')
+        gonder(D,A)
+    for _ in range(60):
+        if gonder(D,A): say('GitHub\'a yüklendi, sayfayı kapatabilirsin'); return
+        time.sleep(20)
+    print('DURDU: klipler GitHub\'a yüklenemedi (anahtar eklenmedi)',flush=True)
 
 def dene():
     from huggingface_hub import HfApi
