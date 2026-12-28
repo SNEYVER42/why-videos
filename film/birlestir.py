@@ -5,7 +5,7 @@ SURE=eval(re.search(r'^SURE=(dict\(.*?\))',open('sahne.py').read(),re.M).group(1
 YAZI=dict(kabuk=('ABOUT 2 FEET',6.6,9.6),boy=('OVER 30 FEET',4.6,7.6),fil1=('7 TONS OF BITE FORCE',.9,3.7),yedi=('7 KINDS OF CROCS. 1 SWAMP.',5.3,7.7),olcu=('ABOUT 13 FEET',4.6,6.8)) # metin, giriş, çıkış (sn)
 GEL=dict(kemik=1.2,kurban=.7,kazi=.5,yedi=.5,genc=.4,daglar=.5,gece=.4,kiyi=.5,kabuk=.4,iyilesme=.5,son=.5);GIT=dict(kemik=.7,buluntu=.4,bosluk=.18,fil2=.35,iyilesme=.3,kacis=.5,son=.5,pusu=.35,izdis=.4,olcu=.35,genc=.4,daglar=.4,gece=1.6);S=[]
 RENK=dict(su="curves=all='0/0 0.12/0.24 0.35/0.60 0.7/0.88 1/1',eq=saturation=1.1",
-    daglar="curves=all='0/0 0.25/0.15 0.5/0.48 0.75/0.82 1/1',eq=saturation=1.3",yedi="curves=all='0/0 0.12/0.17 0.4/0.52 1/1'",gece="curves=all='0/0 0.12/0.17 0.4/0.50 1/1'") # karanlık sahneyi açar
+    daglar="curves=all='0/0 0.25/0.15 0.5/0.48 0.75/0.82 1/1',eq=saturation=1.3",yedi="curves=all='0/0 0.12/0.17 0.4/0.52 1/1'",supheli="curves=all='0/0 0.1/0.19 0.35/0.56 0.7/0.88 1/1',eq=saturation=1.05",olcu="curves=all='0/0 0.1/0.21 0.35/0.60 0.7/0.90 1/1',eq=saturation=1.05",gece="curves=all='0/0 0.12/0.17 0.4/0.50 1/1'") # karanlık sahneyi açar
 def yazi(ad,m):
     f=ImageFont.truetype('Montserrat.ttf',58)
     try:f.set_variation_by_axes([500])
