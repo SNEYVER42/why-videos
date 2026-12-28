@@ -29,7 +29,7 @@ class Tembel:
             q=s.tel(t)
             if abs(t-T0[0]-1/FPS)<1e-6 or not s.kn.get('b'):s.kn['b']=1;s.ko.data.attributes['kn'].data.foreach_set('vector',np.repeat(s.sonn,2*k-1,0).astype(np.float32).ravel())
             return q
-        dyn(s.ko,g)
+        dyn(s.ko,g);s._t=None # kurulum duruşu önbellekte kalırsa 1. kare bulanık çıkar
     def taban(s,T):e1=T[:,1]-T[:,0];e3=np.cross(e1,T[:,2]-T[:,0]);e1=e1/np.linalg.norm(e1,axis=1)[:,None].clip(1e-12);e3=e3/np.linalg.norm(e3,axis=1)[:,None].clip(1e-12);return e1,np.cross(e3,e1),e3
     hal=staticmethod(lambda t:{}) # t → dict(yer, yon, egim, yat, bas, basy, kuy, ayak={bacak:(dx,dy,dz)}, nefes)
     def kon(s,t):
