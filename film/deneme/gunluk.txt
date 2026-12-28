@@ -1,28 +1,49 @@
-== bl/harita1_.3,4_50_24.txt
-00:00.409  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 7 32.5
-KARE 96 72.9
+== bl/batak_.5,6_50_24.txt
+00:00.304  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 12 96.5
+KARE 144 103.1
 
-== bl/harita1_5.5,8.3_50_24.txt
-00:00.431  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 132 60.4
-KARE 199 61.0
+== bl/col_.5,6.6_50_24.txt
+00:00.317  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 12 50.9
+KARE 158 61.7
 
-== bl/harita2_.5,3.5_50_24.txt
-00:00.329  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 12 34.3
-KARE 84 33.3
+== bl/ince_1.2,3_50_24.txt
+00:00.383  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 28 28.3
+KARE 72 32.8
 
-== bl/harita2_5.5,7.7_50_24.txt
-00:00.341  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 132 37.5
-KARE 184 34.7
+== bl/kucuk_1,4_50_24.txt
+00:00.366  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 74.8
+KARE 96 68.8
 
-PARLAKLIK harita1/0007 ort 29 üst%5 136
-PARLAKLIK harita1/0096 ort 70 üst%5 167
-PARLAKLIK harita1/0132 ort 26 üst%5 42 KARANLIK
-PARLAKLIK harita1/0199 ort 25 üst%5 35 KARANLIK
-PARLAKLIK harita2/0012 ort 28 üst%5 46
-PARLAKLIK harita2/0084 ort 32 üst%5 66
-PARLAKLIK harita2/0132 ort 37 üst%5 72
-PARLAKLIK harita2/0184 ort 37 üst%5 72
+== bl/kurek_1.5,4.5_50_24.txt
+00:00.378  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 36 58.2
+KARE 108 56.3
+
+== bl/kuru_1,6_50_24.txt
+00:00.506  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 45.6
+KARE 144 43.1
+
+== bl/yassi_1,4.5_50_24.txt
+00:00.392  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 41.2
+KARE 108 51.1
+
+PARLAKLIK batak/0012 ort 101 üst%5 165
+PARLAKLIK batak/0144 ort 100 üst%5 195
+PARLAKLIK col/0012 ort 156 üst%5 217
+PARLAKLIK col/0158 ort 150 üst%5 172
+PARLAKLIK ince/0028 ort 88 üst%5 169
+PARLAKLIK ince/0072 ort 79 üst%5 160
+PARLAKLIK kucuk/0024 ort 101 üst%5 154
+PARLAKLIK kucuk/0096 ort 105 üst%5 205
+PARLAKLIK kurek/0036 ort 61 üst%5 105
+PARLAKLIK kurek/0108 ort 68 üst%5 124
+PARLAKLIK kuru/0024 ort 137 üst%5 241
+PARLAKLIK kuru/0144 ort 132 üst%5 244
+PARLAKLIK yassi/0024 ort 89 üst%5 174
+PARLAKLIK yassi/0108 ort 72 üst%5 171
