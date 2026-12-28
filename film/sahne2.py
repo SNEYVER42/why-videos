@@ -77,10 +77,12 @@ def kazi():
     ah=N('ahsap');ah.bag(Base_Color=ah.mix(ah.ara(ah('TexNoise',{'Vector':ah('Mapping',{'Vector':ah.obj(),'Scale':(6,60,60)}).outputs[0],'Scale':1.,'Detail':6.}).outputs[0],.35,.65),(.22,.12,.055),(.46,.29,.15)),Roughness=.55);ip=duz('ip',(.72,.68,.58),.9);me=duz('metal',(.55,.53,.50),.32,Metallic=1.);kil=duz('kil',(.13,.09,.05),.7)
     def boru(a,b,ra,rb,m,ns=14,k=2,sar=0.):
         a,b=map(np.array,(a,b));d_=b-a;e=np.cross(d_,[0,0,1.]);e=e if np.linalg.norm(e)>1e-6 else np.array([1.,0,0]);e/=np.linalg.norm(e);w=np.cross(d_,e);w/=np.linalg.norm(w);t=np.linspace(0,1,k);q=np.linspace(0,2*PI,ns,endpoint=False);rr=(ra(t) if callable(ra) else lerp(ra,rb,t));V_=(a+t[:,None]*d_-np.array([0,0,1.])*(sar*4*t*(1-t))[:,None])[:,None]+rr[:,None,None]*(np.cos(q)[:,None]*e+np.sin(q)[:,None]*w);V_=np.concatenate([V_.reshape(-1,3),[a,b-[0,0,0]]]);i=np.arange(ns);j=(i+1)%ns;f=[np.c_[u*ns+i,u*ns+j,(u+1)*ns+j,(u+1)*ns+i] for u in range(k-1)]+[np.c_[i*0+k*ns,j,i,i],np.c_[i*0+k*ns+1,(k-1)*ns+i,(k-1)*ns+j,(k-1)*ns+j]];return ag('boru',V_,np.concatenate(f)[:,:],[m])
+    def ipz(a,b): # ip iki kazığın ucuna bağlı, arada toprağa değmez
+        t=np.linspace(0,1,60);X=a[0]+t*(b[0]-a[0]);Y=a[1]+t*(b[1]-a[1]);H_=h(X,Y);z0,z1=H_[0]+.14,H_[-1]+.14;e=max(0.,float((H_+.035-(z0+t*(z1-z0))).max()));boru((*a,z0+e),(*b,z1+e),.0022,.0022,ip,6,30,.012);return e
     for x in(-1.72,-.57,.57,1.72):
-        for y in(-1.12,1.12):z=float(h(np.array(x),np.array(y)));boru((x,y,z-.06),(x+.006,y,z+.17),.013,.012,ah.m)
-        boru((x,-1.12,.13),(x,1.12,.13),.0022,.0022,ip,6,24,.012)
-    for y in(-1.12,1.12):boru((-1.72,y,.13),(1.72,y,.13),.0022,.0022,ip,6,30,.012)
+        for y in(-1.12,1.12):z=float(h(np.array(x),np.array(y)));boru((x,y,z-.06),(x+.006,y,z+(.34 if x>1 else .17)),.013,.012,ah.m)
+        ipz((x,-1.12),(x,1.12))
+    for y in(-1.12,1.12):ipz((-1.72,y),(1.72,y))
     fx,fy=-.98,.62;fz=float(h(np.array(fx),np.array(fy)))+.020;fa=np.array([fx,fy,fz]);u=np.array([math.cos(.6),math.sin(.6),.0]);boru(fa,fa+u*.17+[0,0,.004],lambda t:.0085+.006*np.sin(t*PI*.9+.35)**2,0,ah.m,16,14);boru(fa-u*.032,fa+u*.004,.0135,.0125,me,16,2)
     r=np.random.RandomState(3);nt=1600;w=np.cross(u,[0,0,1.]);a=r.uniform(0,2*PI,nt);q=np.sqrt(r.uniform(0,1,nt))*.012;P=fa-u*.030+np.outer(q*np.cos(a),w)+np.outer(q*np.sin(a)*.6,[0,0,1.]);D=-u*.055*r.uniform(.85,1.05,nt)[:,None]+np.outer(q*np.cos(a)*.6,w)+np.outer(-.006*r.uniform(0,1,nt),[0,0,1.]);ya=np.outer(np.full(nt,.0005),w);ag('kil',np.stack([P-ya,P+ya,P+D],1).reshape(-1,3),np.arange(nt*3).reshape(-1,3),[kil])
     for i in range(5):x=-.55+i*.1;zz=float(h(np.array(-.3),np.array(-.70)))+.008;ag('olcu',[(x+a_*.1,-.72+b*.03,zz+c_*.007) for a_ in(0,1) for b in(0,1) for c_ in(0,1)],[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)],[duz('ol%d'%(i%2),(.75,.73,.68) if i%2 else (.02,.02,.02),.5)])

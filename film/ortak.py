@@ -192,6 +192,18 @@ def disler(S,a,b,ust,alt,men,ns=16,nr=14):
                     Fs.append(f+k);Us.append(np.stack([(f%ns)/ns,(f//ns)/nr],-1))
                 k+=n
     return tuple(np.concatenate(v).astype(np.float32) for v in V_[:5])+(np.concatenate(Fs),np.concatenate(Us).astype(np.float32),np.concatenate(V_[5]))
+KG=(26362,26233) # taramada göz köşeleri
+def gozler(S,a,b,ust,alt,L): # göz küresi: kutbu dışa bakar, üst çeneyle birlikte döner; uv = iris düzlemi
+    r=.0040*L;n,m=22,14;V_=[[] for _ in range(5)];Fs=[];Us=[]
+    for i,j in enumerate(KG):
+        y=np.sign(a[j]);q=np.array([-.34,.86*y,.38]);q/=np.linalg.norm(q);e1=np.cross([0,0,1.],q);e1/=np.linalg.norm(e1);e2=np.cross(q,e1);h,p=np.meshgrid(np.linspace(0,PI,m),np.linspace(0,2*PI,n,endpoint=False),indexing='ij');h=h.ravel();p=p.ravel();u,w=np.sin(h)*np.cos(p),np.sin(h)*np.sin(p)
+        G=np.array([S[j],a[j],b[j]])-q*r*.18+r*(u[:,None]*e1+w[:,None]*e2+np.cos(h)[:,None]*q);c=np.arange(n);f=np.concatenate([np.r_[np.c_[k*n+c,(k+1)*n+c,(k+1)*n+(c+1)%n],np.c_[k*n+c,(k+1)*n+(c+1)%n,k*n+(c+1)%n]] for k in range(m-1)]);U=np.where((h<PI/2)[:,None],np.c_[u,w]*.5+.5,1.)
+        for l,v in zip(V_,(G[:,0],G[:,1],G[:,2],np.ones(n*m),np.zeros(n*m))):l.append(v.astype(np.float32))
+        Fs.append(f+i*n*m);Us.append(U[f])
+    return tuple(np.concatenate(v) for v in V_)+(np.concatenate(Fs),np.concatenate(Us).astype(np.float32))
+def gozmt(): # kehribar iris, dikey yarık
+    n=N('goz_');u=n('SeparateXYZ',{0:n('VectorMath',{0:n('UVMap').outputs[0],1:(.5,.5,0)},operation='SUBTRACT').outputs[0]});x=n.mt('ABSOLUTE',u.outputs[0]);y=u.outputs[1];r=n.mt('SQRT',n.mt('ADD',n.mt('MULTIPLY',x,x),n.mt('MULTIPLY',y,y)));g=n('TexNoise',{'Vector':n('UVMap').outputs[0],'Scale':34.,'Detail':4.}).outputs[0]
+    c=n.mix(n.ara(g,.3,.7),(.62,.33,.03),(.95,.68,.14));c=n.mix(n.ara(r,.30,.40),c,(.035,.028,.016));c=n.mix(n.ara(n.mt('ADD',n.mt('MULTIPLY',x,5.6),n.mt('MULTIPLY',n.mt('MULTIPLY',y,y),8.)),.40,.52),(.002,.002,.002),c);return n.bag(Base_Color=c,Roughness=.06,Coat_Weight=1.,Coat_Roughness=.02,Specular_IOR_Level=.8)
 class Kayman:
     def __init__(s,boy=10.,bas=1.24,ad='kayman',kuru=0.):
         s.kuru=kuru
@@ -199,10 +211,13 @@ class Kayman:
         for i in range(0,n,30000):q=v[i:i+30000];ix[i:i+30000]=np.argmin(p2[None]-2*q@P.T,1)
         T=np.gradient(P,axis=0);T/=np.linalg.norm(T,axis=1)[:,None];Nn=np.c_[-T[:,1],T[:,0],0*T[:,0]];Nn/=np.linalg.norm(Nn,axis=1)[:,None];B=np.cross(T,Nn);A=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];q=v-P[ix];S=A[ix]+(q*T[ix]).sum(1);a=(q*Nn[ix]).sum(1);b=(q*B[ix]).sum(1);L=A[-1]
         hm=d['men'];i=np.argmin(np.abs(P[:,0]-hm[0]));s.men=(A[i],hm[2]-P[i,2]);k=boy/L;w=np.linspace(-.05*L,1.05*L,3000);kat=1+(bas-1)*ss(.30*L,.17*L,w);I=np.r_[0,np.cumsum((kat[1:]+kat[:-1])/2*np.diff(w))];I-=np.interp(0,w,I);s.kat=lambda x:np.interp(x,w,kat)
-        s.disler=disler(S,a,b,d['ust'],d['alt'],s.men);S,a,b,ust_,alt_,F_,U_,M_=(np.concatenate([x,y]) for x,y in zip((S,a,b,d['ust'],d['alt'],d['f'],d['u'],d['m']),(*s.disler[:5],s.disler[5]+len(S),s.disler[6],np.full(len(s.disler[5]),d['m'].max()+1))));s.S,s.a,s.b,s.ust,s.alt,s.k,s.L=S,a,b,ust_,alt_,k,L;s.IS=lambda x:np.interp(x,w,I)*k;s.LS=s.IS(L)
-        s.o=ag(ad,v if len(v)==len(S) else s.poz(),F_.astype(np.int32),[s.mt(j) for j in range(d['m'].max()+1)]+[dismt()],U_,M_.astype(np.int32));h=S<.1*L;bn=np.zeros(len(S));bn[-len(s.disler[7]):]=s.disler[7];oznitelik(s.o,'boyun',bn);s.tepe=float((s.poz()[h,2]).max())
+        s.disler=disler(S,a,b,d['ust'],d['alt'],s.men);n0=len(S);G_=gozler(S,a,b,d['ust'],d['alt'],L)
+        # ağız içi: üst çenenin altı, alt çenenin üstü ve aradaki zar; boğaza doğru kararır
+        f0=d['f'];fn=np.cross(v[f0[:,1]]-v[f0[:,0]],v[f0[:,2]]-v[f0[:,0]]);vn=np.stack([sum(np.bincount(f0[:,q],fn[:,l],n0) for q in range(3)) for l in range(3)],1);vn/=np.linalg.norm(vn,axis=1)[:,None]+1e-9;nb=(vn*B[ix]).sum(1);hs=s.men[0];on=S<1.04*hs;bi=(S/hs*40).clip(0,41).astype(int);gen=np.array([np.quantile(np.abs(a[bi==q]),.97) if (bi==q).sum()>9 else 1. for q in range(42)])[bi];ic_=on*np.clip(np.maximum(d['ust']*np.clip((-nb-.15)/.3,0,1),d['alt']*np.clip((nb-.15)/.3,0,1)),0,1);ara_=(S<1.12*hs)*(S>.40*hs)*np.clip((-(vn*T[ix]).sum(1)-.12)/.25,0,1)*((d['ust']<.97)&(d['alt']<.97));ic_=np.maximum(ic_*np.clip((.97*gen-np.abs(a))/(.10*gen),0,1),ara_)
+        S,a,b,ust_,alt_,F_,U_,M_=(np.concatenate([x,g,y]) for x,g,y in zip((S,a,b,d['ust'],d['alt'],d['f'],d['u'],d['m']),(*G_[:5],G_[5]+n0,G_[6],np.full(len(G_[5]),d['m'].max()+1)),(*s.disler[:5],s.disler[5]+n0+len(G_[0]),s.disler[6],np.full(len(s.disler[5]),d['m'].max()+2))));s.S,s.a,s.b,s.ust,s.alt,s.k,s.L=S,a,b,ust_,alt_,k,L;s.IS=lambda x:np.interp(x,w,I)*k;s.LS=s.IS(L)
+        s.o=ag(ad,v if len(v)==len(S) else s.poz(),F_.astype(np.int32),[s.mt(j) for j in range(d['m'].max()+1)]+[gozmt(),dismt()],U_,M_.astype(np.int32));h=S<.1*L;bn=np.zeros(len(S));bn[-len(s.disler[7]):]=s.disler[7];oznitelik(s.o,'boyun',bn);qi=np.zeros(len(S));qi[:n0]=ic_;oznitelik(s.o,'agizici',qi);oznitelik(s.o,'bogaz',ss(.30*hs,.92*hs,S));s.tepe=float((s.poz()[h,2]).max())
     def mt(s,j):
-        n=N(f'kayman{j}');c=n.res(f'kayman{j}.png');g=n.gur(1.6,6);c=n.mix(1.,n('HueSaturation',{'Color':c,'Saturation':.78,'Value':.50}).outputs[0],n.mix(n.ara(g,.35,.68),(.62,.66,.52),(1.,.97,.86)),blend_type='MULTIPLY');return n.bag(Base_Color=c,Roughness=n.ara(n.gur(14,5),.3,.7,.2+.22*s.kuru,.48+.2*s.kuru),Specular_IOR_Level=.5-.38*s.kuru,Coat_Weight=.22*(1-s.kuru),Coat_Roughness=.14,Normal=n.kab(n.gur(55,6),.3,.012))
+        n=N(f'kayman{j}');c=n.res(f'kayman{j}.png');g=n.gur(1.6,6);c=n.mix(1.,n('HueSaturation',{'Color':c,'Saturation':.78,'Value':.50}).outputs[0],n.mix(n.ara(g,.35,.68),(.62,.66,.52),(1.,.97,.86)),blend_type='MULTIPLY');et=n.mix(n.oz('bogaz').outputs['Fac'],n.mix(n.ara(n.gur(9,6),.35,.65),(.40,.235,.165),(.52,.33,.22)),(.010,.004,.003));c=n.mix(n.oz('agizici').outputs['Fac'],c,et);return n.bag(Base_Color=c,Roughness=n.ara(n.gur(14,5),.3,.7,.2+.22*s.kuru,.48+.2*s.kuru),Specular_IOR_Level=.5-.38*s.kuru,Coat_Weight=.22*(1-s.kuru),Coat_Roughness=.14,Normal=n.kab(n.gur(55,6),.3,.012))
     def poz(s,agiz=0.,dal=.0,faz=0.,lam=.9,don=0.,bas=0.,kuy=0.): # agiz 0 kapalı, 1 taramadaki kadar açık; dal: kuyruk salınımı (m)
         hs,hb=s.men;x,b=s.S-hs,s.b-hb;u=math.radians(23)*(agiz-1)*.98 if agiz<1 else math.radians(11)*(agiz-1);l=math.radians(-4)*(1-agiz) if agiz<1 else math.radians(9)*(agiz-1)
         aci=s.ust*u-s.alt*l;ca,sa=np.cos(aci),np.sin(aci);X=x*ca+b*sa+hs;Bb=-x*sa+b*ca+hb # burun -x yönünde: + açı üst çeneyi kaldırır
