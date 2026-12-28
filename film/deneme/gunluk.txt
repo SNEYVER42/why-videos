@@ -1,17 +1,9 @@
-== bl/kiyi_4,8_50_24.txt
-00:00.344  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 96 28.3
-KARE 192 26.2
+== bl/buluntu_1,5.5_50_24.txt
+00:00.378  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 36.6
+KARE 132 40.0
 
-== bl/saldiri_2.7,3.4_50_24.txt
-00:00.338  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 64 37.6
-KARE 81 36.1
-
-== bl/son_3_50_24.txt
-00:00.413  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 72 47.3
-
-== bl/son_6.6_100_24.txt
-00:00.396  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 158 108.4
+== bl/fil1_.5,3.4_50_24.txt
+00:00.331  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 12 33.2
+KARE 81 37.3
