@@ -24,7 +24,7 @@ def adim(fi,gen=.60,kal=.16): # yürüyüş: fi döngü; en çok bir ayak havada
         else:u=(p-.78)/.22;A[q]=(gen*(-.5+float(ss(0,1,u))),0,kal*math.sin(PI*u))
     return A
 NEHIR=dict(don=1.05,g=.70)
-def nehir(kac,yog=1.2,toh=5):KARSI[0]=0;gok('river_walk_1',NEHIR['don'],NEHIR['g']);isik('SUN',(7,1.5,5),(0,0,0),3.6,(1,.86,.64),.03);orman(kac,yog,False,toh)
+def nehir(kac,yog=1.2,toh=5):KARSI[0]=1;gok('river_walk_1',NEHIR['don'],NEHIR['g']);isik('SUN',(7,1.5,5),(0,0,0),3.6,(1,.86,.64),.03);orman(kac,yog,True,toh)
 XS,YS=-.55,-1.15 # tembelin durduğu yer
 zy=lambda x,y=YS:float(np.mean([kiyi(np.array(x+a),np.array(y+b)) for a in(-.5,0,.5) for b in(-.2,.2)]))
 def yurur(s,t,T1=4.0,n=1.75): # n döngüde gelir, durur, başını suya eğer
@@ -45,7 +45,7 @@ def kurban():
     su(SX,sik(-1.6,-46,6,360),lambda x,y,t:(halka(x,y,t,H),0*x));sis(.005,(.14,.17,.09),(.34,.38,.24));kamera(kcam(((.75,2.75,.95),(.05,2.15,.72)),((-.85,-1.1,.34),(-.35,-1.15,.24)),36,4.,T,lambda t:float(lerp(4.0,3.35,t/T))))
 @sahne
 def pusu():
-    T=SURE['pusu'];TB=1.72;nehir(lambda x,y:abs(x+.2)<2.1 and y<3.0);s=Tembel(.95);k=Kayman(4.1,kuru=.5);z0=zy(XS);yaw=.86;il=Vector((math.cos(yaw),math.sin(yaw),0));du=lambda t:yurur(s,20.+t)
+    T=SURE['pusu'];TB=1.72;nehir(lambda x,y:x<-1.2 and y<2.4 or abs(x+.2)<1.6 and y<1.2);s=Tembel(.95);k=Kayman(4.1,kuru=.5);z0=zy(XS);yaw=.86;il=Vector((math.cos(yaw),math.sin(yaw),0));du=lambda t:yurur(s,20.+t)
     inc=(s.J['aG'][1]*.45+s.J['aG'][2]*.55)*s.k;isir=Vector((XS+inc[0],YS+inc[1],0.));kap=lambda t:.05+1.75*float(ss(1.02,1.50,t))-1.42*float(ss(1.54,TB,t))
     def uc(t): # burun ucu: bekler, fırlar, ısırır, dibe çeker
         a=float(ss(.95,TB,t));g=float(ss(TB+.12,TB+3.4,t));sal=.10*math.sin((t-TB)*7.5)*float(ss(TB+.2,TB+.7,t))*(1-.6*g);p=isir+il*.27-il*(2.7*(1-a)+1.15*g);p+=Vector((-il.y,il.x,0))*sal;p.z=-k.tepe-.20+.33*a+.10*float(ss(0,.8,t))*(1-a)-.06*g;return p
@@ -61,13 +61,13 @@ def pusu():
     B=[(XS+1.0,YS,i*.45-3,.006) for i in range(9)]+[(c[0]-.5,c[1]-.6,1.05,.10),(c[0],c[1],TB-.1,.17),(c[0]-.3,c[1]-.3,TB+.5,.12),(c[0]-.5,c[1]-.5,TB+1.2,.10),(c[0]-.7,c[1]-.7,TB+2,.08)]
     def dalga(x,y,t):
         r=np.hypot(x-c[0]+.2,y-c[1]+.2);u=max(0,t-1.1);k_=np.exp(-(r/(.30+.85*u**.8+.01))**4)*min(1,u*3)*math.exp(-u/3.);cal=sum(np.sin((x*math.cos(q)+y*math.sin(q))*f-t*math.sqrt(9.8*f)+q*5)/f**.75 for q,f in((.3,5.1),(1.5,6.7),(2.8,8.9),(4.1,11.8),(5.2,14.7),(.9,18.1),(3.5,23.3)));return halka(x,y,t,B)+.075*k_*cal,k_*.60*(.6+.9*np.clip(cal,-.4,.8))
-    su(sik(-.9,-42,42,420),sik(-1.5,-46,6,380),dalga);sis(.005,(.14,.17,.09),(.34,.38,.24));kamera(kcam(((-.15,2.10,.72),(-.65,1.75,.62)),((-.80,-1.2,.30),(-1.15,-1.45,.24)),33,4.,T,lambda t:float(lerp(3.4,3.35,t/T))))
+    su(sik(-.9,-42,42,420),sik(-1.5,-46,6,380),dalga);sis(.005,(.14,.17,.09),(.34,.38,.24));kamera(kcam(((-3.75,.75,.80),(-3.55,.35,.66)),((-.85,-1.30,.30),(-1.25,-1.65,.22)),30,4.,T,lambda t:float(lerp(3.4,3.35,t/T))))
 @sahne
 def kazi():
     T=SURE['kazi'];gok('river_walk_1',2.3,.62);isik('SUN',(5,3.5,4.2),(0,0,0),3.8,(1,.84,.62),.02);L,W=1.55,.95
     def h(x,y):
         k=.05*np.sin(x*3.1+1)+.04*np.sin(y*4.3)+.02*np.sin(x*9+y*7);ic=ss(-.045,.045,np.minimum(L+k-np.abs(x),W+k-np.abs(y)));yig=.55*np.exp(-((x-2.9)/.8)**2-((y+1.2)/1.0)**2);return .10*puruz(x*2,y*2)*3+puruz(x,y)*.25-.34*ic+yig+.05*np.exp(-((np.minimum(L-np.abs(x),W-np.abs(y))+.12)/.10)**2)
-    toprak(h,np.unique(np.r_[np.linspace(-2.2,2.2,760),sik(0,-24,24,220)]),np.unique(np.r_[np.linspace(-1.5,1.5,560),sik(0,-24,24,220)]),'brown_mud_dry',.55,(.92,.74,.56),False,.02)
+    toprak(h,np.unique(np.r_[np.linspace(-2.2,2.2,760),sik(0,-24,24,220)]),np.unique(np.r_[np.linspace(-1.5,1.5,560),sik(0,-24,24,220)]),'brown_mud_dry',.55,(.92,.74,.56),False,.02,True)
     d=np.load(V2('iskelet.npz'));v=d['v']/1000.;v=np.c_[-v[:,1],v[:,0]-.09,v[:,2]]*.62;R=don((0,0,1),.10)@don((1,0,0),1.32);v=(v-[-.05,0,.10])@R.T;v[:,2]*=.86;al=np.quantile(v[:,2],.40);v+=[.05,.05,-.36-al]
     n=N('fosilk');g=n.gur(7,9);ck=n.gur(28,8);c=n.mix(n.ara(g,.3,.7),(.16,.095,.05),(.50,.36,.22));c=n.mix(n.ara(ck,.56,.68),c,(.07,.04,.022));tz=n.ara(n.mt('ADD',n('SeparateXYZ',{0:n.dun()}).outputs[2],n.mt('MULTIPLY',n.gur(9,8),.16)),-.17,-.27);c=n.mix(tz,c,n.mix(n.gur(12,8),(.17,.11,.065),(.30,.20,.12)));ag('iskelet',v,d['f'],[n.bag(Base_Color=c,Roughness=n.ara(g,.3,.7,.5,.85),Normal=n.kab(n.mt('ADD',n.gur(60,8),n.mt('MULTIPLY',ck,.8)),.55,.006))])
     # ip karelaj, kazıklar, fırça, ölçü çubuğu
@@ -105,14 +105,14 @@ def izdis(): # diş kemiğe basar, çekilir; ortasında ince çizgi olan iz kal�
     def kir(t):u=np.clip((t-t0)/.22,0,1);rr=ro*(1+.35*u);z=hh+.0002+.0035*4*u*(1-u)-.004*(u<=0);return np.c_[rr*np.cos(a),rr*np.sin(a),z]
     kirik('kirinti',kir,r.uniform(.00018,.00055,nk),duz('kr',(.46,.36,.25),.8));isik('AREA',(-.16,.10,.075),(0,0,0),.42,(1,.82,.60),.03,.14);isik('AREA',(.16,.06,.05),(0,0,0),.10,(.50,.68,1),.05,.14);isik('AREA',(-.02,-.05,.16),(0,0,.01),.10,(1,.94,.86),.06,.06)
     kamera(cam(((-.052,-.108,.078),(-.010,-.044,.092)),((.0,.004,.012),(.0,.001,-.002)),70,8.,T,lambda t:float(lerp(.137,.104,ss(1.5,T,t)))))
-def gece_gok(g=1.):gok(None,0,g,(.010,.017,.030));isik('SUN',(-6,-9,9),(0,0,0),.34,(.55,.72,1.),.05)
+def gece_gok(g=1.):gok(None,0,g*3.2,(.010,.017,.030));isik('SUN',(-6,-9,9),(0,0,0),1.15,(.55,.72,1.),.05)
 @sahne
 def yedi(): # yedi çift göz
     T=SURE['yedi'];KARSI[0]=1;gece_gok(1.5);orman(lambda x,y:abs(x)<2.2 and y<3.2,.9,True,9);D=[(-.55,-4.6,4.0,.05,1.0),(1.55,-6.2,5.4,-.12,1.9),(-2.5,-7.4,3.0,.22,2.6),(3.9,-9.4,4.6,-.28,3.2),(-.4,-10.6,6.0,.03,3.8),(-5.2,-12.2,5.0,.30,4.3),(2.0,-14.5,7.6,-.06,5.0)];K=[]
     for j,(x,y,b,a,t0) in enumerate(D):
         k=Kayman(b,kuru=.2);p=k.poz(0.,.2,j);n=len(p);k.o.data.vertices.foreach_set('co',p.astype(np.float32).ravel());k.o.data.update();al=PI/2+a
         yr=(lambda k,x,y,al,j,t0:lambda t:yon((x+.03*math.sin(t*.5+j),y+.035*t,-k.tepe-.30*k.LS/10+.44*k.LS/10*float(ss(t0-1.6,t0+.6,t))+.012*math.sin(t*1.1+j*2)),al,.02))(k,x,y,al,j,t0);har(k.o,yr);gozparla(k,p,yr,(lambda t0,j:lambda t:7.5*float(ss(t0,t0+.35,t))*(1-.95*math.exp(-((t-t0-2.1-j*.13)/.07)**2)))(t0,j),r=.040)
-    H=[(x,y+.3,t0-1.1,.010*b/4) for x,y,b,a,t0 in D];su(SX,sik(-5,-46,6,340),lambda x,y,t:(halka(x,y,t,H),0*x));sis(.030,(.006,.010,.016),(.016,.026,.040));kamera(kcam(((-.25,1.35,.62),(.25,.35,.50)),((.1,-6,.05),(.15,-7.5,.05)),34,2.8,T,lambda t:float(lerp(6.0,8.5,ss(1.5,4,t)))))
+    H=[(x,y+.3,t0-1.1,.010*b/4) for x,y,b,a,t0 in D];su(SX,sik(-5,-46,6,340),lambda x,y,t:(halka(x,y,t,H),0*x));sis(.030,(.018,.030,.046),(.046,.074,.112));kamera(kcam(((-.25,.70,.70),(.25,-.45,.56)),((.1,-6,.05),(.15,-7.5,.05)),34,2.8,T,lambda t:float(lerp(6.0,8.5,ss(1.5,4,t)))))
 _KF=[]
 def kafa(ad,Lf=1.,Wf=1.,Hf=1.,boy=1.,uc=1.): # tarama → tür: burun boyu, eni, yüksekliği
     if not _KF:
@@ -124,9 +124,9 @@ def supheli(): # dört kafatası; ışıklar tek tek söner, biri kalır
     T=SURE['supheli'];gok(None,0,.003,(.4,.5,.65));m=N('masa');g=m.gur(3,9);ag('masa',[(-60,-60,0),(60,-60,0),(60,60,0),(-60,60,0)],[(0,1,2,3)],[m.bag(Base_Color=(.012,.012,.013),Roughness=m.ara(g,.3,.7,.50,.64),Normal=m.kab(m.gur(60,6),.1,.002))])
     D=[('ince',dict(Lf=1.75,Wf=.30,Hf=.42,boy=.84),-1.95,1.7),('kisa',dict(Lf=.66,Wf=1.22,Hf=.80,boy=.72,uc=1.25),-.98,2.7),('yassi',dict(Lf=1.45,Wf=1.12,Hf=.36,boy=.84,uc=1.35),.08,3.7),('dev',dict(Lf=1.04,Wf=1.16,Hf=1.16,boy=1.04),1.50,99)]
     for ad,k,x,t0 in D:
-        o=kafa(ad,**k);o.matrix_world=Matrix.LocRotScale((x,.10 if ad!='dev' else -.02,0),Euler((0,0,-PI/2+.62)),None);I=[isik('SPOT',(x-.45,-.9,1.9),(x,0,.12),190 if ad!='dev' else 330,(1,.86,.66),1.,spot_size=.62 if ad!='dev' else .80,spot_blend=.7,shadow_soft_size=.10),isik('AREA',(x+.5,1.3,.9),(x,0,.15),4 if ad!='dev' else 9,(.5,.68,1),.3,.7)]
+        o=kafa(ad,**k);o.matrix_world=Matrix.LocRotScale((x,.10 if ad!='dev' else -.02,0),Euler((0,0,-PI/2+.62)),None);I=[isik('SPOT',(x-.45,-.9,1.9),(x,0,.12),190 if ad!='dev' else 330,(1,.86,.66),1.,spot_size=.62 if ad!='dev' else .80,spot_blend=.7,shadow_soft_size=.10),isik('AREA',(x+.5,1.3,.9),(x,0,.15),1.6 if ad!='dev' else 5,(.5,.68,1),.3,.7)]
         for l in I:e=l.data.energy;S.ONCE.append((lambda l,e,t0:lambda t:setattr(l.data,'energy',e*(1-float(ss(t0,t0+.30,t)))*(1+(.35*float(ss(4.0,5.5,t)) if t0>50 else 0))) or 0)(l,e,t0))
-    kamera(cam(((-.20,-5.2,1.05),(1.15,-2.75,.62)),((-.16,0,.14),(1.50,0,.27)),43,5.6,T))
+    kamera(cam(((-.20,-6.1,1.12),(1.15,-2.75,.62)),((-.16,0,.14),(1.50,0,.27)),43,5.6,T))
 @sahne
 def olcu(): # ışık burundan kuyruğa ilerler, yanında ayak ölçüsü
     T=SURE['olcu'];gok(None,0,.004,(.4,.5,.65));m=N('masa');g=m.gur(3,9);ag('masa',[(-90,-90,0),(90,-90,0),(90,90,0),(-90,90,0)],[(0,1,2,3)],[m.bag(Base_Color=(.014,.014,.015),Roughness=m.ara(g,.3,.7,.50,.64),Normal=m.kab(m.gur(60,6),.1,.002))]);k=Kayman(3.96,kuru=.35);dyn(k.o,lambda t:k.poz(.18+.05*math.sin(t*1.3),.05,.4));p=k.poz(.18,.05,.4);z=-float(np.quantile(p[:,2],.004));x1,x0=float(p[:,0].max()),float(p[:,0].min());har(k.o,lambda t:yon((-x0-1.98-(x1-x0-3.96)/2,.0,z)));il=lambda t:float(lerp(2.25,-2.35,ss(.5,4.6,t)))
@@ -137,27 +137,26 @@ def olcu(): # ışık burundan kuyruğa ilerler, yanında ayak ölçüsü
     kamera(cam(((1.35,-4.1,1.15),(-.02,-5.0,1.30)),((.9,-.1,.25),(.0,-.25,.20)),41,5.6,T))
 @sahne
 def genc(): # önce genç, arkasından yetişkin
-    T=SURE['genc'];altisu(3.6,-4.6,0.);a=Kayman(4.0);b=Kayman(10.6,ad='kayman_dev');dyn(a.o,lambda t:a.poz(.05,.42,t*3.4,.95));har(a.o,lambda t:yon((-3.4+1.75*t,-2.35+.10*t,-2.05-.05*math.sin(t*1.1)),.03+.03*math.sin(t*1.2),.02,.05*math.sin(t*1.1)));dyn(b.o,lambda t:b.poz(.10+.10*float(ss(4,7,t)),1.15,t*1.7,.95));har(b.o,lambda t:yon((-7.6+1.95*t,1.75-.10*t,-1.62-.10*math.sin(t*.7)),-.03+.02*math.sin(t*.9),.0,.03*math.sin(t*.7)))
-    suparca(1100,((-6,-6,-4.4),(9,2,-.6)));sis(.072,DK,DA,parilti=.7);kamera(cam(((-1.3,-6.7,-2.75),(2.5,-7.9,-2.65)),((-1.5,-1.,-1.95),(2.6,-.4,-1.75)),24,4.,T,lambda t:float(lerp(4.6,8.6,ss(2.4,4.6,t)))))
+    T=SURE['genc'];altisu(3.6,-4.6,0.);a=Kayman(4.0);b=Kayman(10.6,ad='kayman_dev');dyn(a.o,lambda t:a.poz(.05,.42,t*3.4,.95));har(a.o,lambda t:yon((-3.4+1.75*t,-2.35+.10*t,-2.05-.05*math.sin(t*1.1)),.03+.03*math.sin(t*1.2),.02,.05*math.sin(t*1.1)));dyn(b.o,lambda t:b.poz(.10+.10*float(ss(4,7,t)),1.15,t*1.7,.95));har(b.o,lambda t:yon((-7.6+1.95*t,-.10*t+.55,-1.70-.10*math.sin(t*.7)),-.03+.02*math.sin(t*.9),.0,.03*math.sin(t*.7)))
+    suparca(1100,((-6,-6,-4.4),(9,2,-.6)));sis(.072,DK,DA,parilti=.7);kamera(cam(((-1.3,-6.7,-2.75),(2.5,-7.9,-2.65)),((-1.5,-1.,-1.95),(2.6,-.4,-1.75)),24,4.,T,lambda t:float(lerp(4.6,7.4,ss(2.4,4.6,t)))))
 def _alan(n,m,us,toh,lo=0.,hi=1e9): # doğal dağılımlı gürültü alanı
     r=np.random.RandomState(toh);fx=np.fft.fftfreq(n)[:,None]*n;fy=np.fft.rfftfreq(m)[None]*m*(n/m);k=np.hypot(fx,fy);k[0,0]=1;A=k**(-us)*(k>=lo)*(k<=hi);A[0,0]=0;z=np.fft.irfft2(A*np.exp(2j*PI*r.uniform(0,1,A.shape)),(n,m));return z/z.std()
 @sahne
 def daglar(): # And Dağları yükselir, bataklık nehre döner (1 birim = 100 m)
-    T=SURE['daglar'];gok('qwantani_dusk_2',.6,.75);isik('SUN',(-9,-3,4.6),(0,0,0),3.6,(1,.83,.62),.012);hafif(2);nx,ny=1100,1000;X=np.linspace(-150,150,nx);Y=-60+260*np.linspace(0,1,ny)**1.45;x,y=np.meshgrid(X,Y,indexing='ij')
-    from numpy import interp
+    T=SURE['daglar'];gok('qwantani_dusk_2',.6,.75);isik('SUN',(-9,2.5,3.6),(0,0,0),5.2,(1,.78,.54),.012);hafif(2);nx,ny=1100,1000;X=np.linspace(-150,150,nx);Y=-60+260*np.linspace(0,1,ny)**1.45;x,y=np.meshgrid(X,Y,indexing='ij')
     def orn(z,ol):i=((x+150)/300*ol*(z.shape[0]-1))%(z.shape[0]-1);j=((y+60)/300*ol*(z.shape[1]-1))%(z.shape[1]-1);a,b=i.astype(int),j.astype(int);u,v=i-a,j-b;return z[a,b]*(1-u)*(1-v)+z[a+1,b]*u*(1-v)+z[a,b+1]*(1-u)*v+z[a+1,b+1]*u*v
-    A=_alan(1024,1024,1.9,3,3);B=_alan(1024,1024,1.55,4,9);C=_alan(1024,1024,1.25,6,40);G=_alan(1024,1024,1.7,8,4);wx=orn(A,1.);sirt=lambda z:1-np.abs(z)/1.1
-    dag=ss(38,125,y+9*orn(G,1.))*(17+15*sirt(orn(A,.9))+11*sirt(orn(B,.9))*np.clip(sirt(orn(A,.9))+.4,.2,1.3)+4.2*sirt(orn(C,.9))+1.1*orn(C,2.3));dag=np.maximum(dag,0);eteg=ss(8,60,y)*(1.2+1.6*np.clip(orn(B,1.3)+.4,0,3));ny_=lambda y:16*np.sin(y*.045+.6)+7*np.sin(y*.105+2)+2.2*np.sin(y*.24);dn=np.abs(x-ny_(y));gen=2.1+.9*np.sin(y*.07);kan=np.exp(-(dn/gen)**4);vadi=np.exp(-(dn/(11+.12*np.maximum(y,0)))**2);dag*=1-.72*vadi*np.exp(-np.maximum(y-60,0)/90)
+    B=_alan(1024,1024,2.1,4,9);C=_alan(1024,1024,2.0,6,24);G=_alan(1024,1024,1.7,8,4)
+    H=np.load('dag.npz')['h'].astype(float);q=((x+150)/300*1024)%1024;p=np.clip((y+60)/300*1024,0,1022.9);j,k=q.astype(int),p.astype(int);u,v=q-j,p-k;j1=(j+1)%1024;dag=(H[k,j]*(1-u)*(1-v)+H[k,j1]*u*(1-v)+H[k+1,j]*(1-u)*v+H[k+1,j1]*u*v)*1.35;dag=np.maximum(dag+.22*orn(C,1.7)*np.clip(dag/6,0,1),0);eteg=ss(8,60,y)*(1.2+1.6*np.clip(orn(B,1.3)+.4,0,3));ny_=lambda y:16*np.sin(y*.045+.6)+7*np.sin(y*.105+2)+2.2*np.sin(y*.24);dn=np.abs(x-ny_(y));gen=2.1+.9*np.sin(y*.07);kan=np.exp(-(dn/gen)**4);vadi=np.exp(-(dn/(11+.12*np.maximum(y,0)))**2);dag*=1-.72*vadi*np.exp(-np.maximum(y-60,0)/90)
     duzl=.30*orn(G,2.)+.16*orn(B,2.4)+.05*orn(C,2.6);tab=duzl*(1-.6*kan)+.28-1.15*kan-.10*vadi+eteg*(1-vadi*.9);i=np.arange(nx*ny).reshape(nx,ny);f=np.stack([i[:-1,:-1],i[1:,:-1],i[1:,1:],i[:-1,1:]],-1).reshape(-1,4);yk=lambda t:float(.10+.90*ss(.8,T-1.2,t));sv=lambda t:float(lerp(.50,-.42,ss(1.2,T-1.5,t)))
-    g=lambda t:np.stack([x,y,tab+dag*yk(t)],-1).reshape(-1,3);n=N('arazi');p=n.dun();z=n('SeparateXYZ',{0:p}).outputs[2];nz=n('SeparateXYZ',{0:n('NewGeometry').outputs['Normal']}).outputs[2];g1=n.gur(.22,9,p);g2=n.gur(2.6,7,p);ta=n('TexVoronoi',{'Vector':p,'Scale':3.4,'Randomness':1.}).outputs[0];or_=n.mix(n.ara(n.mt('ADD',g1,n.mt('MULTIPLY',g2,.4)),.5,.9),(.016,.036,.010),(.070,.098,.026));ka=n.mix(n.ara(g2,.3,.7),(.085,.070,.055),(.22,.185,.15));ku=n.mix(g2,(.20,.155,.095),(.34,.27,.17));SU_=n('Value');S.ONCE.append(lambda t:setattr(SU_.outputs[0],'default_value',sv(t)) or 0);kiy=n.ara(n.mt('SUBTRACT',n.mt('ADD',z,n.mt('MULTIPLY',g2,.12)),SU_.outputs[0]),.04,.20);c=n.mix(kiy,ku,or_);tas=n.mt('MULTIPLY',n.ara(nz,.80,.58),n.ara(z,3.,9.));tas=n.mt('MAXIMUM',tas,n.ara(n.mt('ADD',z,n.mt('MULTIPLY',g1,9.)),21.,27.));c=n.mix(tas,c,ka);kar=n.mt('MULTIPLY',n.ara(n.mt('ADD',z,n.mt('MULTIPLY',g1,11.)),30.,35.),n.ara(nz,.42,.66));c=n.mix(kar,c,(.80,.83,.88));h=n.mix(tas,n.mix(ta,(1,1,1),(0,0,0)),n.mix(g2,(0,0,0),(1,1,1)));dyn(ag('arazi',g(0),f,[n.bag(Base_Color=c,Roughness=.9,Specular_IOR_Level=.15,Normal=n.kab(h,.75,.16))]),g)
-    w=N('gol');q=w.gur(5.,4,w.dun());wm=w.bag(Base_Color=(.030,.034,.020),Roughness=.06,IOR=1.33,Normal=w.kab(q,.12,.02));o=ag('gol',[(-400,-90,0),(400,-90,0),(400,320,0),(-400,320,0)],[(0,1,2,3)],[wm]);har(o,lambda t:Matrix.Translation((0,0,sv(t))));sis(.0052,(.36,.38,.40),(.52,.50,.48));kamera(cam(((-9,-56,11.5),(5,-38,15.5)),((-3,30,2.5),(4,70,14)),30,11,T,lambda t:70.))
+    g=lambda t:np.stack([x,y,tab+dag*yk(t)],-1).reshape(-1,3);n=N('arazi');p=n.dun();z=n('SeparateXYZ',{0:p}).outputs[2];nz=n('SeparateXYZ',{0:n('NewGeometry').outputs['Normal']}).outputs[2];g1=n.gur(.22,9,p);g2=n.gur(2.6,7,p);ta=n('TexVoronoi',{'Vector':p,'Scale':3.4,'Randomness':1.}).outputs[0];or_=n.mix(n.ara(n.mt('ADD',g1,n.mt('MULTIPLY',g2,.4)),.5,.9),(.016,.036,.010),(.070,.098,.026));ka=n.mix(n.ara(g2,.3,.7),(.085,.070,.055),(.22,.185,.15));ku=n.mix(g2,(.20,.155,.095),(.34,.27,.17));SU_=n('Value');S.ONCE.append(lambda t:setattr(SU_.outputs[0],'default_value',sv(t)) or 0);kiy=n.ara(n.mt('SUBTRACT',n.mt('ADD',z,n.mt('MULTIPLY',g2,.12)),SU_.outputs[0]),.04,.20);c=n.mix(kiy,ku,or_);tas=n.mt('MULTIPLY',n.ara(nz,.80,.58),n.ara(z,3.,9.));tas=n.mt('MAXIMUM',tas,n.ara(n.mt('ADD',z,n.mt('MULTIPLY',g1,9.)),21.,27.));c=n.mix(tas,c,ka);kar=n.mt('MULTIPLY',n.ara(n.mt('ADD',z,n.mt('MULTIPLY',g1,11.)),26.,32.),n.ara(nz,.42,.66));c=n.mix(kar,c,(.80,.83,.88));h=n.mix(tas,n.mix(ta,(1,1,1),(0,0,0)),n.mix(g2,(0,0,0),(1,1,1)));dyn(ag('arazi',g(0),f,[n.bag(Base_Color=c,Roughness=.9,Specular_IOR_Level=.15,Normal=n.kab(h,.75,.16))]),g)
+    w=N('gol');q=w.gur(5.,4,w.dun());wm=w.bag(Base_Color=(.030,.034,.020),Roughness=.06,IOR=1.33,Normal=w.kab(q,.12,.02));o=ag('gol',[(-400,-90,0),(400,-90,0),(400,320,0),(-400,320,0)],[(0,1,2,3)],[wm]);har(o,lambda t:Matrix.Translation((0,0,sv(t))));sis(.0034,(.36,.36,.38),(.56,.47,.42));kamera(cam(((-9,-56,11.5),(5,-38,15.5)),((-3,30,2.5),(4,70,14)),30,11,T,lambda t:70.))
 @sahne
 def gece(): # gece deresi, el feneri, iki göz
     T=SURE['gece'];KARSI[0]=0;gece_gok(1.1);dere=lambda x,y:np.where(y>-3.6,kiyi(x,y),lerp(-.9,1.1,ss(-4.2,-6.6,y+.4*np.sin(x*.9)))+puruz(x,y));toprak(dere,sik(0,-22,22,420),sik(-1,-18,10,420,1.8),'brown_mud_leaves_01',.45,(.84,.66,.46));hafif(1,3);kac=lambda x,y:abs(x-.1)<1.35 and -4.6<y<2.8
     sac(['fern_02','calathea_orbifolia_01','anthurium_botany_01','weed_plant_02','nettle_plant','pachira_aquatica_01'],150,(-7,7),(-11,-5.2),dere,(.9,2.0),21,.10,kac);sac(['fern_02','calathea_orbifolia_01','weed_plant_02'],60,(-6,6),(.5,4),dere,(.7,1.4),22,.06,kac);sac(['root_cluster_01','root_cluster_02','dry_branches_medium_01'],10,(-6,6),(-6.4,-5.0),dere,(.8,1.5),23,-.2,lambda x,y:abs(x)<1.0);sac(['jacaranda_tree','tree_small_02','island_tree_02'],12,(-9,9),(-15,-9),dere,(.8,1.2),24,.2)
     k=Kayman(1.55,kuru=.1);yr=lambda t:yon((.42+.01*math.sin(t*.6),-3.05+.012*t,-k.tepe+.030+.004*math.sin(t*1.2)-.10*float(ss(7.6,8.6,t))),PI/2-.12,.03);p=k.poz(0.,.05,0.);k.o.data.vertices.foreach_set('co',p.astype(np.float32).ravel());k.o.data.update();har(k.o,yr)
     hed=lambda t:Vector(lerp((-2.5,-3.9,.25),(.40,-2.75,.02),ss(.9,3.5,t)))+Vector((.05*math.sin(t*1.7)+.02*math.sin(t*4.1),.03*math.sin(t*2.3),.02*math.sin(t*1.9)));el=lambda t:Vector((.42+.01*math.sin(t*1.3),1.55,1.02+.01*math.sin(t*1.8)))
-    sp=isik('SPOT',(0,0,1),(0,-3,0),430,(1,.93,.80),1.,spot_size=.36,spot_blend=.55,shadow_soft_size=.02);har(sp,lambda t:Matrix.LocRotScale(el(t),(hed(t)-el(t)).to_track_quat('-Z','Y'),None))
+    sp=isik('SPOT',(0,0,1),(0,-3,0),3600,(1,.93,.80),1.,spot_size=.36,spot_blend=.55,shadow_soft_size=.02);har(sp,lambda t:Matrix.LocRotScale(el(t),(hed(t)-el(t)).to_track_quat('-Z','Y'),None))
     def vur(t):d=(Vector(yr(t)@Vector(p[KG[0]]))-el(t)).normalized();return 9.*float(ss(.970,.994,d.dot((hed(t)-el(t)).normalized())))
     gozparla(k,p,yr,vur,(1.,.45,.10),.060);r=np.random.RandomState(6);nb=70;c=np.c_[r.uniform(-1.5,1.7,nb),r.uniform(-3,.4,nb),r.uniform(.1,1.1,nb)];fz=r.uniform(0,6.28,(nb,3));tane('sinek',lambda t:c+.16*np.sin(fz+t*np.array([1.7,2.1,2.6]))+.03*np.sin(fz*3+t*7),r.uniform(.0012,.0028,nb),duz('sinek',(.7,.65,.55),.8));H=[(.42,-2.9,i*1.6-1,.004) for i in range(7)]
-    su(sik(.3,-22,22,340),sik(-2.9,-9,6,320),lambda x,y,t:(halka(x,y,t,H),0*x),(.03,.024,.012));sis(.020,(.004,.006,.009),(.010,.015,.022));kamera(cam(((.12,1.75,.92),(.30,.55,.52)),((-.5,-3.3,.10),(.42,-3.0,.02)),40,2.8,T,lambda t:float(lerp(5.,3.55,ss(2,T,t)))))
+    su(sik(.3,-22,22,340),sik(-2.9,-9,6,320),lambda x,y,t:(halka(x,y,t,H),0*x),(.03,.024,.012));sis(.020,(.012,.018,.027),(.030,.045,.066));kamera(cam(((.12,1.75,.92),(.30,.55,.52)),((-.5,-3.3,.10),(.42,-3.0,.02)),40,2.8,T,lambda t:float(lerp(5.,3.55,ss(2,T,t)))))
