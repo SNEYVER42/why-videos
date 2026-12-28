@@ -4,7 +4,7 @@ permissions: {contents: write}
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {m: "${{ steps.p.outputs.m }}"}
+    outputs: {m: "${{ steps.p.outputs.m }}", p: "${{ steps.p.outputs.p }}"}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -14,7 +14,7 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 300
-    strategy: {fail-fast: false, max-parallel: 35, matrix: {i: "${{ fromJson(needs.plan.outputs.m) }}"}}
+    strategy: {fail-fast: false, max-parallel: "${{ fromJson(needs.plan.outputs.p) }}", matrix: {i: "${{ fromJson(needs.plan.outputs.m) }}"}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache/restore@v4

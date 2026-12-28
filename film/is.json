@@ -1,1 +1,1 @@
-{"ayar": "100 24", "sahneler": {"kurban": 22, "pusu": 24, "yedi": 32, "kazi": 16, "genc": 12, "daglar": 14, "izdis": 6, "supheli": 8, "olcu": 6, "gece": 50}}
+{"ayar": "100 24", "makine": 3, "sahneler": {"pusu": [24, [3, 14]], "gece": [50, [49, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39, 38, 37, 36, 35, 34, 33, 32]]}}
