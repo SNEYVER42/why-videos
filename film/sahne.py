@@ -150,3 +150,4 @@ if __name__=='__main__':
     for i in L:
         [g(i/FPS) for g in ONCE];ciz(i,cik)
         if '/' in kr:import bpy;from PIL import Image;p=f'{cik}/{i:04d}';Image.open(p+'.png').convert('RGB').save(p+'.jpg',quality=97,subsampling=0);os.remove(p+'.png')
+    import resource;print('::notice::RAM %d MB'%(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss//1024),flush=True)

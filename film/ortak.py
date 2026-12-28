@@ -8,6 +8,16 @@ lerp=lambda a,b,u:np.asarray(a,float)+(np.asarray(b,float)-np.asarray(a,float))*
 def kur(olcek,ornek):
     bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;R=sc.render;R.engine='CYCLES';R.resolution_x,R.resolution_y=1920,1080;R.resolution_percentage=olcek;R.fps=FPS;R.use_motion_blur=True;R.motion_blur_shutter=.5;R.use_persistent_data=True;R.image_settings.file_format='PNG';R.image_settings.compression=30
     c=sc.cycles;c.device='CPU';c.samples=ornek;c.use_adaptive_sampling=True;c.adaptive_threshold=.035;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.max_bounces=6;c.diffuse_bounces=2;c.glossy_bounces=3;c.transmission_bounces=4;c.transparent_max_bounces=12;c.sample_clamp_indirect=5;c.caustics_reflective=c.caustics_refractive=False
+    if os.environ.get('KART'): # ekran kartı (Colab): OptiX, olmazsa CUDA
+        p=bpy.context.preferences.addons['cycles'].preferences
+        for tip in('OPTIX','CUDA'):
+            try:p.compute_device_type=tip;p.refresh_devices()
+            except Exception as e:print(tip,e);continue
+            D=[d for d in p.devices if d.type==tip]
+            if D:
+                for d in p.devices:d.use=d in D
+                c.device='GPU';c.denoising_use_gpu=True;print('KARE kart',tip,[d.name for d in D],flush=True);break
+        else:print('KARE kart YOK, işlemciyle çizilecek',flush=True)
     sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';return sc
 def hafif(d=1,m=3):c=bpy.context.scene.cycles;c.max_bounces=m;c.diffuse_bounces=d;c.glossy_bounces=2;c.transmission_bounces=2;c.transparent_max_bounces=10
 class N: # düğüm yazmayı kısaltır
