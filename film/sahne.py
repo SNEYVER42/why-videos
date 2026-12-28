@@ -4,6 +4,13 @@ from ortak import *
 SURE=dict(kemik=6.5,kurban=8,su=8,pusu=5.5,patlama=5.5,harita1=8.5,kesit=10,kazi=7,izdis=6,batak=7,yedi=8,sayim=10,kurek=5.5,ince=5,yassi=5,kucuk=4.5,supheli=8,olcu=7,cene=6,genc=7.5,harita2=8,col=7,kusbacak=6,kus=6,kuspusu=6,buluntu=6,kabuk=10,bosluk=5,kiyi=9,boy=8,dis=6,saldiri=5.5,fil1=4,fil2=3.5,kalca=6,iyilesme=6,kacis=7.5,yedinci=8,son=9,daglar=9,kuru=6.5,gece=9.5) # sıra = kurgu sırası
 # İkinci açılar: "<sahne>_b" aynı seti başka kameradan çizer. (kamera ilk/son, bakılan ilk/son, mm, f, odak ya da None)
 IKINCI=dict(
+kemik_e=(((.16,.20,.10),(.05,.22,.07)),((.03,0,.01),(-.03,0,.01)),80,8.,None),
+kurban_d=(((1.1,-.2,.55),(.8,-.1,.48)),((-.7,-1.1,.38),(-.7,-1.1,.36)),60,4.,None),
+su_c=(((.3,-2.2,.22),(.5,-3.2,.16)),((1.2,-6.3,.08),(1.2,-6.0,.08)),100,4.,None),
+batak_d=(((2.6,2.0,.80),(2.0,1.0,.70)),((-4,-9,.3),(-3,-9,.3)),45,4.,None),
+kazi_c=(((-.6,-.55,.25),(-.3,-.6,.18)),((.3,-.08,-.28),(.3,-.08,-.28)),50,4.,None),
+dis_c=(((-1.6,-1.2,.55),(-1.35,-1.05,.50)),((-.65,0,.40),(-.62,0,.42)),70,4.,None),
+patlama_c=(((-2.4,-.2,.60),(-2.1,-.4,.50)),((-.6,-1.1,.40),(-.6,-1.1,.36)),40,4.,None),
 kemik_c=(((-.26,-.10,.16),(-.16,-.14,.10)),((-.05,0,.01),(.03,0,.01)),85,8.,None),
 kemik_d=(((.05,-.05,.36),(-.03,-.06,.30)),((.03,0,0),(-.03,0,0)),60,8.,None),
 izdis_b=(((.10,-.13,.07),(.06,-.12,.045)),((0,0,.004),(0,0,0)),70,11.,None),
@@ -49,7 +56,7 @@ kus_b=(((-.2,-1.7,1.9),(4.4,-1.8,2.2)),((-.2,1,2.1),(4.4,1,2.3)),42,4.,None),
 _S={};
 for _k,_v in SURE.items(): # ikinci açı kurguda aslından hemen sonra gelir
     _S[_k]=_v
-    for _e in '_b','_c','_d':
+    for _e in '_b','_c','_d','_e':
         if _k+_e in IKINCI:_S[_k+_e]=6.
 SURE=_S
 def cam(P,H,mm,fs,T,oda=None): # tek yönlü, yumuşak kamera

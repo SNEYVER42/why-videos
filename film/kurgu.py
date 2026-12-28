@@ -22,7 +22,7 @@ K=[(-0.6, 'kemik', 0),(3.6, 'kemik_b', 0),(7.2, 'kurban', 0),(13.5, 'su', 0),(16
 YAZI=[('NEAR IQUITOS, PERU',61.7,63.8),('13 MILLION YEARS DOWN',94.0,96.4),('7 KINDS OF CROCS. 1 SWAMP.',127.0,130.3),('ABOUT 13 FEET',219.4,221.5),('500 MILES NORTH: COLOMBIA',303.0,305.4),('ABOUT 2 FEET',372.4,374.9),('OVER 30 FEET',389.2,392.4),('7 TONS OF BITE FORCE',396.6,398.6),('3 INSTEAD OF 2',410.2,412.8)]
 oku=lambda d,ad:eval(re.search(rf'^(?:.*;)?{ad}=(dict\(.*?\n?.*?\))(?: #|;|\n)',open(d).read(),re.M|re.S).group(1))
 SURE=eval(re.search(r'^SURE=(dict\(.*?\))',open('sahne.py').read(),re.M).group(1))
-def uzun(a):return dict(klip6=10,klip7=4).get(a,8) if a[:4]=='klip' else 12 if a[0]=='s' and a[1:].isdigit() else 6 if a[-2:] in('_b','_c','_d') else SURE[a]
+def uzun(a):return dict(klip6=10,klip7=4).get(a,8) if a[:4]=='klip' else 12 if a[0]=='s' and a[1:].isdigit() else 6 if a[-2:] in('_b','_c','_d','_e') else SURE[a]
 def plan():
     P=[]
     for i,k in enumerate(K):
@@ -47,7 +47,7 @@ def kaynak(ad):
 def cek(p):
     import cv2,numpy as np
     cv2.setNumThreads(1);i,ad,a,b,bas,hiz,z,m=p;al,n=kaynak(ad)
-    if not al and ad[-2:] in('_b','_c','_d'):print('SAHNE YOK, aslı kondu',ad,flush=True);ad=ad[:-2];al,n=kaynak(ad);z*=1.25
+    if not al and ad[-2:] in('_b','_c','_d','_e'):print('SAHNE YOK, aslı kondu',ad,flush=True);ad=ad[:-2];al,n=kaynak(ad);z*=1.25
     if not al:print('SAHNE YOK',ad,flush=True);al,n=(lambda i:np.zeros((H,W,3),np.uint8)),b-a+1;bas=0
     sabit=ad[1:].isdigit();v='format=gbrp' if sabit or ad[:4]=='klip' else 'unsharp=5:5:0.35,format=rgb24,vignette=PI/7,format=gbrp'
     if ad in RENK:v+=','+RENK[ad]+',format=gbrp'
