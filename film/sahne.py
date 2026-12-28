@@ -151,10 +151,17 @@ def kacis():
 def son():
     T=SURE['son'];KARSI[0]=0;gok('river_walk_1',1.5,.85);isik('SUN',(-6,4,7),(0,0,0),3.6,(1,.88,.66),.03);orman(lambda x,y:abs(x+.1)<1.8 and y<2.6,1.2,False,12);a=Kaplumbaga(1.9,True);k=Kayman(10,kuru=1.);Yk=-1.35;X=lambda t:-.2-.21*t;ip=[(X(i*.62)-.55,Yk,i*.62-3,.011) for i in range(22)];E=[(1.7,-8.2,1.0,.012),(1.7,-7.9,6.6,.02)]
     su(SX,sik(-2.5,-46,6,330),lambda x,y,t:(halka(x,y,t,ip+E),0*x));dyn(a.o,lambda t:a.poz(t/4.6));har(a.o,lambda t:yon((X(t),Yk,-.24+.012*math.sin(t*1.9)),PI-.05,.02*math.sin(t*1.9),.015*math.sin(t*1.3)));dyn(k.o,lambda t:k.poz(0,.3,t*.4));har(k.o,lambda t:yon((1.7,-7.4,-k.tepe+.15-.62*float(ss(6.3,8.8,t))),PI/2+.15,0));sis(.005,(.14,.17,.09),(.36,.40,.25));kamera(kcam(((-.55,1.25,.62),(.30,.95,.52)),((-.6,-1.4,.12),(1.1,-4.5,.08)),37,2.8,T,lambda t:float(lerp(2.75,8.4,ss(4.2,6.2,t)))))
-ONCE=[]
+ONCE=[];AGIR={'sayim','yedinci','batak','patlama','kus','kurban','saldiri','dis','yedi','son','kuspusu'}
 F=dict(kemik=kemik,su=su_,buluntu=buluntu,kabuk=kabuk,bosluk=bosluk,kiyi=kiyi_,boy=boy,dis=dis,saldiri=saldiri,fil1=fil1,fil2=fil2,iyilesme=iyilesme,kacis=kacis,son=son)
 if __name__=='__main__':
-    ad,kr=sys.argv[1:3];ol=int(sys.argv[3]) if len(sys.argv)>3 else 100;orn=int(sys.argv[4]) if len(sys.argv)>4 else 48;n=round(SURE[ad]*FPS);kur(ol,orn)
+    ad,kr=sys.argv[1:3];ol=int(sys.argv[3]) if len(sys.argv)>3 else 100;orn=int(sys.argv[4]) if len(sys.argv)>4 else 48;n=round(SURE[ad]*FPS)
+    if os.environ.get('KART') and ad.removesuffix('_b') in AGIR: # Colab: ağaçlı 5 sahne birden 40 GB kartı doldurdu
+        import fcntl,time;yer=[open(f'/tmp/agir{i}','w') for i in range(3)]
+        def al(y):
+            try:fcntl.flock(y,fcntl.LOCK_EX|fcntl.LOCK_NB);return True
+            except BlockingIOError:return False
+        while not any(al(y) for y in yer):time.sleep(5)
+    kur(ol,orn)
     if ad not in F:import sahne2;import sahne3,sahne4,sahne5;F.update(sahne5.F5);F.update(sahne2.F2);F.update(sahne4.F4);F.update(sahne3.F3);ONCE=sahne2.S.ONCE
     if ad in IKINCI:
         import ortak;P,H,mm,fs,o=IKINCI[ad];SURE[ad[:-2]]=max(SURE[ad],SURE[ad[:-2]]);ortak.ACI.append(cam(P,H,mm,fs,SURE[ad],(lambda t:o) if o else None))
