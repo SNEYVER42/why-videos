@@ -20,7 +20,7 @@ for ad,sn in SURE.items():
     if ek:print('EKSİK',ad,ek)
     os.makedirs(f'sira/{ad}',exist_ok=True)
     for i in range(n):shutil.copy(k[min(k,key=lambda j:abs(j-i))],f'sira/{ad}/{i:04d}.jpg')
-    v='scale=2560:1440:flags=lanczos,format=gbrp,unsharp=5:5:0.35,vignette=PI/7'
+    v='scale=2560:1440:flags=lanczos,unsharp=5:5:0.35,format=rgb24,vignette=PI/7,format=gbrp'
     if ad in GEL:v+=f',fade=in:0:{round(GEL[ad]*24)}'
     if ad in GIT:q=round(GIT[ad]*24);v+=f',fade=out:{n-q}:{q}'
     a=['ffmpeg','-y','-loglevel','error','-framerate','24','-i',f'sira/{ad}/%04d.jpg']

@@ -6,10 +6,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - id: r
-        run: echo "r=$(cat film/birlestir.txt)" >> $GITHUB_OUTPUT
-      - uses: actions/download-artifact@v4
-        with: {pattern: "f-*", path: film/bl, merge-multiple: true, run-id: "${{ steps.r.outputs.r }}", github-token: "${{ github.token }}"}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p film/bl; for r in $(cat film/birlestir.txt); do gh run download $r -D /tmp/r$r -p 'f-*'; for d in /tmp/r$r/*/; do cp -r "$d". film/bl/; done; rm -rf /tmp/r$r; done
       - working-directory: film
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
