@@ -23,7 +23,7 @@ A(424.5, 'klip14', 0, 'kacis_b', 2),(427.6, 'sayim', 0),(434.2, 'yedi_c', 0),(43
 YAZI=[('NEAR IQUITOS, PERU',61.7,63.8),('13 MILLION YEARS DOWN',94.0,96.4),('7 KINDS OF CROCS. 1 SWAMP.',127.0,130.3),('ABOUT 13 FEET',219.4,221.5),('500 MILES NORTH: COLOMBIA',303.0,305.4),('ABOUT 2 FEET',372.4,374.9),('OVER 30 FEET',389.2,392.4),('7 TONS OF BITE FORCE',396.6,398.6),('3 INSTEAD OF 2',410.2,412.8)]
 oku=lambda d,ad:eval(re.search(rf'^(?:.*;)?{ad}=(dict\(.*?\n?.*?\))(?: #|;|\n)',open(d).read(),re.M|re.S).group(1))
 SURE=eval(re.search(r'^SURE=(dict\(.*?\))',open('sahne.py').read(),re.M).group(1))
-def uzun(a):return dict(klip6=10,klip7=4).get(a,8) if a[:4]=='klip' else 12 if a[0]=='s' and a[1:].isdigit() else 6 if a[-2:] in('_b','_c','_d','_e') else SURE[a]
+def uzun(a):return dict(klip6=10,klip7=4,klip11=10,klip16=10).get(a,8) if a[:4]=='klip' else 12 if a[0]=='s' and a[1:].isdigit() else 6 if a[-2:] in('_b','_c','_d','_e') else SURE[a]
 def plan():
     P=[]
     for i,k in enumerate(K):
