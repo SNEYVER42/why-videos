@@ -1,0 +1,30 @@
+metin 1847 kelime, ses 1842 kelime, benzerlik 0.983
+0.8 sn: "bone" -> "gone"
+1.4 sn: "forty six" -> "46"
+4.3 sn: "fifteen" -> "15"
+11.0 sn: "thirteen" -> "13"
+39.0 sn: "fran ois" -> "francois"
+75.3 sn: "a hundred and seventy" -> "170"
+106.5 sn: "ten" -> "10"
+120.9 sn: "ten" -> "10"
+126.4 sn: "they'd" -> "they"
+183.5 sn: "purussaurus" -> "purosaurus"
+203.4 sn: "should've" -> "should have"
+219.9 sn: "thirteen" -> "13"
+257.9 sn: "forty six" -> "46"
+300.4 sn: "five hundred" -> "500"
+307.2 sn: "c sar" -> "cesar"
+333.4 sn: "purussaurus" -> "purosaurus"
+337.9 sn: "fifteen" -> "15"
+383.9 sn: "purussaurus" -> "purosaurus"
+388.9 sn: "thirty" -> "30"
+470.2 sn: "could've" -> "could have"
+492.4 sn: "ninety" -> "90"
+496.4 sn: "would've" -> "would have"
+506.1 sn: "leg's" -> "legs"
+525.8 sn: "liked" -> "like"
+529.8 sn: "it's" -> "it"
+parça 1: 209.840000 sn     I:         -20.9 LUFS
+parça 2: 216.560000 sn     I:         -20.8 LUFS
+parça 3: 118.800000 sn     I:         -20.3 LUFS
+toplam: 547.900000 sn
