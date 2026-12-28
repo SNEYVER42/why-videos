@@ -1,102 +1,63 @@
-== bl/daglar_.5,4_50_24.txt
-00:00.420  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 12 32.8
-KARE 96 37.8
-
-== bl/daglar_8.5_50_24.txt
-00:00.279  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 204 22.5
+== bl/daglar_.5,8.5_50_24.txt
+00:00.445  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 12 28.3
+KARE 204 33.2
 
 == bl/gece_1.5,5.5_50_24.txt
-00:00.435  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 36 117.8
-KARE 132 113.3
+00:00.336  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 36 100.1
+KARE 132 95.2
 
-== bl/genc_2.5,6.8_50_24.txt
-00:00.306  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 60 28.8
-KARE 163 31.6
+== bl/gece_9_50_24.txt
+00:00.400  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 216 117.8
 
-== bl/genc_k.txt
-00:00.345  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE ön genc 0.3 yakın engel %0 en yakın 1.04 kayman tamam
-KARE ön genc 3.8 yakın engel %0 en yakın 0.77 kayman tamam
-KARE ön genc 7.2 yakın engel %0 en yakın 0.75 tavan tamam
-KARE hareket genc kayman en hızlı 0.089 m (kare 122), en sert 0.009 (kare 146), ortanca 0.007
-KARE hareket genc kayman_dev en hızlı 0.102 m (kare 156), en sert 0.006 (kare 26), ortanca 0.005
-KARE değen kareler genc [(0, 0), (6, 0), (12, 0), (18, 0), (24, 0), (30, 0), (36, 0), (42, 0), (48, 0), (54, 0), (60, 0), (66, 0), (72, 0), (78, 0), (84, 0), (90, 0), (96, 0), (102, 0), (108, 0), (114, 0), (120, 0), (126, 0), (132, 0), (138, 0), (144, 0), (150, 0), (156, 0), (162, 0), (168, 0), (174, 0)]
+== bl/gece_k.txt
+00:00.325  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE ön gece 0.3 yakın engel %3 en yakın 0.4 toprak tamam
+KARE ön gece 4.8 yakın engel %8 en yakın 0.31 toprak tamam
+KARE ön gece 9.2 yakın engel %10 en yakın 0.26 toprak tamam
+KARE hareket gece kayman en hızlı 0.008 m (kare 194), en sert 0.001 (kare 201), ortanca 0.000
 
-== bl/kazi_.5,5.5_50_24.txt
-00:00.373  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 12 40.6
-KARE 132 41.8
-
-== bl/kurban_1.2,3.2_50_24.txt
-00:00.402  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 28 114.8
-KARE 76 108.8
-
-== bl/kurban_7_50_24.txt
-00:00.343  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 168 98.1
+== bl/kurban_1.2,7_50_24.txt
+00:00.350  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 28 51.1
+KARE 168 51.9
 
 == bl/kurban_k.txt
-00:00.426  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:00.347  cycles           | WARNING CUEW initialization failed: Error opening the library
 KARE ön kurban 0.3 yakın engel %0 en yakın 0.5 toprak tamam
 KARE ön kurban 4.0 yakın engel %0 en yakın 0.46 toprak tamam
 KARE ön kurban 7.7 yakın engel %6 en yakın 0.41 toprak tamam
 KARE hareket kurban tembel en hızlı 0.095 m (kare 4), en sert 0.048 (kare 11), ortanca 0.001
 
-== bl/pusu_.8,1.55_50_24.txt
-00:00.282  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 19 80.9
-KARE 37 77.0
-
-== bl/pusu_1.75,2.3_50_24.txt
-00:00.460  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 42 128.8
-KARE 55 119.0
-
-== bl/pusu_3.8_50_24.txt
-00:00.418  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 91 118.2
+== bl/pusu_.8,2.3_50_24.txt
+00:00.427  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 19 117.4
+KARE 55 113.9
 
 == bl/pusu_k.txt
-00:00.414  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:00.301  cycles           | WARNING CUEW initialization failed: Error opening the library
 KARE ön pusu 0.3 yakın engel %0 en yakın 0.51 toprak tamam
 KARE ön pusu 2.8 yakın engel %0 en yakın 0.53 toprak tamam
 KARE ön pusu 5.2 yakın engel %0 en yakın 0.5 su tamam
-KARE hareket pusu kayman en hızlı 0.255 m (kare 32), en sert 0.067 (kare 39), ortanca 0.004
+KARE hareket pusu kayman en hızlı 0.255 m (kare 32), en sert 0.069 (kare 39), ortanca 0.004
 KARE hareket pusu tembel en hızlı 0.144 m (kare 44), en sert 0.061 (kare 45), ortanca 0.007
-KARE değen kareler pusu [(0, 0), (6, 0), (12, 0), (18, 0), (24, 0), (30, 0), (36, 0), (42, 1817), (48, 1772), (54, 1509), (60, 1654), (66, 1924), (72, 2171), (78, 2272), (84, 2131), (90, 1845), (96, 1745), (102, 1642), (108, 1630), (114, 1566), (120, 1498), (126, 1460)]
+KARE değen kareler pusu [(0, 0), (6, 0), (12, 0), (18, 0), (24, 0), (30, 0), (36, 0), (42, 1912), (48, 2005), (54, 1890), (60, 1711), (66, 2106), (72, 2043), (78, 1602), (84, 1566), (90, 1307), (96, 1106), (102, 1182), (108, 1040), (114, 1236), (120, 1186), (126, 1247)]
 
-== bl/yedi_k.txt
-00:00.309  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE ön yedi 0.3 yakın engel %20 en yakın 0.28 toprak tamam
-KARE ön yedi 4.0 yakın engel %33 en yakın 0.21 su DIKKAT
-KARE ön yedi 7.7 yakın engel %35 en yakın 0.2 su DIKKAT
-KARE hareket yedi kayman en hızlı 0.007 m (kare 11), en sert 0.000 (kare 27), ortanca 0.000
-KARE hareket yedi kayman.001 en hızlı 0.008 m (kare 33), en sert 0.001 (kare 19), ortanca 0.000
-KARE hareket yedi kayman.002 en hızlı 0.006 m (kare 50), en sert 0.000 (kare 66), ortanca 0.000
-KARE hareket yedi kayman.003 en hızlı 0.007 m (kare 64), en sert 0.000 (kare 80), ortanca 0.000
-KARE hareket yedi kayman.004 en hızlı 0.010 m (kare 79), en sert 0.001 (kare 64), ortanca 0.000
-KARE hareket yedi kayman.005 en hızlı 0.008 m (kare 90), en sert 0.000 (kare 106), ortanca 0.000
-KARE hareket yedi kayman.006 en hızlı 0.012 m (kare 108), en sert 0.001 (kare 93), ortanca 0.000
+== bl/yedi_3,7_50_24.txt
+00:00.272  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 72 91.1
+KARE 168 76.6
 
-PARLAKLIK daglar/0012 ort 133 üst%5 177
-PARLAKLIK daglar/0096 ort 136 üst%5 180
-PARLAKLIK daglar/0204 ort 139 üst%5 182
-PARLAKLIK gece/0036 ort 10 üst%5 49 KARANLIK
-PARLAKLIK gece/0132 ort 11 üst%5 55 KARANLIK
-PARLAKLIK genc/0060 ort 88 üst%5 169
-PARLAKLIK genc/0163 ort 87 üst%5 174
-PARLAKLIK kazi/0012 ort 109 üst%5 162
-PARLAKLIK kazi/0132 ort 106 üst%5 169
-PARLAKLIK kurban/0028 ort 60 üst%5 92
-PARLAKLIK kurban/0076 ort 59 üst%5 91
-PARLAKLIK kurban/0168 ort 61 üst%5 99
-PARLAKLIK pusu/0019 ort 85 üst%5 155
-PARLAKLIK pusu/0037 ort 83 üst%5 152
-PARLAKLIK pusu/0042 ort 83 üst%5 152
-PARLAKLIK pusu/0055 ort 84 üst%5 151
-PARLAKLIK pusu/0091 ort 83 üst%5 150
+PARLAKLIK daglar/0012 ort 124 üst%5 166
+PARLAKLIK daglar/0204 ort 129 üst%5 170
+PARLAKLIK gece/0036 ort 23 üst%5 66 KARANLIK
+PARLAKLIK gece/0132 ort 38 üst%5 131
+PARLAKLIK gece/0216 ort 46 üst%5 146
+PARLAKLIK kurban/0028 ort 91 üst%5 141
+PARLAKLIK kurban/0168 ort 92 üst%5 148
+PARLAKLIK pusu/0019 ort 86 üst%5 156
+PARLAKLIK pusu/0055 ort 85 üst%5 150
+PARLAKLIK yedi/0072 ort 27 üst%5 65 KARANLIK
+PARLAKLIK yedi/0168 ort 28 üst%5 68
