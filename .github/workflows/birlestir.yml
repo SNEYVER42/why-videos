@@ -1,5 +1,5 @@
 name: birlestir
-on: {push: {branches: [main], paths: ['film/birlestir.txt']}}
+on: {push: {branches: [main], paths: ['film/birlestir.txt','film/birlestir.py']}}
 permissions: {contents: write, actions: read}
 jobs:
   birlestir:

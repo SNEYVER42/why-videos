@@ -4,6 +4,7 @@ from PIL import Image,ImageDraw,ImageFont,ImageFilter
 SURE=eval(re.search(r'^SURE=(dict\(.*?\))',open('sahne.py').read(),re.M).group(1));os.makedirs('cikti',exist_ok=True)
 YAZI=dict(kabuk=('ABOUT 2 FEET',6.6,9.6),boy=('OVER 30 FEET',4.6,7.6),fil1=('7 TONS OF BITE FORCE',.9,3.7)) # metin, giriş, çıkış (sn)
 GEL=dict(kemik=1.2,su=.7,kiyi=.5,kabuk=.4,iyilesme=.5,son=.5);GIT=dict(kemik=.7,buluntu=.4,bosluk=.18,fil2=.35,iyilesme=.3,kacis=.5,son=1.6);S=[]
+RENK=dict(su="curves=all='0/0 0.12/0.24 0.35/0.60 0.7/0.88 1/1',eq=saturation=1.1") # karanlık sahneyi açar
 def yazi(ad,m):
     f=ImageFont.truetype('Montserrat.ttf',58)
     try:f.set_variation_by_axes([500])
@@ -21,6 +22,7 @@ for ad,sn in SURE.items():
     os.makedirs(f'sira/{ad}',exist_ok=True)
     for i in range(n):shutil.copy(k[min(k,key=lambda j:abs(j-i))],f'sira/{ad}/{i:04d}.jpg')
     v='scale=2560:1440:flags=lanczos,unsharp=5:5:0.35,format=rgb24,vignette=PI/7,format=gbrp'
+    if ad in RENK:v+=','+RENK[ad]+',format=gbrp'
     if ad in GEL:v+=f',fade=in:0:{round(GEL[ad]*24)}'
     if ad in GIT:q=round(GIT[ad]*24);v+=f',fade=out:{n-q}:{q}'
     a=['ffmpeg','-y','-loglevel','error','-framerate','24','-i',f'sira/{ad}/%04d.jpg']
