@@ -4,6 +4,13 @@ from ortak import *
 SURE=dict(kemik=6.5,kurban=8,su=8,pusu=5.5,patlama=5.5,harita1=8.5,kesit=10,kazi=7,izdis=6,batak=7,yedi=8,sayim=10,kurek=5.5,ince=5,yassi=5,kucuk=4.5,supheli=8,olcu=7,cene=6,genc=7.5,harita2=8,col=7,kusbacak=6,kus=6,kuspusu=6,buluntu=6,kabuk=10,bosluk=5,kiyi=9,boy=8,dis=6,saldiri=5.5,fil1=4,fil2=3.5,kalca=6,iyilesme=6,kacis=7.5,yedinci=8,son=9,daglar=9,kuru=6.5,gece=9.5) # sıra = kurgu sırası
 # İkinci açılar: "<sahne>_b" aynı seti başka kameradan çizer. (kamera ilk/son, bakılan ilk/son, mm, f, odak ya da None)
 IKINCI=dict(
+su_b=(((2.3,-1.4,.36),(1.9,-2.5,.28)),((1.2,-6.3,.08),(1.2,-6.0,.08)),60,4.,None),
+kurek_b=(((-3.9,-1.7,-1.95),(-1.7,-2.1,-1.75)),((-2.0,0,-1.75),(.7,0,-1.74)),38,4.,None),
+ince_b=(((-2.9,-.95,-2.25),(-1.3,-1.15,-2.25)),((-1.5,0,-2.44),(.1,0,-2.44)),45,4.,None),
+yassi_b=(((-3.6,-2.7,-2.3),(-1.2,-3.2,-2.2)),((-2.4,0,-1.45),(.9,.1,-1.42)),35,4.,None),
+kusbacak_b=(((.30,.55,.34),(.14,.40,.24)),((0,0,0),(.10,0,.006)),60,8.,None),
+kalca_b=(((1.25,-1.25,.50),(.80,-1.35,.44)),((0,0,.10),(.05,0,.12)),50,5.6,None),
+kacis_b=(((6.6,-2.2,-1.5),(8.6,-2.6,-1.0)),((.5,0,-1.7),(5.6,-.6,-.85)),35,4.,None),
 kemik_b=(((.24,-.15,.09),(.13,-.13,.07)),((.02,0,.01),(-.07,0,.01)),90,8.,None),
 kurban_b=(((-2.7,1.3,.42),(-2.3,.95,.40)),((-.7,-1.1,.38),(-.7,-1.1,.36)),50,4.,None),
 kazi_b=(((.2,-.95,.55),(.05,-.65,.38)),((.3,-.08,-.28),(.3,-.08,-.28)),45,4.,None),
@@ -151,7 +158,7 @@ def kacis():
 def son():
     T=SURE['son'];KARSI[0]=0;gok('river_walk_1',1.5,.85);isik('SUN',(-6,4,7),(0,0,0),3.6,(1,.88,.66),.03);orman(lambda x,y:abs(x+.1)<1.8 and y<2.6,1.2,False,12);a=Kaplumbaga(1.9,True);k=Kayman(10,kuru=1.);Yk=-1.35;X=lambda t:-.2-.21*t;ip=[(X(i*.62)-.55,Yk,i*.62-3,.011) for i in range(22)];E=[(1.7,-8.2,1.0,.012),(1.7,-7.9,6.6,.02)]
     su(SX,sik(-2.5,-46,6,330),lambda x,y,t:(halka(x,y,t,ip+E),0*x));dyn(a.o,lambda t:a.poz(t/4.6));har(a.o,lambda t:yon((X(t),Yk,-.24+.012*math.sin(t*1.9)),PI-.05,.02*math.sin(t*1.9),.015*math.sin(t*1.3)));dyn(k.o,lambda t:k.poz(0,.3,t*.4));har(k.o,lambda t:yon((1.7,-7.4,-k.tepe+.15-.62*float(ss(6.3,8.8,t))),PI/2+.15,0));sis(.005,(.14,.17,.09),(.36,.40,.25));kamera(kcam(((-.55,1.25,.62),(.30,.95,.52)),((-.6,-1.4,.12),(1.1,-4.5,.08)),37,2.8,T,lambda t:float(lerp(2.75,8.4,ss(4.2,6.2,t)))))
-ONCE=[];AGIR={'sayim','yedinci','batak','patlama','kus','kurban','saldiri','dis','yedi','son','kuspusu'}
+ONCE=[];AGIR={'su','kiyi','sayim','yedinci','batak','patlama','kus','kurban','saldiri','dis','yedi','son','kuspusu'}
 F=dict(kemik=kemik,su=su_,buluntu=buluntu,kabuk=kabuk,bosluk=bosluk,kiyi=kiyi_,boy=boy,dis=dis,saldiri=saldiri,fil1=fil1,fil2=fil2,iyilesme=iyilesme,kacis=kacis,son=son)
 if __name__=='__main__':
     ad,kr=sys.argv[1:3];ol=int(sys.argv[3]) if len(sys.argv)>3 else 100;orn=int(sys.argv[4]) if len(sys.argv)>4 else 48;n=round(SURE[ad]*FPS)

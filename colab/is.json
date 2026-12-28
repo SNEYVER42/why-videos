@@ -1,6 +1,13 @@
 {
 "ayar": "100 24",
 "isler": [
+"su_b 120/9999",
+"kurek_b 72/9999",
+"ince_b 72/9999",
+"yassi_b 72/9999",
+"kusbacak_b 72/9999",
+"kalca_b 72/9999",
+"kacis_b 84/9999",
 "genc_b 0/5",
 "genc_b 1/5",
 "genc_b 2/5",
