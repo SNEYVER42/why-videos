@@ -5,15 +5,37 @@ muzik/m3.mp3 206.0 sn -20.1 LUFS
 muzik/bataklik.mp3 30.0 sn -44.3 LUFS
 muzik/col.mp3 20.0 sn -40.7 LUFS
 muzik/gece.mp3 20.0 sn -47.4 LUFS
+../flow/klip7.mp4 10.0 sn -36.4 LUFS
+../flow/klip8.mp4 8.0 sn -24.7 LUFS
+../flow/klip9.mp4 8.0 sn -16.5 LUFS
+../flow/klip10.mp4 8.0 sn -14.2 LUFS
+../flow/klip2.mp4 8.0 sn -40.7 LUFS
+../flow/klip17.mp4 8.0 sn -33.7 LUFS
+../flow/klip1.mp4 8.0 sn -34.8 LUFS
+../flow/klip3.mp4 8.0 sn -48.1 LUFS
+../flow/klip12.mp4 8.0 sn -30.5 LUFS
+../flow/klip11.mp4 10.0 sn -39.9 LUFS
+../flow/klip12.mp4 8.0 sn -30.5 LUFS
+../flow/klip11.mp4 10.0 sn -39.9 LUFS
+../flow/klip10.mp4 8.0 sn -14.2 LUFS
+../flow/klip11.mp4 10.0 sn -39.9 LUFS
+../flow/klip8.mp4 8.0 sn -24.7 LUFS
+../flow/klip4.mp4 8.0 sn -39.0 LUFS
+../flow/klip5.mp4 8.0 sn -42.9 LUFS
+../flow/klip18.mp4 8.0 sn -20.1 LUFS
+../flow/klip15.mp4 8.0 sn -36.7 LUFS
+../flow/klip13.mp4 8.0 sn -23.6 LUFS
+../flow/klip14.mp4 8.0 sn -42.0 LUFS
+../flow/klip10.mp4 8.0 sn -14.2 LUFS
+../flow/klip17.mp4 8.0 sn -33.7 LUFS
+../flow/klip16.mp4 10.0 sn -30.6 LUFS
+../flow/klip6.mp4 10.0 sn -40.4 LUFS
+../flow/klip19.mp4 8.0 sn -31.2 LUFS
 muzik/su1.mp3 5.0 sn -19.1 LUFS
-muzik/su2.mp3 5.0 sn -18.6 LUFS
-muzik/su2.mp3 5.0 sn -18.6 LUFS
-muzik/su1.mp3 5.0 sn -19.1 LUFS
-muzik/su1.mp3 5.0 sn -19.1 LUFS
-tepe 1.1707713603973389
+tepe 1.3675014972686768
 library_of_why_01_mix.mp3 553.0 sn -15.4 LUFS
-40-55 sn: konuşma -20.2, müzik -39.8, ortam -180.0 dB
+40-55 sn: konuşma -20.2, müzik -39.8, ortam -42.4 dB
 110-120 sn: konuşma -19.9, müzik -36.5, ortam -42.0 dB
-260-280 sn: konuşma -20.1, müzik -38.4, ortam -180.0 dB
+260-280 sn: konuşma -20.1, müzik -38.4, ortam -41.3 dB
 395-420 sn: konuşma -19.6, müzik -35.5, ortam -180.0 dB
 500-510 sn: konuşma -18.5, müzik -41.1, ortam -180.0 dB
