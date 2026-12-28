@@ -4,7 +4,7 @@ from ortak import *
 SURE=dict(kemik=6.5,kurban=8,su=8,pusu=5.5,patlama=5.5,harita1=8.5,kesit=10,kazi=7,izdis=6,batak=7,yedi=8,sayim=10,kurek=5.5,ince=5,yassi=5,kucuk=4.5,supheli=8,olcu=7,cene=6,genc=7.5,harita2=8,col=7,kusbacak=6,kus=6,kuspusu=6,buluntu=6,kabuk=10,bosluk=5,kiyi=9,boy=8,dis=6,saldiri=5.5,fil1=4,fil2=3.5,kalca=6,iyilesme=6,kacis=7.5,yedinci=8,son=9,daglar=9,kuru=6.5,gece=9.5) # sıra = kurgu sırası
 # İkinci açılar: "<sahne>_b" aynı seti başka kameradan çizer. (kamera ilk/son, bakılan ilk/son, mm, f, odak ya da None)
 IKINCI=dict(
-kemik_e=(((.16,.20,.10),(.05,.22,.07)),((.03,0,.01),(-.03,0,.01)),80,8.,None),
+kemik_e=(((-.04,-.22,.20),(.04,-.17,.13)),((-.03,0,.01),(.03,0,.01)),100,8.,None),
 kurban_d=(((1.1,-.2,.55),(.8,-.1,.48)),((-.7,-1.1,.38),(-.7,-1.1,.36)),60,4.,None),
 su_c=(((.3,-2.2,.22),(.5,-3.2,.16)),((1.2,-6.3,.08),(1.2,-6.0,.08)),100,4.,None),
 batak_d=(((2.6,2.0,.80),(2.0,1.0,.70)),((-4,-9,.3),(-3,-9,.3)),45,4.,None),

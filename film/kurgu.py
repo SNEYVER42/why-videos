@@ -9,7 +9,7 @@ K=[(-0.6, 'kemik', 0),(3.6, 'kemik_b', 0),(7.2, 'kurban', 0),(13.5, 'su', 0),(16
 (48.2, 'dis_b', 0),(52.0, 'boy_c', 2.5),(55.5, 'harita1', 0),(63.9, 'klip1', 0),(69.0, 'kazi', 1),(73.3, 'kurban', 2, 1.15),(79.2, 'kemik_c', 0),(84.0, 'kemik_b', 3.6),(87.2, 'izdis_b', 0),
 (90.4, 'kesit', 3.8),(96.5, 'batak', 0),(103.0, 'kiyi', 0),(110.2, 'batak_b', 0),(116.4, 'kazi_b', 0),(122.0, 'yedi', 0),(130.5, 'yedi_b', 0),(135.0, 'izdis', 1),(139.0, 'dis', 0),
 (143.0, 'supheli_b', 0),(146.1, 'sayim', 2),(152.6, 'kurek', 0),(158.2, 'batak', 1, 1.25),(164.0, 'ince', 0),(167.6, 'yassi', 0),(172.6, 'yassi_b', 0),(177.2, 'kucuk', 0),(182.0, 'sayim', 4, 1.15, (0.48, 0.5)),
-(187.3, 'cene', 0),(190.8, 'genc', 2),(194.3, 'klip3', 0),(202.5, 'dis', 2),(205.7, 'cene_b', 0),(210.1, 's07', 0),(215.0, 'olcu', 0),(221.6, 'olcu_b', 0),(225.5, 'kurban_b', 0),
+(187.3, 'cene', 0),(190.8, 'genc', 2),(194.3, 'klip3', 0),(202.5, 'dis', 2),(205.7, 'cene_b', 0),(210.1, 's07', 0),(215.0, 'olcu', 0),(221.6, 'olcu_b', 4.5),(223.8, 'genc', 5.8),(225.5, 'kurban_b', 0),
 (229.8, 'su_b', 0),(233.3, 'su', 2.6, 1.2, (0.6, 0.5)),(241.4, 'kurban', 0, 1.2),(244.2, 'su', 6.2, 2.0, (0.6, 0.5)),(246.1, 'patlama', 0),(250.0, 'cene_b', 3.4),(252.6, 'kemik_d', 0),(257.3, 'izdis_b', 3),(260.9, 'su', 4.5, 1.3, (0.6, 0.5)),
 (263.1, 'kemik', 1, 1.25),(268.5, 'kurban', 5),(271.2, 'batak_c', 0),(276.2, 's04', 0),(278.3, 'klip2', 2),(284.2, 'kemik_c', 4),(286.3, 'su_b', 3),(289.2, 'kazi', 2),(293.4, 's05', 0),
 (299.9, 'harita2', 2.4),(305.5, 'col', 0),(308.5, 'klip4', 0),(313.0, 'kus', 0),(316.6, 'kus_b', 0),(321.7, 'kusbacak', 0),(326.8, 'klip5', 0),(334.6, 'genc_b', 0),(341.4, 'kusbacak_b', 0),
@@ -50,7 +50,8 @@ def cek(p):
     if not al and ad[-2:] in('_b','_c','_d','_e'):print('SAHNE YOK, aslı kondu',ad,flush=True);ad=ad[:-2];al,n=kaynak(ad);z*=1.25
     if not al:print('SAHNE YOK',ad,flush=True);al,n=(lambda i:np.zeros((H,W,3),np.uint8)),b-a+1;bas=0
     sabit=ad[1:].isdigit();v='format=gbrp' if sabit or ad[:4]=='klip' else 'unsharp=5:5:0.35,format=rgb24,vignette=PI/7,format=gbrp'
-    if ad in RENK:v+=','+RENK[ad]+',format=gbrp'
+    r=RENK.get(ad) or RENK.get(ad[:-2] if ad[-2:-1]=='_' else ad)
+    if r:v+=','+r+',format=gbrp'
     if i==0:v+=',fade=in:0:14'
     if b==P[-1][3]:v+=f',fade=out:{b-a-30}:30'
     v+=',noise=alls=3:allf=t,scale=out_range=tv:out_color_matrix=bt709,format=yuv420p'
@@ -78,10 +79,10 @@ def cek(p):
 def yazilar():
     import numpy as np
     from PIL import Image,ImageDraw,ImageFont,ImageFilter
-    f=ImageFont.truetype('Montserrat.ttf',58);f.set_variation_by_axes([500])
+    f=ImageFont.truetype('Montserrat.ttf',84);f.set_variation_by_axes([500])
     for k,(m,*_) in enumerate(YAZI):
         I=Image.new('L',(W,H));d=ImageDraw.Draw(I);T=Image.new('L',(W,H));e=ImageDraw.Draw(T);x=150
-        for c in m:d.text((x,1230),c,font=f,fill=255,stroke_width=9);e.text((x,1230),c,font=f,fill=255);x+=f.getlength(c)+9
+        for c in m:d.text((x,1225),c,font=f,fill=255,stroke_width=11);e.text((x,1225),c,font=f,fill=255);x+=f.getlength(c)+12
         e.line((150,1212,240,1212),fill=250,width=3);g=np.asarray(I.filter(ImageFilter.GaussianBlur(30)),np.float32)[1140:1390]/255;g=np.minimum(g,.53);y=np.asarray(T,np.float32)[1140:1390]/255
         A=y+g*(1-y);R=np.zeros((250,W,4),np.float32);R[...,:3]=np.float32((238,246,250))*(y/np.maximum(A,1e-4))[...,None];R[...,3]=A;np.save(f'cikti/y{k}.npy',R)
 P=plan();s=open('birlestir.py').read();RENK=eval(re.search(r'^RENK=(dict\(.*?\)) # karanlık',s,re.M|re.S).group(1));RENK['harita1']=RENK['harita2']="curves=all='0/0 0.12/0.20 0.4/0.56 0.75/0.88 1/1'"
