@@ -47,4 +47,4 @@ jobs:
         with: {pattern: "d-*", path: film/bl, merge-multiple: true}
       - working-directory: film
         run: |
-          pip install -q pillow; python3 tablo.py; git config user.name why; git config user.email actions@github.com; git add deneme; git commit -qm "Deneme kareleri"; git pull -q --rebase; git push -q
+          pip install -q pillow numpy; python3 tablo.py; git config user.name why; git config user.email actions@github.com; git add deneme; git commit -qm "Deneme kareleri"; git pull -q --rebase; git push -q
