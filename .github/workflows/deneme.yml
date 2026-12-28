@@ -32,7 +32,13 @@ jobs:
         with: {path: film/varlik, key: "varlik-${{ hashFiles('film/hazirla.py','film/kimlik.json') }}", fail-on-cache-miss: true}
       - uses: actions/setup-python@v5
         with: {python-version: '3.13'}
-      - working-directory: film
+      - id: bir
+        continue-on-error: true
+        working-directory: film
+        run: |
+          bash kur.sh; mkdir -p bl; (python3 sahne.py ${{ matrix.i }} 2>&1 | grep -E 'KARE|YOK|rror|File|line |^    ' | tail -25 > "bl/$(echo ${{ matrix.i }} | tr " /" "__").txt") || true; cat bl/*.txt
+      - if: steps.bir.outcome == 'failure'
+        working-directory: film
         run: |
           bash kur.sh; mkdir -p bl; (python3 sahne.py ${{ matrix.i }} 2>&1 | grep -E 'KARE|YOK|rror|File|line |^    ' | tail -25 > "bl/$(echo ${{ matrix.i }} | tr " /" "__").txt") || true; cat bl/*.txt
       - uses: actions/upload-artifact@v4
