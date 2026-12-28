@@ -1,0 +1,15 @@
+name: yz-denetim
+on: {push: {branches: [main], paths: ['colab/yz.py','colab/yz.txt']}}
+permissions: {contents: read}
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu; pip install -q -r colab/yz.txt
+          which ffmpeg || (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg)
+          CIKTI=/tmp/yz HF_HUB_DISABLE_PROGRESS_BARS=1 python -u colab/yz.py dene
