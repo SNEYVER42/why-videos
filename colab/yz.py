@@ -23,9 +23,13 @@ def zaman(hizli):
     # 4 adımlı model düz Euler adımıyla eğitildi: birinci derece, düzelticisiz
     return UniPCMultistepScheduler(**a,solver_order=1,disable_corrector=[0,1,2,3]) if hizli else UniPCMultistepScheduler(**a)
 
-def lora_tak(p,sd=(None,None)):
-    p.load_lora_weights(sd[0] or LORA,**({} if sd[0] else {'weight_name':L%'high'}),adapter_name='yuksek')
-    p.load_lora_weights(sd[1] or LORA,**({} if sd[1] else {'weight_name':L%'low'}),adapter_name='dusuk',load_into_transformer_2=True)
+def lora_oku(k):
+    # düşük gürültü dosyasında Wan 2.2'de bulunmayan görsel kolu (add_k/add_v) da var; atılıyor
+    return {a:v for a,v in WanImageToVideoPipeline.lora_state_dict(LORA,weight_name=L%k).items() if '.add_k_proj' not in a and '.add_v_proj' not in a}
+
+def lora_tak(p,sd=None):
+    y,d=sd or map(lora_oku,('high','low'))
+    p.load_lora_weights(y,adapter_name='yuksek'); p.load_lora_weights(d,adapter_name='dusuk',load_into_transformer_2=True)
     p.transformer.set_adapters(['yuksek'],[1.0]); p.transformer_2.set_adapters(['dusuk'],[1.0])
 
 def uret(p,resim,poz,neg,adim,w=1280,h=720,n=81):
@@ -45,7 +49,7 @@ def ana():
     if kart<38: sys.exit(f'DURDU: bu kart yetmez ({kart:.0f} GB). Çalışma zamanı > Çalışma zamanı türünü değiştir > G4 GPU > Kaydet, sonra yeniden ▶')
     os.makedirs(CIKTI,exist_ok=True); t=time.time(); say=lambda s:print(f'[{(time.time()-t)/60:.0f} dk] {s}',flush=True)
     say('1/3 Model iniyor (yaklaşık 70 GB)')
-    tr={k:WanTransformer3DModel.from_pretrained(BF,subfolder=k,torch_dtype=torch.bfloat16) for k in('transformer','transformer_2')}
+    tr={k:WanTransformer3DModel.from_pretrained(BF,subfolder=k,revision='1f424b0c',torch_dtype=torch.bfloat16) for k in('transformer','transformer_2')}
     p=WanImageToVideoPipeline.from_pretrained(ANA,vae=AutoencoderKLWan.from_pretrained(ANA,subfolder='vae',torch_dtype=torch.float32),torch_dtype=torch.bfloat16,**tr)
     say('2/3 Metin okunuyor'); p.text_encoder.to('cuda')
     with torch.no_grad(): yazi={k:p.encode_prompt(v[1],OLUMSUZ,device='cuda') for k,v in SAHNE.items()}
@@ -65,17 +69,15 @@ def ana():
 
 def dene():
     from huggingface_hub import HfApi
-    from safetensors.torch import load_file
-    from huggingface_hub import hf_hub_download
     for r in(ANA,BF,LORA):
         i=HfApi().model_info(r,files_metadata=True); b={}
         for s in i.siblings: k=s.rfilename.split('/')[0]; b[k]=b.get(k,0)+(s.size or 0)/1e9
         print(r,i.sha[:8],(i.card_data or {}).get('license'),{k:round(v,1) for k,v in b.items() if v>.05})
-    ayar=WanTransformer3DModel.load_config(BF,subfolder='transformer')
+    ayar=WanTransformer3DModel.load_config(BF,subfolder='transformer',revision='1f424b0c')
     with torch.device('meta'): m=WanTransformer3DModel.from_config(ayar)
     adlar={k for k,_ in m.named_modules()}; sd=[]
     for k in('high','low'):
-        s=WanImageToVideoPipeline.lora_state_dict(LORA,weight_name=L%k)
+        s=lora_oku(k)
         kok={a.split('transformer.',1)[1].split('.lora')[0] for a in s if '.lora' in a}; print(k,len(s),'yok:',sorted(kok-adlar)[:5]); assert kok and kok<=adlar
         # küçük modele yalnız ilk katmanın ağırlıkları
         sd.append({a:v for a,v in s.items() if '.blocks.' not in a or '.blocks.0.' in a})
