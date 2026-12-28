@@ -12,12 +12,12 @@ jobs:
           sudo apt-get install -yq ffmpeg >/dev/null; pip install -q faster-whisper
           i=0; while read -r u; do [ -n "$u" ] || continue; i=$((i+1)); curl -sSfL --retry 3 -o ses/$i.mp3 "$u"; done < ses/adres.txt
           # parçalar arasına 0,6 sn, sona 1,5 sn sessizlik
-          ffmpeg -y -v error -i ses/1.mp3 -i ses/2.mp3 -i ses/3.mp3 -filter_complex "[0]aresample=48000,apad=pad_dur=0.6[a];[1]aresample=48000,apad=pad_dur=0.6[b];[2]aresample=48000,apad=pad_dur=1.5[c];[a][b][c]concat=n=3:v=0:a=1" ses/anlatim.wav
+          ffmpeg -y -v error -i ses/1.mp3 -i ses/2.mp3 -i ses/3.mp3 -filter_complex "[0]aresample=48000,apad=pad_dur=0.6[a];[1]aresample=48000,apad=pad_dur=0.6[b];[2]aresample=48000,apad=pad_dur=1.5[c];[a][b][c]concat=n=3:v=0:a=1" ses/anlatim.wav --clobber
           python ses/kontrol.py
           for i in 1 2 3; do echo "parça $i: $(ffprobe -v error -show_entries format=duration -of csv=p=0 ses/$i.mp3) sn $(ffmpeg -hide_banner -i ses/$i.mp3 -af ebur128 -f null - 2>&1 | grep 'I:' | tail -1)" >> ses/rapor.txt; done
           echo "toplam: $(ffprobe -v error -show_entries format=duration -of csv=p=0 ses/anlatim.wav) sn" >> ses/rapor.txt
           ffmpeg -y -v error -i ses/anlatim.wav -b:a 192k ses/library_of_why_01_voice.mp3
           cat ses/rapor.txt
-          gh release upload bolum-1 ses/library_of_why_01_voice.mp3 ses/anlatim.wav
+          gh release upload bolum-1 ses/library_of_why_01_voice.mp3 ses/anlatim.wav --clobber
           git config user.name ses; git config user.email noreply@anthropic.com
           git add ses/rapor.txt ses/zaman.json ses/library_of_why_01_voice.mp3; git commit -qm "Anlatım sesi ve kontrolü"; git pull -q --rebase; git push -q

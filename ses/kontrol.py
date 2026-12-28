@@ -16,3 +16,5 @@ with open('ses/rapor.txt','w') as f:
     print(f'metin {len(a)} kelime, ses {len(b)} kelime, benzerlik {S.ratio():.3f}',file=f)
     for o,i,j,k,l in S.get_opcodes():
         if o!='equal':print(f'{Z[min(k,len(Z)-1)]:.1f} sn: "{" ".join(a[i:j])}" -> "{" ".join(b[k:l])}"',file=f)
+    for ad in('medium.en','large-v3'): # ilk cümlede "leg bone" doğru mu
+        print('ilk 8 sn',ad,' '.join(s.text for s in WhisperModel(ad,compute_type='int8').transcribe(X[:8*16000],language='en')[0]),file=f)
