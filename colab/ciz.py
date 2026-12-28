@@ -1,12 +1,13 @@
 # Colab ekran kartında sahne parçalarını çizer, her parçayı depodaki "kareler" dalına yükler.
-# İş listesi: colab/is.json; çalışırken depodan yeniden okunur, yeni iş eklenince devam eder.
+# İş listesi: colab/is.json (öbür oturumlarda is2.json, is3.json); çalışırken depodan yeniden okunur, yeni iş eklenince devam eder.
 # Yetki: oturumda üretilen SSH anahtarı; açık kısmı yalnız bu deponun Deploy keys sayfasına eklenir.
 import os,re,json,time,tarfile,subprocess as sp,threading
 KOK='/content/w';PY='/content/bv/bin/python';K_='/content/kareler';A_='/root/.ssh/why';BEKLE=15
+OT=os.environ.get('OTURUM','');DAL='kareler'+OT # aynı anda birkaç oturum: her birinin dalı ve iş listesi (is2.json ...) ayrı
 G=dict(os.environ,GIT_SSH_COMMAND=f'ssh -i {A_} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new');UZAK='ssh://git@ssh.github.com:443/SNEYVER42/why-videos.git'
 git=lambda k,**a:sp.run('git '+k,shell=True,cwd=K_,env=G,capture_output=True,text=True,**a)
 os.makedirs('/root/.ssh',exist_ok=True);os.makedirs(K_,exist_ok=True)
-if not os.path.exists(A_):sp.run(['ssh-keygen','-q','-t','ed25519','-N','','-C','colab','-f',A_],check=True)
+if not os.path.exists(A_):sp.run(['ssh-keygen','-q','-t','ed25519','-N','','-C','colab'+OT,'-f',A_],check=True)
 print('AÇIK ANAHTAR (gizli değil):',open(A_+'.pub').read().strip(),flush=True)
 for d in range(120):
     if sp.run(['git','ls-remote',UZAK],env=G,capture_output=True).returncode==0:break
@@ -14,18 +15,18 @@ for d in range(120):
     time.sleep(10)
 else:raise SystemExit('DURDU: anahtar 20 dakikada eklenmedi.')
 if not os.path.exists(K_+'/.git'):
-    git('init -q -b kareler');git(f'remote add origin {UZAK}');git('config user.name Colab');git('config user.email noreply@anthropic.com')
-    if git('fetch -q --depth 1 origin kareler').returncode==0:git('reset -q --hard FETCH_HEAD')
+    git('init -q -b '+DAL);git(f'remote add origin {UZAK}');git('config user.name Colab');git('config user.email noreply@anthropic.com')
+    if git('fetch -q --depth 1 origin '+DAL).returncode==0:git('reset -q --hard FETCH_HEAD')
 kilit=threading.Lock();yaz=threading.Lock();bitti=set();basladi={};T=time.time()
 var=lambda:set(os.listdir(K_))
 def liste():
-    sp.run('git pull -q',shell=True,cwd=KOK);return json.load(open(KOK+'/colab/is.json'))
+    sp.run('git pull -q',shell=True,cwd=KOK);return json.load(open(KOK+f'/colab/is{OT}.json'))
 ad_=lambda i:i.replace(' ','-').replace('/','_')+'.tar'
 def yukle(ad):
     with yaz:
         git(f'add {ad}');git(f'commit -q -m {ad}')
         for d in range(5):
-            r=git('push -q origin kareler')
+            r=git('push -q origin '+DAL)
             if r.returncode==0:return True
             print('yükleme yeniden denenecek:',r.stderr[-300:],flush=True);time.sleep(5*(d+1))
     return False

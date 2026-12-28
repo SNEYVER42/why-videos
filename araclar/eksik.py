@@ -11,8 +11,9 @@ for r in('52240614943','52244591317'):
         if len(J)<100:break
 import subprocess as sp
 d='.';c=0 # depo kökünden çalıştır
-if sp.run('git fetch -q --depth 1 origin kareler',shell=True,cwd=d,capture_output=True).returncode==0:
-    for a in sp.run('git ls-tree --name-only FETCH_HEAD',shell=True,cwd=d,capture_output=True,text=True).stdout.split():s,q=a[:-4].split('-');var.add((s,int(q.split('_')[0])));c+=1
+for b in('kareler','kareler2','kareler3'):
+    if sp.run('git fetch -q --depth 1 origin '+b,shell=True,cwd=d,capture_output=True).returncode==0:
+        for a in sp.run('git ls-tree --name-only FETCH_HEAD',shell=True,cwd=d,capture_output=True,text=True).stdout.split():s,q=a[:-4].split('-');var.add((s,int(q.split('_')[0])));c+=1
 print('Colab parça',c)
 from collections import defaultdict as D
 def yaz(ad,S):
