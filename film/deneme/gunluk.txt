@@ -1,55 +1,33 @@
-== bl/batak_3_50_24.txt
-00:00.407  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 72 130.1
+== bl/kucuk_1,3.5_50_24.txt
+00:00.414  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 111.8
+KARE 84 101.8
 
-== bl/col_.5,6.6_50_24.txt
-00:00.417  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 12 61.3
-KARE 158 73.7
+== bl/kuru_1,5_50_24.txt
+00:00.338  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 21.9
+KARE 120 19.4
 
-== bl/kucuk_3_50_24.txt
-00:00.413  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 72 104.5
+== bl/kuspusu_1,3_50_24.txt
+00:00.410  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 109.2
+KARE 72 102.6
 
-== bl/kurek_3_50_24.txt
-00:00.415  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 72 70.6
-
-== bl/kuru_3_50_24.txt
-00:00.349  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 72 35.6
-
-== bl/kus_1.5,4.5_50_24.txt
-00:00.327  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 36 97.1
-KARE 108 99.2
-
-== bl/kuspusu_1,4.5_50_24.txt
-00:00.341  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 24 99.2
-KARE 108 89.4
-
-== bl/patlama_1.55,1.8_50_24.txt
-00:00.419  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 37 128.9
-KARE 43 130.6
+== bl/kuspusu_5_50_24.txt
+00:00.420  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 120 111.3
 
 == bl/patlama_2.4,4_50_24.txt
-00:00.346  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 57 113.5
-KARE 96 107.2
+00:00.387  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 57 117.8
+KARE 96 105.9
 
-PARLAKLIK batak/0072 ort 85 üst%5 192
-PARLAKLIK col/0012 ort 154 üst%5 216
-PARLAKLIK col/0158 ort 139 üst%5 156
-PARLAKLIK kucuk/0072 ort 119 üst%5 238
-PARLAKLIK kurek/0072 ort 73 üst%5 118
-PARLAKLIK kuru/0072 ort 134 üst%5 243
-PARLAKLIK kus/0036 ort 76 üst%5 133
-PARLAKLIK kus/0108 ort 69 üst%5 131
-PARLAKLIK kuspusu/0024 ort 94 üst%5 134
-PARLAKLIK kuspusu/0108 ort 94 üst%5 134
-PARLAKLIK patlama/0037 ort 86 üst%5 156
-PARLAKLIK patlama/0043 ort 89 üst%5 151
-PARLAKLIK patlama/0057 ort 93 üst%5 163
-PARLAKLIK patlama/0096 ort 90 üst%5 158
+PARLAKLIK kucuk/0024 ort 108 üst%5 231
+PARLAKLIK kucuk/0084 ort 113 üst%5 238
+PARLAKLIK kuru/0024 ort 177 üst%5 244
+PARLAKLIK kuru/0120 ort 178 üst%5 244
+PARLAKLIK kuspusu/0024 ort 97 üst%5 147
+PARLAKLIK kuspusu/0072 ort 96 üst%5 141
+PARLAKLIK kuspusu/0120 ort 95 üst%5 141
+PARLAKLIK patlama/0057 ort 89 üst%5 151
+PARLAKLIK patlama/0096 ort 89 üst%5 155
