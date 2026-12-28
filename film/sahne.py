@@ -1,7 +1,7 @@
 # python3 sahne.py <sahne> <kare,kare | parça/toplam> [ölçek%] [örnek] → bl/<sahne>/0000.png
 import sys
 from ortak import *
-SURE=dict(kemik=6.5,su=8,buluntu=6,kabuk=10,bosluk=5,kiyi=9,boy=8,dis=6,saldiri=5.5,fil1=4,fil2=3.5,iyilesme=6,kacis=7.5,son=9) # sıra = kurgu sırası
+SURE=dict(kemik=6.5,kurban=8,su=8,pusu=5.5,kazi=7,izdis=6,yedi=8,supheli=8,olcu=7,genc=7.5,buluntu=6,kabuk=10,bosluk=5,kiyi=9,boy=8,dis=6,saldiri=5.5,fil1=4,fil2=3.5,iyilesme=6,kacis=7.5,son=9,daglar=9,gece=9.5) # sıra = kurgu sırası
 def cam(P,H,mm,fs,T,oda=None): # tek yönlü, yumuşak kamera
     k=lambda t:t/T*.55+.45*float(ss(0,T,t));return lambda t:(tuple(lerp(P[0],P[1],k(t))),tuple(lerp(H[0],H[1],k(t))),mm,fs)+((oda(t),) if oda else ())
 def kcam(*a,**k): # kamera toprağın hep en az 30 cm üstünde
@@ -127,16 +127,24 @@ def son():
 ONCE=[]
 F=dict(kemik=kemik,su=su_,buluntu=buluntu,kabuk=kabuk,bosluk=bosluk,kiyi=kiyi_,boy=boy,dis=dis,saldiri=saldiri,fil1=fil1,fil2=fil2,iyilesme=iyilesme,kacis=kacis,son=son)
 if __name__=='__main__':
-    ad,kr=sys.argv[1:3];ol=int(sys.argv[3]) if len(sys.argv)>3 else 100;orn=int(sys.argv[4]) if len(sys.argv)>4 else 48;n=round(SURE[ad]*FPS);kur(ol,orn);F[ad]();cik=f'bl/{ad}';os.makedirs(cik,exist_ok=True)
+    ad,kr=sys.argv[1:3];ol=int(sys.argv[3]) if len(sys.argv)>3 else 100;orn=int(sys.argv[4]) if len(sys.argv)>4 else 48;n=round(SURE[ad]*FPS);kur(ol,orn)
+    if ad not in F:import sahne2;F.update(sahne2.F2);ONCE=sahne2.S.ONCE
+    F[ad]();cik=f'bl/{ad}';os.makedirs(cik,exist_ok=True)
     if kr=='k':
+        for t in(.3,SURE[ad]*.5,SURE[ad]-.3): # önü kapanıyor mu, kamera bir şeyin içinde mi
+            i=int(t*FPS);[g(t) for g in ONCE];hazir(i);sc=bpy.context.scene;dg=bpy.context.evaluated_depsgraph_get();c=sc.camera;fr=[c.matrix_world@v for v in c.data.view_frame(scene=sc)];o=c.matrix_world.translation;fd=c.data.dof.focus_distance;Y=[]
+            for a in np.linspace(.03,.97,20):
+                for b in np.linspace(.03,.97,12):p=fr[0].lerp(fr[3],a).lerp(fr[1].lerp(fr[2],a),b);v=sc.ray_cast(dg,o,(p-o).normalized());Y.append(((v[1]-o).length/fd,v[4].name) if v[0] else (99,'-'))
+            Y.sort();yk=[y for y in Y if y[0]<.45];print('KARE ön',ad,round(t,1),'yakın engel %%%d'%(100*len(yk)/len(Y)),'en yakın',round(Y[0][0],2),Y[0][1],'DIKKAT' if len(yk)>.22*len(Y) or Y[0][0]<.06 else 'tamam',flush=True)
         from mathutils.bvhtree import BVHTree
         def dn(o,t):
             f=next((g for a,g,_ in DYN if a==o),None);v=f(t) if f else np.array([q.co[:] for q in o.data.vertices]);m=next((g(t) for a,g in HAR if a==o),o.matrix_world);m=np.array(m);return v@m[:3,:3].T+m[:3,3]
-        C=[o for o in bpy.data.objects if o.name in('kayman','kaplumbaga','fil','kemik','fosil')];son_={}
+        C=[o for o in bpy.data.objects if o.name.split('.')[0] in('kayman','kayman_dev','kaplumbaga','fil','kemik','fosil','tembel') and any(a==o for a,*_ in DYN+HAR)];son_={}
         for o in C:
             P=[dn(o,i/FPS) for i in range(n)];D=np.array([np.abs(P[i+1]-P[i]).max() for i in range(n-1)]);I_=np.array([np.abs(P[i+1]-2*P[i]+P[i-1]).max() for i in range(1,n-1)]);son_[o.name]=P;print('KARE hareket',ad,o.name,'en hızlı %.3f m (kare %d), en sert %.3f (kare %d), ortanca %.3f'%(D.max(),D.argmax(),I_.max(),I_.argmax()+1,np.median(I_)),flush=True)
-        if 'kayman' in son_ and 'kaplumbaga' in son_:
-            f=[[tuple(q.vertices) for q in bpy.data.objects[a].data.polygons] for a in('kayman','kaplumbaga')];print('KARE değen kareler',ad,[(i,len(BVHTree.FromPolygons(son_['kayman'][i].tolist(),f[0]).overlap(BVHTree.FromPolygons(son_['kaplumbaga'][i].tolist(),f[1])))) for i in range(0,n,6)],flush=True)
+        ik=next(((a,b) for a,b in(('kayman','kaplumbaga'),('kayman','tembel'),('kayman','kayman_dev')) if a in son_ and b in son_),None)
+        if ik:
+            f=[[tuple(q.vertices) for q in bpy.data.objects[a].data.polygons] for a in ik];print('KARE değen kareler',ad,[(i,len(BVHTree.FromPolygons(son_[ik[0]][i].tolist(),f[0]).overlap(BVHTree.FromPolygons(son_[ik[1]][i].tolist(),f[1])))) for i in range(0,n,6)],flush=True)
         sys.exit()
     L=range(int(kr.split('/')[0]),n,int(kr.split('/')[1])) if '/' in kr else [min(n-1,int(float(x)*FPS)) for x in kr.split(',')]
     for i in L:

@@ -213,8 +213,8 @@ def kabukfosil(toz=0.):
     h=n.mt('ADD',n.mt('MULTIPLY',lum,.5),n.mt('ADD',n.mt('MULTIPLY',n.gur(38,8),.5),n.mt('ADD',n.mt('MULTIPLY',n.gur(210,6),.22),n.mt('MULTIPLY',ct,.45))));hk=n.mt('MULTIPLY',n.ara(gz,.05,.45),n.mt('SUBTRACT',1.,n.mt('MULTIPLY',il,.93)));n.bag(Base_Color=n.mix(k,c,kc),Roughness=n.ara(g,.3,.7,.5,.82),Normal=n.kab(hk,n.mt('MULTIPLY',k,.9),.008,Normal=n.kab(h,.55,.008)));o=ag('fosil',d['v'],d['f'],[n.m]);oznitelik(o,'renk',d['r'],'FLOAT_VECTOR');oznitelik(o,'kirik',d['k']);return o,d,iy
 # --- çizim ---
 T0=[0.]
-def ciz(i,cik):
-    t=i/FPS;h=1/FPS;sc=bpy.context.scene;z=time.time();T0[0]=t
+def hazir(i):
+    t=i/FPS;h=1/FPS;sc=bpy.context.scene;T0[0]=t
     for o,fn,d in DYN:
         kb=o.data.shape_keys.key_blocks;a,b=fn(t-h),fn(t+h);kb[0].data.foreach_set('co',a.astype(np.float32).ravel());kb[1].data.foreach_set('co',b.astype(np.float32).ravel());o.data.vertices.foreach_set('co',a.astype(np.float32).ravel());d.expression=f'(frame-{i-1})/2';o.data.update()
     for o,fn in HAR:
@@ -226,4 +226,6 @@ def ciz(i,cik):
             for k in('location','rotation_quaternion','scale'):o.keyframe_insert(k,frame=i+d)
     for cd,fn in KAM:p,h_,mm,fs=fn(t)[:4];cd.lens=mm;cd.dof.focus_distance=fn(t)[4] if len(fn(t))>4 else (Vector(h_)-Vector(p)).length;cd.dof.aperture_fstop=fs
     for s_,v in ZAMAN:s_.default_value=t*v
-    sc.frame_set(i);sc.cycles.seed=i;sc.render.filepath=os.path.abspath(f'{cik}/{i:04d}.png');bpy.ops.render.render(write_still=True);print('KARE',i,round(time.time()-z,1),flush=True)
+    sc.frame_set(i)
+def ciz(i,cik):
+    sc=bpy.context.scene;z=time.time();hazir(i);sc.cycles.seed=i;sc.render.filepath=os.path.abspath(f'{cik}/{i:04d}.png');bpy.ops.render.render(write_still=True);print('KARE',i,round(time.time()-z,1),flush=True)

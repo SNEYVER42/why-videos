@@ -14,9 +14,11 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 300
-    strategy: {fail-fast: false, matrix: {i: "${{ fromJson(needs.plan.outputs.m) }}"}}
+    strategy: {fail-fast: false, max-parallel: 35, matrix: {i: "${{ fromJson(needs.plan.outputs.m) }}"}}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: film/varlik2, key: "varlik2-${{ hashFiles('film/hazirla2.py','film/kimlik2.json') }}", fail-on-cache-miss: true}
       - uses: actions/cache/restore@v4
         with: {path: film/varlik, key: "varlik-${{ hashFiles('film/hazirla.py','film/kimlik.json') }}", fail-on-cache-miss: true}
       - uses: actions/setup-python@v5
