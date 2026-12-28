@@ -32,10 +32,10 @@ def patlama():
         def fn(x,y,t):
             q=np.clip(t*FPS,0,n-1.001);i=int(q);w=q-i;m=ara(MA[None],x,y,0)*((x>x0)&(x<X_[-1])&(y>y0)&(y<Y_[-1]));h=ara(H,x,y,i)*(1-w)+ara(H,x,y,i+1)*w;k=ara(KP,x,y,i)*(1-w)+ara(KP,x,y,i+1)*w;return hal(x,y,t)*(1-.7*m)+h*m,k*m*.32
         return su(sik(-.9,-42,42,560),sik(-1.5,-46,6,480),fn)
-    A2.pusu(yuzey);bpy.context.scene.cycles.transmission_bounces=8;bpy.context.scene.cycles.max_bounces=8;mt=duz('sicrama',(.90,.87,.80),.16,Transmission_Weight=.55,IOR=1.33,Subsurface_Weight=.2,Subsurface_Scale=.03);E=[]
+    A2.pusu(yuzey);bpy.context.scene.cycles.transmission_bounces=8;bpy.context.scene.cycles.max_bounces=8;mt=duz('sicrama',(.74,.68,.58),.10,Transmission_Weight=.74,IOR=1.33,Subsurface_Weight=.2,Subsurface_Scale=.03);E=[]
     def kare(t):
         while E:o=E.pop();m=o.data;bpy.data.objects.remove(o);bpy.data.meshes.remove(m)
-        i=min(n-1,int(round(t*FPS)));p=P[B[i]:B[i+1]].astype(np.float64);w=W[B[i]:B[i+1]].astype(np.float64);kid=I[B[i]:B[i+1]];q=p[:,2]>ara(H,p[:,0],p[:,1],i)*ara(MA[None],p[:,0],p[:,1],0)+.4*dx;p,w,kid=p[q],w[q],kid[q]
+        i=min(n-1,int(round(t*FPS)));p=P[B[i]:B[i+1]].astype(np.float64);w=W[B[i]:B[i+1]].astype(np.float64);kid=I[B[i]:B[i+1]];q=p[:,2]>ara(H,p[:,0],p[:,1],i)*ara(MA[None],p[:,0],p[:,1],0)+.4*dx;p,w,kid=p[q],w[q],kid[q];q=np.linalg.norm(w,axis=1)>1.0;p,w,kid=p[q],w[q],kid[q] # sırtta duran su çizilmez
         if len(p)<30:return 0
         # toplu parçacıklar tek su tabakası, tek kalanlar ince damla
         g=dx*.36;lo=p.min(0)-6*g;hi=p.max(0)+6*g;N_=np.ceil((hi-lo)/g).astype(int)+1;D=np.zeros(N_,np.float32);u=((p-lo)/g).astype(int);np.add.at(D,tuple(u.T),1.);D=gf(D,1.15);es=.030;wn=(np.indices(N_).reshape(3,-1).T*g+lo);D*=(.62+.38*np.sin(wn@np.array([61.,37,23])+3*np.sin(wn@np.array([19.,-47,31])))*np.sin(wn@np.array([-29.,53,41])+2)).reshape(N_).astype(np.float32);iz=D[tuple(u.T)]<.045
