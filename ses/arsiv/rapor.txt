@@ -1,0 +1,91 @@
+saved ./kazi_0.mp3 (354000 bytes); attribution appended to kaynak.txt
+saved ./kemik_0.mp3 (83191 bytes); attribution appended to kaynak.txt
+saved ./kemik_1.mp3 (8160 bytes); attribution appended to kaynak.txt
+saved ./kemik_2.mp3 (18839 bytes); attribution appended to kaynak.txt
+saved ./kemik_3.mp3 (22671 bytes); attribution appended to kaynak.txt
+saved ./sualti_0.mp3 (1367075 bytes); attribution appended to kaynak.txt
+saved ./sualti_1.mp3 (1184640 bytes); attribution appended to kaynak.txt
+saved ./sualti_2.mp3 (129024 bytes); attribution appended to kaynak.txt
+saved ./sualti_3.mp3 (977328 bytes); attribution appended to kaynak.txt
+saved ./gecis_0.mp3 (23533 bytes); attribution appended to kaynak.txt
+saved ./gecis_1.mp3 (18192 bytes); attribution appended to kaynak.txt
+saved ./gecis_2.mp3 (104335 bytes); attribution appended to kaynak.txt
+saved ./gumbur_0.mp3 (871104 bytes); attribution appended to kaynak.txt
+saved ./gumbur_1.mp3 (247841 bytes); attribution appended to kaynak.txt
+saved ./gumbur_2.mp3 (283200 bytes); attribution appended to kaynak.txt
+saved ./gumbur_3.mp3 (267635 bytes); attribution appended to kaynak.txt
+saved ./tepe_0.mp3 (23379 bytes); attribution appended to kaynak.txt
+saved ./tepe_1.mp3 (86885 bytes); attribution appended to kaynak.txt
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798491308.209808    3554 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798491308.234984    3554 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798491309.835406    3554 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+E0000 00:00:1798491311.212017    3554 cuda_platform.cc:57] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+=== Source Location Trace: === 
+external/xla/xla/stream_executor/cuda/cuda_status.cc:50
+
+## kazi digging dirt trowel 
+kazi 0 Digging Into Soft Soil with Small Trowell.wav None cc0 freesound
+## kemik bone crack 
+kemik 0 Bones Cracking None cc0 freesound
+kemik 1 Bones Crack 2.wav None cc0 freesound
+kemik 2 Bone Crack (1) None cc0 freesound
+kemik 3 Bone Crack (2) None cc0 freesound
+## sualti underwater ambience 
+sualti 0 Diving with whales.wav None cc0 freesound
+sualti 1 Underwater ambience.wav None cc0 freesound
+sualti 2 motorboat passes underwater sound None cc0 freesound
+sualti 3 Ambiance_Underwater_Stereo.wav None cc0 freesound
+## gecis soft whoosh 
+gecis 0 digital_whoosh_soft.wav None cc0 freesound
+gecis 1 Swing 1_5 None cc0 freesound
+gecis 2 Whoosh_StutterMuted_ER_SFX_12.wav None cc0 freesound
+## gumbur earth rumble 
+gumbur 0 Quake1.wav None cc0 freesound
+gumbur 1 Sounds For Earthquakes - Metal.wav None cc0 freesound
+gumbur 2 Quake Short.wav None cc0 freesound
+gumbur 3 Sounds For Earthquakes - Closet Shaking 2.wav None cc0 freesound
+## kus ostrich NOTE: no results after duration filtering. Broaden the duration range before rephrasing the query - every call counts toward the daily cap.
+
+## tepe bear growl 
+tepe 0 Zombie gargles None cc0 freesound
+tepe 1 Dragon Ambience None cc0 freesound
+gecis_0.mp3 1.0 sn Music 0.87, Synthesizer 0.05, Sound effect 0.03, Keyboard (musical) 0.03, Electronic music 0.02 | konuşma en çok 0.00, müzik en çok 0.87
+gecis_1.mp3 0.9 sn Slap, smack 0.80, Arrow 0.70, Hands 0.65, Whack, thwack 0.49, Door 0.26 | konuşma en çok 0.00, müzik en çok 0.00
+gecis_2.mp3 4.5 sn Music 0.14, Silence 0.11, Sound effect 0.11, Synthesizer 0.07, Radio 0.07 | konuşma en çok 0.05, müzik en çok 0.55
+gumbur_0.mp3 36.8 sn Vehicle 0.20, Music 0.07, Motor vehicle (road) 0.07, Silence 0.06, Car 0.05 | konuşma en çok 0.04, müzik en çok 0.54
+gumbur_1.mp3 10.6 sn Typewriter 0.18, Coin (dropping) 0.17, Keys jangling 0.17, Glass 0.11, Mechanisms 0.10 | konuşma en çok 0.03, müzik en çok 0.02
+gumbur_2.mp3 12.3 sn Silence 0.21, Vehicle 0.12, Rattle 0.06, Inside, small room 0.06, Snake 0.05 | konuşma en çok 0.09, müzik en çok 0.06
+gumbur_3.mp3 10.7 sn Vehicle 0.25, Explosion 0.16, Fireworks 0.14, Crackle 0.09, Fire 0.08 | konuşma en çok 0.10, müzik en çok 0.02
+kazi_0.mp3 18.5 sn Vehicle 0.14, Inside, small room 0.11, Motor vehicle (road) 0.09, Engine starting 0.09, Car 0.08 | konuşma en çok 0.05, müzik en çok 0.01
+kemik_0.mp3 3.4 sn Plop 0.19, Whack, thwack 0.17, Sigh 0.13, Crack 0.13, Sound effect 0.12 | konuşma en çok 0.06, müzik en çok 0.01
+kemik_1.mp3 0.2 sn Camera 0.22, Single-lens reflex camera 0.17, Mechanisms 0.12, Tick 0.10, Drip 0.10 | konuşma en çok 0.01, müzik en çok 0.01
+kemik_2.mp3 0.8 sn Crack 0.96, Coin (dropping) 0.82, Breaking 0.74, Shuffling cards 0.71, Crushing 0.69 | konuşma en çok 0.00, müzik en çok 0.00
+kemik_3.mp3 1.0 sn Tearing 0.66, Crumpling, crinkling 0.51, Inside, small room 0.38, Shuffling cards 0.36, Coin (dropping) 0.19 | konuşma en çok 0.00, müzik en çok 0.00
+sualti_0.mp3 60.1 sn Vehicle 0.13, Speech 0.10, Animal 0.09, Roaring cats (lions, tigers) 0.07, Rail transport 0.06 | konuşma en çok 0.81, müzik en çok 0.15
+sualti_1.mp3 44.0 sn Rumble 0.25, Vehicle 0.11, Whale vocalization 0.09, Music 0.08, Sound effect 0.07 | konuşma en çok 0.01, müzik en çok 0.64
+sualti_2.mp3 9.3 sn Vehicle 0.31, Motor vehicle (road) 0.10, Rumble 0.08, Eruption 0.08, Car 0.08 | konuşma en çok 0.01, müzik en çok 0.02
+sualti_3.mp3 45.0 sn Thunderstorm 0.33, Thunder 0.31, Eruption 0.21, Explosion 0.20, Burst, pop 0.16 | konuşma en çok 0.03, müzik en çok 0.13
+tepe_0.mp3 0.9 sn Grunt 0.87, Burping, eructation 0.29, Sound effect 0.18, Groan 0.07, Roar 0.05 | konuşma en çok 0.01, müzik en çok 0.00
+tepe_1.mp3 3.9 sn Breathing 0.29, Snoring 0.27, Vehicle 0.15, Outside, rural or natural 0.10, Bicycle 0.06 | konuşma en çok 0.03, müzik en çok 0.00
+klip1.mp4 8.0 sn Rowboat, canoe, kayak 0.48, Boat, Water vehicle 0.43, Stream 0.32, Vehicle 0.21, Water 0.19 | konuşma en çok 0.01, müzik en çok 0.00
+klip10.mp4 8.0 sn Water 0.27, Stream 0.18, Ocean 0.14, Animal 0.14, Whale vocalization 0.13 | konuşma en çok 0.07, müzik en çok 0.05
+klip11.mp4 10.0 sn Stream 0.62, Water 0.46, Rowboat, canoe, kayak 0.16, Outside, rural or natural 0.14, Gurgling 0.13 | konuşma en çok 0.02, müzik en çok 0.01
+klip12.mp4 8.0 sn Animal 0.35, Stream 0.24, Insect 0.22, Wild animals 0.22, Cricket 0.19 | konuşma en çok 0.04, müzik en çok 0.00
+klip13.mp4 8.0 sn Water 0.47, Stream 0.42, Ocean 0.19, Boat, Water vehicle 0.16, Waves, surf 0.15 | konuşma en çok 0.01, müzik en çok 0.02
+klip14.mp4 8.0 sn Stream 0.57, Water 0.54, Rowboat, canoe, kayak 0.38, Boat, Water vehicle 0.35, Gurgling 0.35 | konuşma en çok 0.00, müzik en çok 0.00
+klip15.mp4 8.0 sn Stream 0.72, Water 0.57, Gurgling 0.16, Boat, Water vehicle 0.09, Vehicle 0.09 | konuşma en çok 0.00, müzik en çok 0.00
+klip16.mp4 10.0 sn Vehicle 0.22, Ocean 0.17, Water 0.17, Waves, surf 0.16, Wind 0.15 | konuşma en çok 0.02, müzik en çok 0.00
+klip17.mp4 8.0 sn Stream 0.31, Water 0.29, Gurgling 0.15, Explosion 0.15, Fireworks 0.14 | konuşma en çok 0.01, müzik en çok 0.04
+klip18.mp4 8.0 sn Stream 0.28, Pour 0.24, Water 0.21, Trickle, dribble 0.21, Liquid 0.21 | konuşma en çok 0.10, müzik en çok 0.01
+klip19.mp4 8.0 sn Animal 0.66, Wild animals 0.63, Cricket 0.49, Insect 0.47, Frog 0.45 | konuşma en çok 0.00, müzik en çok 0.00
+klip2.mp4 8.0 sn Insect 0.46, Cricket 0.45, Animal 0.37, Wild animals 0.32, Outside, rural or natural 0.22 | konuşma en çok 0.02, müzik en çok 0.00
+klip3.mp4 8.0 sn Music 0.55, Bell 0.11, Musical instrument 0.08, Chime 0.06, Wind chime 0.05 | konuşma en çok 0.01, müzik en çok 0.96
+klip4.mp4 8.0 sn Crackle 0.47, Fire 0.47, Walk, footsteps 0.18, Outside, rural or natural 0.13, Explosion 0.11 | konuşma en çok 0.01, müzik en çok 0.00
+klip5.mp4 8.0 sn Motorboat, speedboat 0.48, Boat, Water vehicle 0.44, Vehicle 0.42, Sailboat, sailing ship 0.05, Mechanical fan 0.04 | konuşma en çok 0.01, müzik en çok 0.01
+klip6.mp4 10.0 sn Vehicle 0.46, Aircraft 0.28, Fixed-wing aircraft, airplane 0.19, Rail transport 0.16, Train 0.14 | konuşma en çok 0.02, müzik en çok 0.01
+klip7.mp4 10.0 sn Animal 0.60, Wild animals 0.57, Frog 0.50, Cricket 0.14, Insect 0.14 | konuşma en çok 0.01, müzik en çok 0.01
+klip8.mp4 8.0 sn Environmental noise 0.23, Outside, rural or natural 0.16, Animal 0.16, Insect 0.15, Wild animals 0.13 | konuşma en çok 0.57, müzik en çok 0.01
+klip9.mp4 8.0 sn Water 0.27, Ocean 0.21, Waves, surf 0.17, Stream 0.14, Boat, Water vehicle 0.11 | konuşma en çok 0.19, müzik en çok 0.01
