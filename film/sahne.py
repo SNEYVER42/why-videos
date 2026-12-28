@@ -1,7 +1,32 @@
 # python3 sahne.py <sahne> <kare,kare | parça/toplam> [ölçek%] [örnek] → bl/<sahne>/0000.png
 import sys
 from ortak import *
-SURE=dict(kemik=6.5,kurban=8,su=8,pusu=5.5,patlama=5.5,harita1=8.5,kesit=10,kazi=7,izdis=6,batak=7,yedi=8,kurek=5.5,ince=5,yassi=5,kucuk=4.5,supheli=8,olcu=7,cene=6,genc=7.5,harita2=8,col=7,kusbacak=6,kus=6,kuspusu=6,buluntu=6,kabuk=10,bosluk=5,kiyi=9,boy=8,dis=6,saldiri=5.5,fil1=4,fil2=3.5,kalca=6,iyilesme=6,kacis=7.5,son=9,daglar=9,kuru=6.5,gece=9.5) # sıra = kurgu sırası
+SURE=dict(kemik=6.5,kurban=8,su=8,pusu=5.5,patlama=5.5,harita1=8.5,kesit=10,kazi=7,izdis=6,batak=7,yedi=8,sayim=10,kurek=5.5,ince=5,yassi=5,kucuk=4.5,supheli=8,olcu=7,cene=6,genc=7.5,harita2=8,col=7,kusbacak=6,kus=6,kuspusu=6,buluntu=6,kabuk=10,bosluk=5,kiyi=9,boy=8,dis=6,saldiri=5.5,fil1=4,fil2=3.5,kalca=6,iyilesme=6,kacis=7.5,yedinci=8,son=9,daglar=9,kuru=6.5,gece=9.5) # sıra = kurgu sırası
+# İkinci açılar: "<sahne>_b" aynı seti başka kameradan çizer. (kamera ilk/son, bakılan ilk/son, mm, f, odak ya da None)
+IKINCI=dict(
+kemik_b=(((.24,-.15,.09),(.13,-.13,.07)),((.02,0,.01),(-.07,0,.01)),90,8.,None),
+kurban_b=(((-2.7,1.3,.42),(-2.3,.95,.40)),((-.7,-1.1,.38),(-.7,-1.1,.36)),50,4.,None),
+kazi_b=(((.2,-.95,.55),(.05,-.65,.38)),((.3,-.08,-.28),(.3,-.08,-.28)),45,4.,None),
+yedi_b=(((-2.5,.4,1.6),(2.0,.2,1.9)),((-.5,-7,.0),(.5,-7,.0)),50,4.,None),
+supheli_b=(((-1.9,-2.2,.45),(2.2,-2.2,.50)),((-1.9,0,.2),(2.2,0,.2)),50,4.,None),
+olcu_b=(((.2,-2.3,.55),(1.3,-1.9,.45)),((.2,-.1,.22),(1.2,-.1,.22)),50,4.,None),
+genc_b=(((3.6,-3.6,-1.4),(2.2,-5.2,-2.4)),((-1.2,-.4,-1.8),(1.6,-.4,-1.75)),28,4.,None),
+boy_b=(((3.8,-3.4,-1.4),(1.0,-5.2,-1.2)),((.6,.3,-1.9),(.4,.3,-1.9)),28,4.,None),
+buluntu_b=(((.9,-.8,.30),(.35,-.80,.28)),((0,0,.1),(0,0,.12)),60,4.,None),
+dis_b=(((.9,1.6,.25),(.6,1.5,.32)),((-.65,0,.40),(-.62,0,.42)),70,4.,None),
+saldiri_b=(((-2.6,.3,.34),(-2.3,-.1,.36)),((-1.0,-2.6,.30),(-1.1,-2.6,.34)),35,4.,None),
+son_b=(((.9,.3,.20),(.6,.1,.17)),((-.2,-3.5,.10),(.2,-3.6,.08)),50,4.,None),
+daglar_b=(((-22,-50,24),(4,-54,30)),((-2,40,4),(2,44,4)),36,11,70.),
+gece_b=(((-.7,-1.2,.18),(-.4,-1.6,.14)),((.30,-3.2,.06),(.32,-3.2,.05)),60,4.,None),
+batak_b=(((-.6,2.6,1.25),(.4,1.6,.95)),((-3,-9,.1),(-1.5,-9,.1)),50,5.6,None),
+col_b=(((4,-6,1.6),(1,-7,1.2)),((-3,-16,.8),(-4,-17,.8)),35,8,None),
+kus_b=(((-.2,-1.7,1.9),(4.4,-1.8,2.2)),((-.2,1,2.1),(4.4,1,2.3)),42,4.,None),
+)
+_S={};
+for _k,_v in SURE.items(): # ikinci açı kurguda aslından hemen sonra gelir
+    _S[_k]=_v
+    if _k+'_b' in IKINCI:_S[_k+'_b']=6.
+SURE=_S
 def cam(P,H,mm,fs,T,oda=None): # tek yönlü, yumuşak kamera
     k=lambda t:t/T*.55+.45*float(ss(0,T,t));return lambda t:(tuple(lerp(P[0],P[1],k(t))),tuple(lerp(H[0],H[1],k(t))),mm,fs)+((oda(t),) if oda else ())
 def kcam(*a,**k): # kamera toprağın hep en az 30 cm üstünde
@@ -131,7 +156,9 @@ F=dict(kemik=kemik,su=su_,buluntu=buluntu,kabuk=kabuk,bosluk=bosluk,kiyi=kiyi_,b
 if __name__=='__main__':
     ad,kr=sys.argv[1:3];ol=int(sys.argv[3]) if len(sys.argv)>3 else 100;orn=int(sys.argv[4]) if len(sys.argv)>4 else 48;n=round(SURE[ad]*FPS);kur(ol,orn)
     if ad not in F:import sahne2;import sahne3,sahne4,sahne5;F.update(sahne5.F5);F.update(sahne2.F2);F.update(sahne4.F4);F.update(sahne3.F3);ONCE=sahne2.S.ONCE
-    F[ad]();cik=f'bl/{ad}';os.makedirs(cik,exist_ok=True)
+    if ad in IKINCI:
+        import ortak;P,H,mm,fs,o=IKINCI[ad];SURE[ad[:-2]]=max(SURE[ad],SURE[ad[:-2]]);ortak.ACI.append(cam(P,H,mm,fs,SURE[ad],(lambda t:o) if o else None))
+    F[ad.removesuffix('_b')]();cik=f'bl/{ad}';os.makedirs(cik,exist_ok=True)
     if kr=='k':
         for t in(.3,SURE[ad]*.5,SURE[ad]-.3): # önü kapanıyor mu, kamera bir şeyin içinde mi
             i=int(t*FPS);[g(t) for g in ONCE];hazir(i);sc=bpy.context.scene;dg=bpy.context.evaluated_depsgraph_get();c=sc.camera;fr=[c.matrix_world@v for v in c.data.view_frame(scene=sc)];o=c.matrix_world.translation;fd=c.data.dof.focus_distance;Y=[]

@@ -82,7 +82,9 @@ def gok(ad,don=0.,g=1.,renk=None):
     if ad:
         vec=n('Mapping',{'Vector':n('TexCoord').outputs['Generated'],'Rotation':(0,0,don)}).outputs[0];n.koy(bg,'Color',n('TexEnvironment',{'Vector':vec},image=bpy.data.images.load(V(f'ph/{ad}.hdr'))).outputs[0])
     else:n.koy(bg,'Color',renk)
+ACI=[]
 def kamera(fn):
+    fn=ACI[0] if ACI else fn # ikinci açı: aynı set, başka kamera
     cd=bpy.data.cameras.new('k');c=bpy.data.objects.new('k',cd);bpy.context.scene.collection.objects.link(c);bpy.context.scene.camera=c;cd.dof.use_dof=True;cd.clip_start=.01;cd.clip_end=400;cd.sensor_width=36
     def m(t):p,h=map(Vector,fn(t)[:2]);return Matrix.LocRotScale(p,(h-p).to_track_quat('-Z','Y'),None)
     har(c,m);c['k']=1;KAM.append((cd,fn))

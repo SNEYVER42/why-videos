@@ -100,3 +100,38 @@ def kalca():
 def kuru():
     T=SURE['kuru'];hafif(2);gok('minedump_flats',2.2,.95);isik('SUN',(6,-5,4.2),(0,0,0),4.2,(1,.84,.62),.015);h=lambda x,y:puruz(x,y)*.55+.020*(y+1.0)*np.where(y<3,1,0)-.10*ss(-1.5,-6,y);toprak(h,sik(0,-30,30,520),sik(-.5,-44,8,520),'brown_mud_dry',.55,(1.,.88,.72),False,.03);v,f=midyeag();M,c=serp(1500,5,(-6,6),(-9,2.2),h,(.035,.085),1.,.30);birlesik('midyeler',v,f,(M,c),midyemt());M,c=serp(260,15,(-1.6,1.6),(-1.6,1.5),h,(.05,.10),1.,.2);birlesik('midyeler2',v,f,(M,c),midyemt('m2'))
     sv=lambda t:float(lerp(-.105,-.155,ss(.3,T-.5,t)));o=su(sik(0,-30,30,260),sik(-9,-44,8,260),lambda x,y,t:(0*x+sv(t),0*x),(.07,.055,.03),.006);sac(['dry_branches_medium_01','stone_01'],34,(-9,9),(-12,1),h,(.6,1.4),16,-9,lambda x,y:abs(x)<1.2 and y>-1.5,.03);sac(['dead_tree_trunk','dead_tree_trunk_02'],4,(-14,14),(-22,-13),h,(.30,.45),18,-9,gom=.05);sis(.012,(.50,.42,.33),(.66,.60,.52));kamera(cam(((-1.1,2.1,.46),(.55,1.5,.62)),((-.15,-.6,.0),(.3,-3.8,.0)),32,5.6,T,lambda t:float(lerp(2.5,4.2,t/T))))
+# --- sayım bataklığı: aynı kare üç kez gelir; ortadaki çamur şeridi yetişkin Purussaurus'un sırtı ---
+class Camurlu(Kayman): # sırtı kurumuş çamur ve yosunla kaplı
+    def mt(s,j):n=N(f'camurlu{j}');g=n.gur(5,8);c=n.mix(n.ara(g,.30,.70),(.105,.066,.036),(.185,.125,.072));c=n.mix(n.ara(n.gur(2.2,6),.56,.72),c,(.085,.095,.030));return n.bag(Base_Color=c,Roughness=n.ara(g,.3,.7,.50,.85),Normal=n.kab(n.gur(16,8),.6,.03))
+def balikcil(ad,b=.62): # ak balıkçıl: gövde, S boyun, gaga, bacak; +x ileri, ayak z=0
+    V_,F_=[],[]
+    def boru(P,R,m=10):
+        P=np.array(P,float);R=np.array(R,float);t=np.gradient(P,axis=0);t/=np.linalg.norm(t,axis=1)[:,None];y=np.array([0,1.,0]);u=np.cross(y,t);u/=np.linalg.norm(u,axis=1)[:,None];a=np.linspace(0,2*PI,m,endpoint=False);k=sum(len(v) for v in V_);V_.append((P[:,None]+R[:,None,None]*(np.cos(a)[None,:,None]*u[:,None]+np.sin(a)[None,:,None]*y)).reshape(-1,3));i=np.arange((len(P)-1)*m);F_.append(np.stack([i,i//m*m+(i+1)%m,i//m*m+m+(i+1)%m,i+m],-1)+k)
+    q=np.linspace(0,1,14);boru(np.c_[-.30+.52*q,0*q,.52+.10*q],.105*np.sin(PI*np.clip(q*.96+.03,0,1))**.7);q=np.linspace(0,1,18);boru(np.c_[.18+.13*np.sin(q*5.2)+.05*q,0*q,.58+.40*q],.034-.012*q);boru(np.c_[.10+.10*q+.02,0*q,.985+.012*q],.036*np.sin(PI*np.clip(q,.02,.98))**.6);n1=len(F_)
+    boru([(.215,0,.997),(.30,0,.985),(.37,0,.972)],[.014,.009,.002]);[boru([(-.04,y,.50),(-.07,y,.26),(-.03,y,.0)],[.011,.008,.008]) for y in(-.035,.035)];nf=[len(f) for f in F_];M_=np.r_[np.zeros(sum(nf[:n1]),np.int32),np.ones(nf[n1],np.int32),np.full(sum(nf[n1+1:]),2,np.int32)]
+    return ag(ad,np.concatenate(V_)*b/.62,np.concatenate(F_).astype(np.int32),[duz('bktuy',(.80,.79,.75),.75),duz('bkgaga',(.75,.42,.06),.4),duz('bkbacak',(.05,.045,.04),.5)],None,M_)
+def kanat(ad,yn,b=.62):x,y=np.meshgrid(np.linspace(-.16,.14,6),np.linspace(0,.62,10),indexing='ij');i=np.arange(60).reshape(6,10);o=ag(ad,np.c_[x.ravel(),y.ravel(),0*x.ravel()],np.stack([i[:-1,:-1],i[1:,:-1],i[1:,1:],i[:-1,1:]],-1).reshape(-1,4).astype(np.int32),[duz('bktuy',(.80,.79,.75),.75)]);return o,(lambda ac:np.c_[(x*(1-.55*y/.62)-.10*y).ravel(),(yn*(.05+y*np.cos(ac))).ravel(),(.62+y*np.sin(ac)-.05*(x/.15)**2).ravel()]*b/.62)
+def sayim_(ad,goz): # goz: gözün açıldığı an (sn) ya da None
+    T=SURE[ad];A2.nehir(lambda x,y:abs(x+.2)<3.4 and y<6.5,1.3,33,(9,4,6));E=[]
+    L=[(-4.6,-7.6,3.4,.35,dict(Lf=.80,Wf=1.35,Hf=.85)),(5.2,-12.5,3.8,2.7,dict(Lf=.72,Wf=1.55,Hf=.72,uc=1.35)),(-6.4,-13.0,4.4,.10,dict(Lf=1.0,Wf=1.7,Hf=.55,uc=1.6)),(3.0,-6.4,4.6,3.35,dict(Lf=1.75,Wf=.34,Hf=.50)),(.6,-16.0,6.4,.25,dict(Lf=1.45,Wf=1.35,Hf=.34,uc=1.5))]
+    for j,(x,y,b,a,k_) in enumerate(L):
+        k=Tur(b,kuru=.5,**k_);dyn(k.o,(lambda k,j,b:lambda t:k.poz(0,.03*b,t*.8+j))(k,j,b));har(k.o,(lambda k,x,y,a,j,b:lambda t:yon((x,y,-k.tepe+.030*b+.005*math.sin(t*1.1+j)),a,.012))(k,x,y,a,j,b));E+=[(x,y,i*1.3-3+j*.2,.002*b) for i in range(12)]
+    k=Kayman(1.5,kuru=.7);h=A2.kiyi if hasattr(A2,'kiyi') else kiyi;xk,yk=-1.75,.55;p=k.poz(0,.05,.4,don=.12);k.o.data.vertices.foreach_set('co',p.astype(np.float32).ravel());k.o.data.update();k.o.matrix_world=yon((xk,yk,float(h(np.array(xk),np.array(yk)))-float(p[:,2].min())-.015),-.75,0.)
+    d=Camurlu(7.6,kuru=1.);bs=lambda t:-.085+.045*float(ss(goz-.25,goz+.9,t)) if goz else -.085;p=d.poz(0,.12,.6,bas=-.085,kuy=-.05);g=p[(d.S>.24*d.L)&(d.S<.62*d.L)];dyn(d.o,lambda t:d.poz(0,.12,.6,bas=bs(t),kuy=-.05));M=yon((3.5,-9.6,-float(g[:,2].max())+.17),.06,0.);d.o.matrix_world=M
+    dn=lambda q:np.array(M@Vector(q));sirt=lambda f:(lambda u:u[np.argmax(u[:,2])])(p[np.abs(d.S-f*d.L)<.012*d.L])
+    for i,(f,a) in enumerate(((.33,2.7),(.44,.4),(.52,2.2))): # kuşlar
+        q=dn(sirt(f));kt=(goz-.55+.16*i) if goz else 99;ob=[(balikcil(f'balikcil{i}',.44),None)]+[kanat(f'kanat{i}{u}',u,.44) for u in(-1,1)]
+        def yr(t,q=q,a=a,kt=kt,i=i):u=max(0,t-kt);s_=1 if i else -1;return yon((q[0]+s_*(1.2*u*u+.6*u),q[1]-.5*u*u,q[2]-.02+1.9*u-.15*u*u),(lerp(a,0 if s_>0 else PI,float(ss(0,.35,u)))+(0 if u else .10*math.sin(t*.5+i*2))),0.)
+        for o,kn in ob:
+            har(o,yr)
+            if kn:dyn(o,(lambda kn,kt,i:lambda t:kn(1.25*math.sin((t-kt)*17+i)*.9+.15) if t>kt else kn(0.)*0+[-.02,0,.38])(kn,kt,i))
+    if goz: # göz: başın kameraya bakan yanında, kapak açılınca görünür
+        iw=max(A2.KG,key=lambda q:dn(p[q])[1]);e_=lambda t:dn(d.poz(0,.12,.6,bas=bs(t),kuy=-.05)[iw]);e=e_(T);a_,b_=np.meshgrid(np.linspace(0,PI,14),np.linspace(0,2*PI,20,endpoint=False),indexing='ij');kr=np.stack([np.sin(a_)*np.cos(b_),np.sin(a_)*np.sin(b_),np.cos(a_)],-1).reshape(-1,3);j=np.arange(13*20);kf=np.stack([j,j+20,j//20*20+20+(j+1)%20,j//20*20+(j+1)%20],-1).astype(np.int32);ac=lambda t:max(.02,float(ss(goz,goz+.45,t)))
+        dyn(ag('goz',kr*.05,kf,[duz('goziris',(.42,.25,.04),.05,Coat_Weight=1.)]),lambda t:e_(t)+kr*[.040,.034,.034*ac(t)]+[0,-.004,-.004]);dyn(ag('bebek',kr*.05,kf,[duz('gozbebek',(.003,.003,.002),.04,Coat_Weight=1.)]),lambda t:e_(t)+kr*[.007,.012,.028*ac(t)]+[0,.0245,-.002]);HD=e
+    su(SX,sik(-6,-46,6,360),lambda x,y,t:(halka(x,y,t,E),0*x));sis(.0035,(.18,.22,.12),(.46,.50,.32));P,H=(.1,4.6,2.05),(.1,-9.5,-.05)
+    if goz:z=lambda t:float(ss(goz-.2,T-.6,t));kamera(lambda t:(P,tuple(lerp(np.array(H),HD,z(t))),30*8.5**z(t),5.6,float(np.linalg.norm(HD-np.array(P)))))
+    else:kamera(lambda t:(P,H,30,8.,14.))
+@sahne
+def sayim():sayim_('sayim',None)
+@sahne
+def yedinci():sayim_('yedinci',2.2)
