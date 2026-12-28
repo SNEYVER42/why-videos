@@ -57,4 +57,4 @@ def kus():
 @sahne
 def kuspusu(): # timsah sudan bakar, kuş kıyıda yürür
     T=SURE['kuspusu'];yk=2.3;orman5(yk,57);isik('SUN',(5,-8,5.5),(0,0,0),3.8,(1,.86,.64),.03);b=Kus();y=yurur(-5.2,yk,.3);b.hal=lambda t:{**y(t),'bas':.25+.08*math.sin(t),'basy':.10+.30*math.sin(t*.8)};k=Kayman(4.6,kuru=.55);yr=lambda t:yon((.75,-2.55+.07*t,-k.tepe+.085+.006*math.sin(t*1.2)),PI/2+.10,.012);dyn(k.o,lambda t:k.poz(0,.10,t*1.1));har(k.o,yr);E=[(.75,-2.6+.05*i,i*.7-2,.006) for i in range(12)];su(sik(.7,-42,42,380),sik(-2.8,-46,8,360),lambda x,y_,t:(halka(x,y_,t,E),0*x));sis(.005,(.16,.19,.10),(.40,.44,.28))
-    kamera(kcam(((2.15,-4.75,.60),(1.95,-4.45,.52)),((-.35,-.6,.62),(.55,-.6,.70)),32,3.2,T,lambda t:float(lerp(2.1,7.2,ss(2.0,3.4,t)))))
+    kamera(kcam(((2.15,-4.75,.60),(1.95,-4.45,.52)),((-.35,-.6,.72),(.75,-.6,1.02)),28,3.2,T,lambda t:float(lerp(2.1,7.2,ss(2.0,3.4,t)))))
