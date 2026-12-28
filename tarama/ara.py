@@ -2,8 +2,8 @@
 import gzip,json,re,urllib.request as U,os,sys,math
 from concurrent.futures import ThreadPoolExecutor as TP
 K='https://huggingface.co/datasets/allenai/objaverse/resolve/main/'
-GR={'kemik':(r'tibia|femur|humerus|ground sloth|megatherium|glyptodon|bison bone|metacarp',10)}
-YOK=r'ninja|lego|toy|origami|cartoon|low.?poly|lowpoly|voxel|minecraft|chibi|cute|statue|sculpt|figur|carv|pot\b|vase|ring|necklace|logo|print|puzzle|stl|bank|slide|plush|robot|mask|head\b|tmnt|pokemon|squirtle|sword|bag|boot|shoe|tank|elephant seal|trunk only'
+GR={'tembel':(r'\bsloth\b|megatherium|mylodon|nothrother|megalonyx|eremotherium|glossotherium|thalassocnus',14),'kafa':(r'(?=.*(croc|gator|caiman|gharial|gavial|purussaurus|mourasuchus|gryposuchus))(?=.*(skull|jaw|mandib|tooth|teeth|cran))',12),'ayi':(r'\bbear\b|anteater|tamandua|wombat|capybara',12)}
+YOK=r'ninja|lego|toy|origami|cartoon|low.?poly|lowpoly|voxel|minecraft|chibi|cute|statue|figurine|carv|pot\b|vase|ring|necklace|logo|print|puzzle|stl|bank|slide|plush|robot|mask|head\b|tmnt|pokemon|squirtle|sword|bag|boot|shoe|teddy|gummy|polar|panda|tank|elephant seal|trunk only'
 def al(u,n=4):
     for i in range(n):
         try:return U.urlopen(U.Request(u,headers={'User-Agent':'why-videos'}),timeout=180).read()
