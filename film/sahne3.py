@@ -30,9 +30,9 @@ def patlama():
         u=np.clip((x-x0)/dx,0,nx-1.001);v=np.clip((y-y0)/dx,0,ny-1.001);a,b=u.astype(int),v.astype(int);u=u-a;v=v-b;return Z[i][a,b]*(1-u)*(1-v)+Z[i][a+1,b]*u*(1-v)+Z[i][a,b+1]*(1-u)*v+Z[i][a+1,b+1]*u*v
     def yuzey(hal):
         def fn(x,y,t):
-            q=np.clip(t*FPS,0,n-1.001);i=int(q);w=q-i;m=ara(MA[None],x,y,0)*((x>x0)&(x<X_[-1])&(y>y0)&(y<Y_[-1]));h=ara(H,x,y,i)*(1-w)+ara(H,x,y,i+1)*w;k=ara(KP,x,y,i)*(1-w)+ara(KP,x,y,i+1)*w;return hal(x,y,t)*(1-.7*m)+h*m,k*m*.55
+            q=np.clip(t*FPS,0,n-1.001);i=int(q);w=q-i;m=ara(MA[None],x,y,0)*((x>x0)&(x<X_[-1])&(y>y0)&(y<Y_[-1]));h=ara(H,x,y,i)*(1-w)+ara(H,x,y,i+1)*w;k=ara(KP,x,y,i)*(1-w)+ara(KP,x,y,i+1)*w;return hal(x,y,t)*(1-.7*m)+h*m,k*m*.32
         return su(sik(-.9,-42,42,560),sik(-1.5,-46,6,480),fn)
-    A2.pusu(yuzey);bpy.context.scene.cycles.transmission_bounces=8;bpy.context.scene.cycles.max_bounces=8;mt=duz('sicrama',(.80,.77,.70),.07,Transmission_Weight=.80,IOR=1.33);E=[]
+    A2.pusu(yuzey);bpy.context.scene.cycles.transmission_bounces=8;bpy.context.scene.cycles.max_bounces=8;mt=duz('sicrama',(.90,.87,.80),.16,Transmission_Weight=.55,IOR=1.33,Subsurface_Weight=.2,Subsurface_Scale=.03);E=[]
     def kare(t):
         while E:o=E.pop();m=o.data;bpy.data.objects.remove(o);bpy.data.meshes.remove(m)
         i=min(n-1,int(round(t*FPS)));p=P[B[i]:B[i+1]].astype(np.float64);w=W[B[i]:B[i+1]].astype(np.float64);kid=I[B[i]:B[i+1]];q=p[:,2]>ara(H,p[:,0],p[:,1],i)*ara(MA[None],p[:,0],p[:,1],0)+.4*dx;p,w,kid=p[q],w[q],kid[q]

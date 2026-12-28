@@ -11,3 +11,4 @@
 - Earth imagery: NASA Blue Marble Next Generation, public domain. https://visibleearth.nasa.gov/collection/1484/blue-marble
 - Elevation: Terrain Tiles (Mapzen / AWS Open Data; SRTM, GMTED2010, ETOPO1). https://registry.opendata.aws/terrain-tiles/
 - Rivers: Natural Earth, public domain. https://www.naturalearthdata.com
+- Terror bird mesh: nebulousflynn, after the model at Naturhistorisches Museum Wien (NHMW), CC BY 4.0, changed. https://sketchfab.com/3d-models/3f3fd65493ee43ce947b57bb44a63014
