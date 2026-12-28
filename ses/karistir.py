@@ -14,7 +14,7 @@ O={'bataklik':(-37,[(7.2,37),(96.5,122),(146.1,187.3),(225.5,250),(427.6,438),(4
 E=np.zeros((N,2),np.float32)
 for ad,(l,ar) in O.items():
     x=ac(f'muzik/{ad}.mp3',l);E+=np.tile(x,(N//len(x)+1,1))[:N]*sum(rampa(a-.5,b+.5,1.) for a,b in ar)
-for p,s,l in(('su1',20.4,-24),('su2',247.5,-24),('su2',380.0,-28),('su1',462.2,-28),('su2',469.6,-28),('su1',490.6,-29)):E+=koy(ac(f'muzik/{p}.mp3',l),s) # vuruş anları karelerden okundu
+for p,s,l in(('su1',19.9,-24),('su2',248.5,-24),('su2',379.5,-28),('su1',464.2,-28),('su1',490.6,-29)):E+=koy(ac(f'muzik/{p}.mp3',l),s) # vuruş anları karelerden okundu
 # konuşurken müzik 5 dB, ortam 2 dB kısılır
 k=SR//20;r=np.sqrt((V[:N//k*k,0].reshape(-1,k)**2).mean(1));g=np.zeros_like(r);u=0.
 for i,q in enumerate(r):u+=(float(q>.012)-u)*(.35 if q>.012 else .05);g[i]=u

@@ -6,7 +6,7 @@ FPS=24;W,H=2560,1440;ON=3.6;SON=549.4 # ON: konuşmadan önceki görüntü; zama
 ORTA=(.5,.5);CAMUR=(.48,.50)
 # başlangıç sn, görüntü, görüntünün kaçıncı saniyesinden, yakınlaştırma, yakınlaştırma merkezi
 A=lambda t,k,b,ad,b2,*e:(t,k,b) if os.path.exists(f'../flow/{k}.mp4') else (t,ad,b2,*e) # Flow klibi gelince o, yoksa 3D sahne
-K=[(-3.6, 'klip7', 0),(-0.2, 'kemik', .4),(3.6, 'kemik_b', 0),A(7.2, 'klip8', 0, 'kurban', 0),(13.5, 'batak_c', 0),*([(16.7, 'klip9', 0)] if os.path.exists('../flow/klip9.mp4') else [(16.7, 'kurban_b', 0),(19.0, 'patlama', 0)]),(24.8, 'sayim', 0),(37.0, 'klip2', 0),(43.2, 'supheli', 0),
+K=[(-3.6, 'klip7', 0),(-0.2, 'kemik', .4),(3.6, 'kemik_b', 0),A(7.2, 'klip8', 0, 'kurban', 0),*([(14.6, 'batak_c', 0),(17.6, 'klip9', 0),(21.7, 'klip10', 4)] if os.path.exists('../flow/klip9.mp4') else [(13.5, 'batak_c', 0),(16.7, 'kurban_b', 0),(19.0, 'patlama', 0)]),(24.8, 'sayim', 0),(37.0, 'klip2', 0),(43.2, 'supheli', 0),
 (48.2, 'dis_b', 0),A(51.6, 'klip17', 0, 'boy', 3.9),(55.5, 'harita1', 0),(63.9, 's03', 0),(66.4, 'klip1', 0),(69.0, 'kazi', 1),(73.3, 'kurban_d', 0),(79.2, 'kemik_c', 0),(84.0, 'kemik_b', 3.6),(87.2, 'izdis_b', 0),
 (90.4, 'kesit', 3.8),(96.5, 'batak', 0),(103.0, 'kiyi', 0),(110.2, 'batak_b', 0),(116.4, 'kazi_b', 0),(122.0, 'yedi', 0),(130.5, 'yedi_b', 0),(135.0, 'izdis', 1),(139.0, 'dis', 0),
 (143.0, 'supheli_b', 0),(146.1, 'sayim', 2, 1.3, (0.42, 0.42)),(152.6, 'kurek', 0),(158.2, 'batak_d', 0),(164.0, 'ince', 0),(167.6, 'yassi', 0),(172.6, 'yassi_b', 0),(177.2, 'kucuk', 0),(182.0, 'sayim', 4, 1.55, (0.66, 0.46)),
