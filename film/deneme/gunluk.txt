@@ -1,49 +1,55 @@
-== bl/batak_.5,6_50_24.txt
-00:00.304  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 12 96.5
-KARE 144 103.1
+== bl/batak_3_50_24.txt
+00:00.407  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 72 130.1
 
 == bl/col_.5,6.6_50_24.txt
-00:00.317  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 12 50.9
-KARE 158 61.7
+00:00.417  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 12 61.3
+KARE 158 73.7
 
-== bl/ince_1.2,3_50_24.txt
-00:00.383  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 28 28.3
-KARE 72 32.8
+== bl/kucuk_3_50_24.txt
+00:00.413  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 72 104.5
 
-== bl/kucuk_1,4_50_24.txt
-00:00.366  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 24 74.8
-KARE 96 68.8
+== bl/kurek_3_50_24.txt
+00:00.415  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 72 70.6
 
-== bl/kurek_1.5,4.5_50_24.txt
-00:00.378  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 36 58.2
-KARE 108 56.3
+== bl/kuru_3_50_24.txt
+00:00.349  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 72 35.6
 
-== bl/kuru_1,6_50_24.txt
-00:00.506  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 24 45.6
-KARE 144 43.1
+== bl/kus_1.5,4.5_50_24.txt
+00:00.327  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 36 97.1
+KARE 108 99.2
 
-== bl/yassi_1,4.5_50_24.txt
-00:00.392  cycles           | WARNING CUEW initialization failed: Error opening the library
-KARE 24 41.2
-KARE 108 51.1
+== bl/kuspusu_1,4.5_50_24.txt
+00:00.341  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 24 99.2
+KARE 108 89.4
 
-PARLAKLIK batak/0012 ort 101 üst%5 165
-PARLAKLIK batak/0144 ort 100 üst%5 195
-PARLAKLIK col/0012 ort 156 üst%5 217
-PARLAKLIK col/0158 ort 150 üst%5 172
-PARLAKLIK ince/0028 ort 88 üst%5 169
-PARLAKLIK ince/0072 ort 79 üst%5 160
-PARLAKLIK kucuk/0024 ort 101 üst%5 154
-PARLAKLIK kucuk/0096 ort 105 üst%5 205
-PARLAKLIK kurek/0036 ort 61 üst%5 105
-PARLAKLIK kurek/0108 ort 68 üst%5 124
-PARLAKLIK kuru/0024 ort 137 üst%5 241
-PARLAKLIK kuru/0144 ort 132 üst%5 244
-PARLAKLIK yassi/0024 ort 89 üst%5 174
-PARLAKLIK yassi/0108 ort 72 üst%5 171
+== bl/patlama_1.55,1.8_50_24.txt
+00:00.419  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 37 128.9
+KARE 43 130.6
+
+== bl/patlama_2.4,4_50_24.txt
+00:00.346  cycles           | WARNING CUEW initialization failed: Error opening the library
+KARE 57 113.5
+KARE 96 107.2
+
+PARLAKLIK batak/0072 ort 85 üst%5 192
+PARLAKLIK col/0012 ort 154 üst%5 216
+PARLAKLIK col/0158 ort 139 üst%5 156
+PARLAKLIK kucuk/0072 ort 119 üst%5 238
+PARLAKLIK kurek/0072 ort 73 üst%5 118
+PARLAKLIK kuru/0072 ort 134 üst%5 243
+PARLAKLIK kus/0036 ort 76 üst%5 133
+PARLAKLIK kus/0108 ort 69 üst%5 131
+PARLAKLIK kuspusu/0024 ort 94 üst%5 134
+PARLAKLIK kuspusu/0108 ort 94 üst%5 134
+PARLAKLIK patlama/0037 ort 86 üst%5 156
+PARLAKLIK patlama/0043 ort 89 üst%5 151
+PARLAKLIK patlama/0057 ort 93 üst%5 163
+PARLAKLIK patlama/0096 ort 90 üst%5 158
