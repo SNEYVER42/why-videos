@@ -1,1 +1,1 @@
-{"ayar": "100 24", "makine": 38, "sahneler": {"kurban_b": 18, "saldiri_b": 18, "dis_b": 16, "yedi_b": 18}}
+{"ayar": "100 24", "makine": 38, "sahneler": {"daglar_b": [5, [0, 1, 2, 3, 4]], "kemik_b": [5, [0, 1, 2, 3, 4]], "supheli_b": [5, [0, 1, 2, 3, 4]], "batak_b": [5, [0, 1, 2, 3, 4]], "olcu_b": [5, [0, 1, 2, 3, 4]], "kus_b": [5, [0, 1, 2, 3, 4]]}}
