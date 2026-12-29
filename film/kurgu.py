@@ -15,7 +15,7 @@ K=[(-3.6, 'klip7', 0),(-0.2, 'kemik', .4),(3.6, 'kemik_b', 0),A(7.2, 'klip8', 0,
 (263.1, 'kemik_e', 0),A(268.5, 'klip8', 5.2, 'kurban', 5),(271.2, 's04', 0),(278.3, 's12', 0, 1.8, (.84, .60)),(284.2, 'kemik_c', 4),(286.3, 's13', 0, 1.5, (.28, .36)),(289.2, 'kemik', 2.3),(293.4, 's05', 0),
 (299.9, 'harita2', 2.4),(305.5, 'klip4', 0),*([(313.0, 'klip25', 0)] if os.path.exists('../flow/klip25.mp4') else [(313.0, 'kus', 0),(316.6, 'kus_b', 0)]),(321.7, 'kusbacak', 0),(326.8, 'klip5', 0),A(334.6, 'klip24', 1.6, 'genc_b', 0),(339.0, 'genc_b', 1),(341.4, 'kusbacak_b', 0),
 A(344.2, 'klip18', 0, 'kuspusu', 0),(349.8, 'col_b', 0),(352.6, 'kusbacak_b', 2.9),A(355.7, 'klip15', 0, 'genc', 0),(361.9, 'buluntu', 0),(367.0, 'kabuk', 1),A(375.0, 'klip28', 0, 'bosluk', 0),*([(378.0, 'klip13', 0)] if os.path.exists('../flow/klip13.mp4') else [(378.0, 'saldiri', 0),(381.0, 'saldiri_b', 0)]),
-A(385.4, 'klip29', 0, 'boy', 0),(392.5, 'dis_c', 2.5),(395.9, 'fil1', 0),(398.7, 'fil2', 0),*([(402.0, 'klip30', 0),(405.6, 'kalca', 0),(411.9, 'kalca_b', 0),(413.6, 'klip30', 4)] if os.path.exists('../flow/klip30.mp4') else [(402.0, 'kiyi', 7.2),(403.8, 'kalca', 0),(411.9, 'kalca_b', 0)]),(416.2, 'iyilesme', 0),(422.0, 'klip14', 0),(427.6, 'sayim', 0),(434.2, 'yedi_c', 0),(438.2, 'supheli', 5),(441.2, 'kemik_d', 3),(444.2, 'sayim', 6.8, 1.25, (0.48, 0.5)),(447.4, 'yedinci', 0),(456.0, 'kiyi_b', 0),A(460.9, 'klip10', 3.7, 'pusu', 0),
+A(385.4, 'klip29', .8, 'boy', 0),(392.5, 'dis_c', 2.5),(395.9, 'fil1', 0),(398.7, 'fil2', 0),*([(402.0, 'klip30', 0),(405.6, 'kalca', 0),(411.9, 'kalca_b', 0),(413.6, 'klip30', 4.8)] if os.path.exists('../flow/klip30.mp4') else [(402.0, 'kiyi', 7.2),(403.8, 'kalca', 0),(411.9, 'kalca_b', 0)]),(416.2, 'iyilesme', 0),(422.0, 'klip14', 0),(427.6, 'sayim', 0),(434.2, 'yedi_c', 0),(438.2, 'supheli', 5),(441.2, 'kemik_d', 3),(444.2, 'sayim', 6.8, 1.25, (0.48, 0.5)),(447.4, 'yedinci', 0),(456.0, 'kiyi_b', 0),A(460.9, 'klip10', 3.7, 'pusu', 0),
 (465.2, 'yedinci', 5.5, 1.1, (0.48, 0.5)),A(467.5, 'klip17', 3.4, 'saldiri_c', 0),A(472.5, 'klip16', 0, 'kuru', 0),A(476.5, 'klip31', 0, 'daglar', 0),(484.4, 'klip6', 4.7),(487.9, 'kuru', 4),(490.4, 'saldiri', 2.4),(494.3, 'buluntu_b', 0),
 A(497.6, 'klip26', 0, 'col_c', 0),(503.0, 'kucuk_b', 0),(505.4, 'buluntu_c', 0),(510.4, 's02', 0, 1.7, (.42, .6)),(515.2, 'dis_c', 0),(518.2, 's15', 0, 1.25, (.5, .6)),A(521.3, 'klip32', 0, 'olcu_b', 0),A(526.6, 'klip19', 0, 'kucuk_b', 2.4),
 (531.8, 'gece', 0),(541.6, 'son', 1.2)]
@@ -24,7 +24,7 @@ HALKA=[(148.6,152.4,_mid),(180.7,183.2,_mid+[(.161,.556,.170,.052),(.568,.420,.1
 YAZI=[('NEAR IQUITOS, PERU',61.7,63.8),('13 MILLION YEARS DOWN',94.0,96.4),('7 KINDS OF CROCS. 1 SWAMP.',127.0,130.3),('ABOUT 13 FEET',219.4,221.5),('500 MILES NORTH: COLOMBIA',303.0,305.4),('ABOUT 2 FEET',372.4,374.9),('OVER 30 FEET',389.2,392.4),('7 TONS OF BITE FORCE',396.6,398.6),('3 INSTEAD OF 2',410.2,412.8)]
 oku=lambda d,ad:eval(re.search(rf'^(?:.*;)?{ad}=(dict\(.*?\n?.*?\))(?: #|;|\n)',open(d).read(),re.M|re.S).group(1))
 SURE=eval(re.search(r'^SURE=(dict\(.*?\))',open('sahne.py').read(),re.M).group(1))
-def uzun(a):return dict(klip6=10,klip7=4,klip11=10,klip16=10,klip22=6,klip23=10,klip24=6,klip25=10,klip27=6,klip28=4,klip32=6).get(a,8) if a[:4]=='klip' else 12 if a[0]=='s' and a[1:].isdigit() else 6 if a[-2:] in('_b','_c','_d','_e') else SURE[a]
+def uzun(a):return dict(klip6=10,klip7=4,klip11=10,klip16=10,klip22=6,klip23=10,klip24=6,klip25=10,klip27=6,klip28=4,klip32=4).get(a,8) if a[:4]=='klip' else 12 if a[0]=='s' and a[1:].isdigit() else 6 if a[-2:] in('_b','_c','_d','_e') else SURE[a]
 def plan():
     P=[]
     for i,k in enumerate(K):
@@ -93,6 +93,7 @@ def yazilar():
         e.line((150,1212,240,1212),fill=250,width=3);g=np.asarray(I.filter(ImageFilter.GaussianBlur(30)),np.float32)[1140:1390]/255;g=np.minimum(g,.53);y=np.asarray(T,np.float32)[1140:1390]/255
         A=y+g*(1-y);R=np.zeros((250,W,4),np.float32);R[...,:3]=np.float32((238,246,250))*(y/np.maximum(A,1e-4))[...,None];R[...,3]=A;np.save(f'cikti/y{k}.npy',R)
 P=plan();s=open('birlestir.py').read();RENK=eval(re.search(r'^RENK=(dict\(.*?\)) # karanlık',s,re.M|re.S).group(1));RENK.update({q:"curves=all='0/0 0.25/0.17 0.5/0.52 0.75/0.86 1/1',colorbalance=rs=-.07:bs=.07:rm=-.05:bm=.05,eq=saturation=1.25:gamma=1.3" for q in('genc','boy','ince','yassi','kurek','kacis','bosluk')});RENK['bosluk']+=',eq=gamma=1.8:contrast=1.15';RENK['harita1']=RENK['harita2']="curves=all='0/0 0.12/0.20 0.4/0.56 0.75/0.88 1/1'"
+RENK['klip32']="hue=h='38*clip((t-1)/.8,0,1)+145*clip((t-2.9)/.8,0,1)':s='1+.2*clip((t-1)/.8,0,1)-.1*clip((t-2.9)/.8,0,1)'" # "rengi kimse bilmiyor": deri kahve, yeşil, mavi
 if __name__=='__main__':
     yavas=[(p[1],round(p[2]/FPS-ON,1),round(p[5],2)) for p in P if p[5]<.8];print(len(P),'çekim,',P[-1][3]/FPS,'sn; belirgin yavaşlayan:',yavas);assert all(p[5]>.55 for p in P),'görüntü yetmiyor'
     gor={};tek=0
