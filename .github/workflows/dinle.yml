@@ -1,0 +1,14 @@
+name: dinle
+on: {push: {branches: [main], paths: ['ses/dil/dinle.py']}}
+permissions: {contents: write}
+jobs:
+  dinle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eo pipefail
+          sudo apt-get install -yq ffmpeg >/dev/null; pip install -q faster-whisper numpy
+          python ses/dil/dinle.py
+          git config user.name dinle; git config user.email noreply@anthropic.com
+          git add ses/dil/dinle.txt; git commit -qm "Süpheli yerler dinlendi"; git pull -q --rebase; git push -q
