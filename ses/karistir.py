@@ -26,7 +26,7 @@ for c,d in zip(G['K'],G['K'][1:]+[(549.4,)]):
     x=ac(f'../flow/{c[1]}.mp4');L=ac.L;h=SERT.get(c[1],-32);a=int(c[2]*SR);x=x[a:a+int((d[0]-c[0])*SR)]*10**(min(12,h-L)/20)
     r=np.clip(np.minimum(np.arange(len(x)),len(x)-np.arange(len(x)))/(.12*SR),0,1).astype(np.float32)[:,None];E+=koy(x*r,c[0])
 E+=koy(ac('arsiv/kemik_2.mp3',-27),23.4)+koy(ac('muzik/su1.mp3',-29),490.6) # 3D saldırının su vuruşu
-E*=1+.98*rampa(-4.2,.1,.5) # konuşma başlamadan önceki açılış suyu +6 dB: duyulur ama anlatımdan kısık
+E*=1+.58*rampa(-4.2,.1,.5) # konuşma başlamadan önceki açılış suyu +4 dB: duyulur ama anlatımdan kısık
 # konuşurken müzik 5 dB, ortam 2 dB kısılır
 k=SR//20;r=np.sqrt((V[:N//k*k,0].reshape(-1,k)**2).mean(1));g=np.zeros_like(r);u=0.
 for i,q in enumerate(r):u+=(float(q>.012)-u)*(.35 if q>.012 else .05);g[i]=u
