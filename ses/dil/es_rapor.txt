@@ -1,0 +1,70 @@
+es: metinle benzerlik 0.982, bitiş 546.9 (İngilizce 546.1)
+ 1 yer    0.2 kayma +0.25 hız 1.09 süre   7.4 | Este es un hueso de pata con cuarenta y seis 
+ 2 yer    7.4 kayma +0.01 hız 1.00 süre  16.0 | Era de un perezoso que bajó a la orilla de un
+ 3 yer   25.0 kayma +0.00 hız 1.00 süre   6.1 | Este es ese pantano un minuto antes. En esta 
+ 4 yer   32.1 kayma +0.00 hız 1.15 süre   5.8 | Si te salieron seis, lo hiciste bastante bien
+ 5 yer   37.5 kayma +0.44 hız 1.13 süre  20.3 | En 2004, un científico llamado François Pujos
+ 6 yer   55.7 kayma +0.01 hız 1.09 süre  25.7 | Pujos estudia perezosos que ya no existen. Es
+ 7 yer   79.6 kayma +0.02 hız 1.02 süre  11.0 | La mayoría de los agujeros eran poco profundo
+ 8 yer   90.6 kayma +0.01 hız 1.00 süre   5.6 | Así que tenía una pata mordida, y nadie sabía
+ 9 yer   96.7 kayma +0.00 hız 1.00 süre  18.9 | ¿Y tú cuánto durarías ahí? Nadie puede darte 
+10 yer  116.8 kayma +0.00 hız 1.07 süre  19.2 | Siguieron excavando ese barro, año tras año, 
+11 yer  135.0 kayma +0.01 hız 1.09 süre  11.9 | Pensaron que había sido uno de esos siete, po
+12 yer  146.2 kayma +0.01 hız 1.05 süre   3.0 | Aquí está otra vez la imagen, y ahora te ayud
+13 yer  149.2 kayma +0.01 hız 1.01 süre  31.9 | Estos tres comían almejas, y tenían los dient
+14 yer  181.1 kayma +0.00 hız 1.00 süre   5.8 | Van seis. El que falta se llama Purussaurus, 
+15 yer  187.5 kayma +0.00 hız 1.14 süre  20.4 | Imagina un caimán con una cabeza que parece d
+16 yer  205.8 kayma +0.01 hız 1.15 süre   5.1 | Y ahí se quedaron atascados, porque nada más 
+17 yer  210.4 kayma +0.22 hız 1.01 süre  11.1 | Volvieron a las marcas. Midieron la distancia
+18 yer  221.7 kayma +0.00 hız 1.15 süre   4.7 | Así que sí era el animal correcto, solo que t
+19 yer  226.1 kayma +0.36 hız 1.00 süre  16.8 | Vuelve a la orilla del agua, y esta vez tú er
+20 yer  244.4 kayma +0.00 hız 1.00 süre   1.5 | Esos eran sus ojos.
+21 yer  246.2 kayma +0.00 hız 1.00 süre  14.3 | No había terminado de crecer, y ya podía hace
+22 yer  260.9 kayma +0.00 hız 1.03 süre  28.9 | Lo de los bultos me lo inventé, claro. La pat
+23 yer  289.3 kayma +0.01 hız 1.00 süre   9.9 | Durante unos años, esa fue la única pata cono
+24 yer  300.3 kayma +0.00 hız 1.08 süre  23.0 | Unos ochocientos kilómetros al norte, en Colo
+25 yer  321.8 kayma +0.02 hız 1.14 süre   5.6 | Uno pensaría que nadie se metería con algo as
+26 yer  327.0 kayma +0.01 hız 1.15 süre  16.8 | Los investigadores escanearon las marcas y la
+27 yer  341.9 kayma +0.50 hız 1.09 süre   8.6 | Ninguna marca había empezado a sanar. O el av
+28 yer  350.0 kayma +0.01 hız 1.02 süre  12.3 | Son dos patas, a cientos de kilómetros una de
+29 yer  362.4 kayma +0.01 hız 1.15 süre  18.7 | Más al sur, en Perú, alguien encontró el capa
+30 yer  378.9 kayma +0.90 hız 1.15 süre  24.8 | Nadie puede probar qué animal fue. Pero no ha
+31 yer  400.7 kayma +0.35 hız 1.12 süre  17.3 | Se volvieron tan pesados que quizá eso les ca
+32 yer  416.4 kayma +0.01 hız 1.07 süre  12.0 | Y entonces miras el borde de la rotura, y est
+33 yer  427.9 kayma +0.02 hız 1.00 süre   6.1 | Bueno, volvamos a la imagen. Es el mismo pant
+34 yer  434.4 kayma +0.00 hız 1.00 süre   9.4 | Has estado buscando algo del tamaño de un coc
+35 yer  444.4 kayma +0.00 hız 1.02 süre   5.7 | Así que deja de buscar en el agua y mira esa 
+36 yer  450.3 kayma +0.01 hız 1.15 süre   1.3 | Ese es su lomo.
+37 yer  451.7 kayma +0.02 hız 1.10 süre  17.2 | No lo moví. Ha estado ahí desde la primera ve
+38 yer  467.7 kayma +0.01 hız 1.15 süre   6.2 | Cuando uno de estos ya era adulto, casi nada 
+39 yer  473.3 kayma +0.61 hız 1.07 süre  34.4 | La mejor idea que hay es que primero desapare
+40 yer  505.9 kayma +0.01 hız 1.04 süre  21.5 | La pata es real, también el caparazón que san
+41 yer  526.8 kayma +0.00 hız 1.03 süre  12.3 | Ah, y el pequeño de la orilla, el que era dem
+42 yer  539.0 kayma +0.01 hız 1.04 süre   8.2 | Ese es uno pequeño, quizá de metro y medio. L
+--- farklı duyulanlar
+"cuarenta y seis" -> "46"
+"quince" -> "15"
+"trece" -> "13"
+"siete" -> "7"
+"seis" -> "6"
+"pujos" -> "pugiot"
+"pujos" -> "pugiot"
+"ochenta" -> "80"
+"ahi" -> ""
+"pala en el" -> ""
+"purussaurus" -> "purusaurus"
+"solo" -> "son"
+"cuarenta y seis" -> "46"
+"diente" -> "dientes"
+"ochocientos" -> "800"
+"asi de verdad" -> ""
+"tres" -> "3"
+"cuatro" -> "4"
+"purussaurus" -> "purusaurus"
+"cuatro metros y medio" -> ""
+"sesenta" -> "60"
+"purussaurus" -> "purusaurus"
+"nueve" -> "9"
+"diez" -> "10"
+"siete" -> "7"
+"cuarenta" -> "40"
