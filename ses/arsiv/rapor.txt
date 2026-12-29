@@ -1,57 +1,15 @@
-saved ./kazi_0.mp3 (354000 bytes); attribution appended to kaynak.txt
-saved ./kemik_0.mp3 (83191 bytes); attribution appended to kaynak.txt
-saved ./kemik_1.mp3 (8160 bytes); attribution appended to kaynak.txt
-saved ./kemik_2.mp3 (18839 bytes); attribution appended to kaynak.txt
-saved ./kemik_3.mp3 (22671 bytes); attribution appended to kaynak.txt
-saved ./sualti_0.mp3 (1367075 bytes); attribution appended to kaynak.txt
-saved ./sualti_1.mp3 (1184640 bytes); attribution appended to kaynak.txt
-saved ./sualti_2.mp3 (129024 bytes); attribution appended to kaynak.txt
-saved ./sualti_3.mp3 (977328 bytes); attribution appended to kaynak.txt
-saved ./gecis_0.mp3 (23533 bytes); attribution appended to kaynak.txt
-saved ./gecis_1.mp3 (18192 bytes); attribution appended to kaynak.txt
-saved ./gecis_2.mp3 (104335 bytes); attribution appended to kaynak.txt
-saved ./gumbur_0.mp3 (871104 bytes); attribution appended to kaynak.txt
-saved ./gumbur_1.mp3 (247841 bytes); attribution appended to kaynak.txt
-saved ./gumbur_2.mp3 (283200 bytes); attribution appended to kaynak.txt
-saved ./gumbur_3.mp3 (267635 bytes); attribution appended to kaynak.txt
-saved ./tepe_0.mp3 (23379 bytes); attribution appended to kaynak.txt
-saved ./tepe_1.mp3 (86885 bytes); attribution appended to kaynak.txt
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1798491308.209808    3554 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
-I0000 00:00:1798491308.234984    3554 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
-To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+I0000 00:00:1798522700.004824    3245 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798522700.029271    3245 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 AMX_FP16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1798491309.835406    3554 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
-E0000 00:00:1798491311.212017    3554 cuda_platform.cc:57] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
-=== Source Location Trace: === 
+I0000 00:00:1798522701.957801    3245 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+E0000 00:00:1798522703.336413    3245 cuda_platform.cc:57] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+=== Source Location Trace: ===
 external/xla/xla/stream_executor/cuda/cuda_status.cc:50
 
-## kazi digging dirt trowel 
-kazi 0 Digging Into Soft Soil with Small Trowell.wav None cc0 freesound
-## kemik bone crack 
-kemik 0 Bones Cracking None cc0 freesound
-kemik 1 Bones Crack 2.wav None cc0 freesound
-kemik 2 Bone Crack (1) None cc0 freesound
-kemik 3 Bone Crack (2) None cc0 freesound
-## sualti underwater ambience 
-sualti 0 Diving with whales.wav None cc0 freesound
-sualti 1 Underwater ambience.wav None cc0 freesound
-sualti 2 motorboat passes underwater sound None cc0 freesound
-sualti 3 Ambiance_Underwater_Stereo.wav None cc0 freesound
-## gecis soft whoosh 
-gecis 0 digital_whoosh_soft.wav None cc0 freesound
-gecis 1 Swing 1_5 None cc0 freesound
-gecis 2 Whoosh_StutterMuted_ER_SFX_12.wav None cc0 freesound
-## gumbur earth rumble 
-gumbur 0 Quake1.wav None cc0 freesound
-gumbur 1 Sounds For Earthquakes - Metal.wav None cc0 freesound
-gumbur 2 Quake Short.wav None cc0 freesound
-gumbur 3 Sounds For Earthquakes - Closet Shaking 2.wav None cc0 freesound
 ## kus ostrich NOTE: no results after duration filtering. Broaden the duration range before rephrasing the query - every call counts toward the daily cap.
 
-## tepe bear growl 
-tepe 0 Zombie gargles None cc0 freesound
-tepe 1 Dragon Ambience None cc0 freesound
 gecis_0.mp3 1.0 sn Music 0.87, Synthesizer 0.05, Sound effect 0.03, Keyboard (musical) 0.03, Electronic music 0.02 | konuşma en çok 0.00, müzik en çok 0.87
 gecis_1.mp3 0.9 sn Slap, smack 0.80, Arrow 0.70, Hands 0.65, Whack, thwack 0.49, Door 0.26 | konuşma en çok 0.00, müzik en çok 0.00
 gecis_2.mp3 4.5 sn Music 0.14, Silence 0.11, Sound effect 0.11, Synthesizer 0.07, Radio 0.07 | konuşma en çok 0.05, müzik en çok 0.55
@@ -82,6 +40,13 @@ klip17.mp4 8.0 sn Stream 0.31, Water 0.29, Gurgling 0.15, Explosion 0.15, Firewo
 klip18.mp4 8.0 sn Stream 0.28, Pour 0.24, Water 0.21, Trickle, dribble 0.21, Liquid 0.21 | konuşma en çok 0.10, müzik en çok 0.01
 klip19.mp4 8.0 sn Animal 0.66, Wild animals 0.63, Cricket 0.49, Insect 0.47, Frog 0.45 | konuşma en çok 0.00, müzik en çok 0.00
 klip2.mp4 8.0 sn Insect 0.46, Cricket 0.45, Animal 0.37, Wild animals 0.32, Outside, rural or natural 0.22 | konuşma en çok 0.02, müzik en çok 0.00
+klip20.mp4 8.0 sn Insect 0.52, Animal 0.49, Wild animals 0.43, Cricket 0.37, Environmental noise 0.24 | konuşma en çok 0.01, müzik en çok 0.00
+klip21.mp4 8.0 sn Gurgling 0.37, Whale vocalization 0.26, Water 0.21, Liquid 0.10, Sound effect 0.09 | konuşma en çok 0.03, müzik en çok 0.01
+klip22.mp4 6.0 sn Gurgling 0.58, Water 0.38, Boat, Water vehicle 0.22, Liquid 0.19, Stream 0.17 | konuşma en çok 0.02, müzik en çok 0.03
+klip23.mp4 10.0 sn Animal 0.36, Insect 0.35, Wild animals 0.27, Cricket 0.25, Outside, rural or natural 0.20 | konuşma en çok 0.02, müzik en çok 0.00
+klip24.mp4 6.0 sn Vehicle 0.24, Gurgling 0.10, Water 0.08, Wild animals 0.07, Outside, rural or natural 0.06 | konuşma en çok 0.01, müzik en çok 0.03
+klip25.mp4 10.0 sn Outside, rural or natural 0.25, Siren 0.14, Walk, footsteps 0.14, Animal 0.13, Alarm 0.13 | konuşma en çok 0.05, müzik en çok 0.06
+klip26.mp4 8.0 sn Crackle 0.15, Fire 0.15, Liquid 0.12, Breathing 0.12, Pour 0.11 | konuşma en çok 0.03, müzik en çok 0.00
 klip3.mp4 8.0 sn Music 0.55, Bell 0.11, Musical instrument 0.08, Chime 0.06, Wind chime 0.05 | konuşma en çok 0.01, müzik en çok 0.96
 klip4.mp4 8.0 sn Crackle 0.47, Fire 0.47, Walk, footsteps 0.18, Outside, rural or natural 0.13, Explosion 0.11 | konuşma en çok 0.01, müzik en çok 0.00
 klip5.mp4 8.0 sn Motorboat, speedboat 0.48, Boat, Water vehicle 0.44, Vehicle 0.42, Sailboat, sailing ship 0.05, Mechanical fan 0.04 | konuşma en çok 0.01, müzik en çok 0.01
