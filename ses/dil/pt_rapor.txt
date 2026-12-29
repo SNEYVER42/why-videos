@@ -1,0 +1,75 @@
+pt: metinle benzerlik 0.979, bitiş 546.9 (İngilizce 546.1)
+ 1 yer    0.2 kayma +0.25 hız 1.08 süre   7.4 | Este é um osso de perna com quarenta e seis m
+ 2 yer    7.3 kayma +0.00 hız 1.01 süre  17.5 | Ele era de uma preguiça que desceu até a beir
+ 3 yer   25.0 kayma +0.00 hız 1.00 süre   5.6 | Este é o pântano um minuto antes. Tem sete cr
+ 4 yer   32.1 kayma +0.00 hız 1.07 süre   5.0 | Se achou seis, mandou bem. Mais tarde eu most
+ 5 yer   37.0 kayma +0.01 hız 1.07 süre  19.7 | Em 2004, um cientista chamado François Pujos 
+ 6 yer   55.7 kayma +0.01 hız 1.15 süre  27.1 | Pujos estuda preguiças que não existem mais. 
+ 7 yer   79.6 kayma +0.01 hız 1.00 süre  10.8 | A maioria dos furos era superficial. O maior 
+ 8 yer   90.6 kayma +0.00 hız 1.00 süre   5.7 | Então ele tinha uma perna mordida, e ninguém 
+ 9 yer   96.7 kayma +0.00 hız 1.03 süre  20.4 | E você, quanto tempo duraria ali? Ninguém sab
+10 yer  116.9 kayma +0.01 hız 1.06 süre  18.9 | Continuaram escavando aquela lama, ano após a
+11 yer  135.0 kayma +0.02 hız 1.06 süre  11.6 | Acharam que tinha sido um desses sete, porque
+12 yer  146.2 kayma +0.01 hız 1.09 süre   3.1 | Aqui está a imagem de novo, e agora eu vou te
+13 yer  149.2 kayma +0.01 hız 1.04 süre  32.9 | Estes três comiam moluscos de concha, e tinha
+14 yer  181.1 kayma +0.01 hız 1.02 süre   6.3 | São seis. O que falta se chama Purussaurus, e
+15 yer  187.6 kayma +0.02 hız 1.07 süre  19.2 | Imagine um jacaré com uma cabeça que parece g
+16 yer  205.8 kayma +0.01 hız 1.01 süre   4.2 | Aí eles empacaram, porque nada mais naquele p
+17 yer  210.2 kayma +0.00 hız 1.00 süre  10.6 | Voltaram às marcas. Mediram a distância entre
+18 yer  221.7 kayma +0.00 hız 1.03 süre   3.9 | Então era mesmo o animal certo, só que ele ai
+19 yer  225.7 kayma +0.01 hız 1.00 süre  18.1 | Volte para a beira da água, e desta vez você 
+20 yer  244.4 kayma +0.00 hız 1.15 süre   1.9 | Aqueles eram os olhos dele.
+21 yer  246.3 kayma +0.13 hız 1.06 süre  15.2 | Ele ainda não tinha terminado de crescer, e j
+22 yer  260.9 kayma +0.01 hız 1.07 süre  30.1 | A parte dos calombos eu inventei, claro. A pe
+23 yer  289.3 kayma +0.01 hız 1.00 süre   9.6 | Por alguns anos, essa foi a única perna conhe
+24 yer  300.3 kayma +0.00 hız 1.10 süre  23.5 | Uns oitocentos quilômetros ao norte, na Colôm
+25 yer  321.8 kayma +0.01 hız 1.15 süre   5.9 | Você pensaria que nada se meteria com um bich
+26 yer  327.2 kayma +0.25 hız 1.15 süre  16.3 | Os pesquisadores escanearam as marcas e compa
+27 yer  341.6 kayma +0.26 hız 1.15 süre   9.4 | Nenhuma das marcas tinha começado a cicatriza
+28 yer  350.1 kayma +0.07 hız 1.06 süre  12.7 | São duas pernas, a centenas de quilômetros um
+29 yer  362.4 kayma +0.01 hız 1.15 süre  18.1 | Mais ao sul, no Peru, alguém achou o casco de
+30 yer  378.4 kayma +0.36 hız 1.13 süre  24.7 | Ninguém consegue provar que animal foi. Mas n
+31 yer  400.4 kayma +0.01 hız 1.06 süre  16.7 | Eles ficaram tão pesados que isso pode ter mu
+32 yer  416.4 kayma +0.00 hız 1.14 süre  12.8 | Aí você olha a borda da quebra, e ela está ci
+33 yer  427.9 kayma +0.01 hız 1.08 süre   6.7 | Certo, de volta à imagem. É o mesmo pântano e
+34 yer  434.4 kayma +0.01 hız 1.03 süre  10.1 | Você está procurando alguma coisa do tamanho 
+35 yer  444.4 kayma +0.01 hız 1.00 süre   5.6 | Então pare de procurar na água, e olhe aquela
+36 yer  450.3 kayma +0.00 hız 1.15 süre   1.6 | Aquilo é o dorso dele.
+37 yer  451.9 kayma +0.26 hız 1.15 süre  19.4 | Eu não mexi nele. Ele está deitado ali desde 
+38 yer  469.1 kayma +1.44 hız 1.15 süre   5.8 | Quando um deles virava adulto, quase nada pod
+39 yer  474.4 kayma +1.75 hız 1.15 süre  36.0 | A melhor ideia que existe é que o pântano sum
+40 yer  506.0 kayma +0.13 hız 1.15 süre  23.9 | A perna é real, o casco que cicatrizou também
+41 yer  527.0 kayma +0.22 hız 1.12 süre  13.1 | Ah, e aquele pequeno da margem, o que era peq
+42 yer  539.0 kayma +0.01 hız 1.04 süre   8.2 | Esse é um dos pequenos, talvez com um metro e
+--- farklı duyulanlar
+"quarenta e seis" -> "46"
+"quinze" -> "15"
+"descobrirem" -> "descobrir em"
+"treze" -> "13"
+"pujos" -> "pugot"
+"esse" -> "este"
+"por que" -> "porque"
+"pujos" -> "pugot"
+"oitenta" -> "80"
+"a" -> ""
+"para" -> "pra"
+"de focinho" -> "difucinho"
+"quatro" -> "4"
+"cem" -> "100"
+"noz" -> "nos"
+"quarenta e seis" -> "46"
+"oitocentos quilometros" -> "800 km"
+"tres" -> "3"
+"quatro" -> "4"
+"purussaurus" -> "purussauros"
+"quatro" -> "4"
+"um" -> "1"
+"sessenta" -> "60"
+"purussaurus" -> "purussauros"
+"nove" -> "9"
+"dez" -> "10"
+"sete" -> "7"
+"a que" -> "aqui"
+"" -> "o"
+"ameacalo" -> "ameaca lo"
+"quarenta" -> "40"
