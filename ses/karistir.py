@@ -26,12 +26,13 @@ for c,d in zip(G['K'],G['K'][1:]+[(549.4,)]):
     x=ac(f'../flow/{c[1]}.mp4');L=ac.L;h=SERT.get(c[1],-32);a=int(c[2]*SR);x=x[a:a+int((d[0]-c[0])*SR)]*10**(min(12,h-L)/20)
     r=np.clip(np.minimum(np.arange(len(x)),len(x)-np.arange(len(x)))/(.12*SR),0,1).astype(np.float32)[:,None];E+=koy(x*r,c[0])
 E+=koy(ac('arsiv/kemik_2.mp3',-27),23.4)+koy(ac('muzik/su1.mp3',-29),490.6) # 3D saldırının su vuruşu
+E*=1+1.8*rampa(-4.2,.1,.5) # konuşma başlamadan önceki açılış suyu +9 dB: duyulur ama anlatımdan kısık
 # konuşurken müzik 5 dB, ortam 2 dB kısılır
 k=SR//20;r=np.sqrt((V[:N//k*k,0].reshape(-1,k)**2).mean(1));g=np.zeros_like(r);u=0.
 for i,q in enumerate(r):u+=(float(q>.012)-u)*(.35 if q>.012 else .05);g[i]=u
 g=np.interp(np.arange(N),np.arange(len(g))*k+k/2,g).astype(np.float32)[:,None]
 Y=V+M*10**(-5*g/20)+E*10**(-2*g/20);print('tepe',float(abs(Y).max()))
-f=lambda z:sp.run(['ffmpeg','-y','-v','error','-f','f32le','-ac','2','-ar',str(SR),'-i','-','-af','loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000','-b:a','256k',z],input=Y.astype(np.float32).tobytes(),check=True)
+f=lambda z:sp.run(['ffmpeg','-y','-v','error','-f','f32le','-ac','2','-ar',str(SR),'-i','-','-af','volume=1dB,alimiter=limit=0.82:level=disabled','-b:a','256k',z],input=Y.astype(np.float32).tobytes(),check=True)
 C=f'library_of_why_01_mix{"_"+D if D else ""}.mp3';f(C);ac(C)
 for a,b in((40,55),(110,120),(260,280),(395,420),(500,510)):
     s=slice(int((a+ON)*SR),int((b+ON)*SR));d=lambda z:round(float(20*np.log10(np.sqrt((z[s]**2).mean())+1e-9)),1);print(f'{a}-{b} sn: konuşma {d(V)}, müzik {d(M*10**(-5*g/20))}, ortam {d(E)} dB')

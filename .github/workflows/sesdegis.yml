@@ -1,0 +1,18 @@
+name: sesdegis
+# Bitmiş filmin görüntüsüne dokunmadan yalnız sesini yeniler
+on: {push: {branches: [main], paths: ['film/sesdegis.txt']}}
+permissions: {contents: write}
+jobs:
+  sesdegis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          set -eo pipefail
+          sudo apt-get install -yq ffmpeg >/dev/null; mkdir y; cd y; gh release download bolum-1 -p library_of_why_01_cut.mp4 -p kurgu_onizleme.mp4
+          M=../ses/library_of_why_01_mix.mp3; mkdir s
+          ffmpeg -y -v error -i library_of_why_01_cut.mp4 -i $M -filter_complex '[1:a]apad[a]' -map 0:v -map '[a]' -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart s/library_of_why_01_cut.mp4
+          ffmpeg -y -v error -i kurgu_onizleme.mp4 -i $M -filter_complex '[1:a]apad[a]' -map 0:v -map '[a]' -c:v copy -c:a aac -b:a 128k -shortest -movflags +faststart s/kurgu_onizleme.mp4
+          for i in s/*.mp4; do ffprobe -v error -show_entries format=duration,size -of csv=p=0 $i; done
+          gh release upload bolum-1 s/*.mp4 ../ses/library_of_why_01_mix_es.mp3 ../ses/library_of_why_01_mix_pt.mp3 --clobber
