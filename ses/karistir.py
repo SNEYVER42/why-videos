@@ -16,7 +16,7 @@ for ad,(l,ar) in O.items():
     x=ac(f'muzik/{ad}.mp3',l);E+=np.tile(x,(N//len(x)+1,1))[:N]*sum(rampa(a-.5,b+.5,1.) for a,b in ar)
 # Flow kliplerinin kendi sesi: çekim zamanı kurgu.py'nin K listesinden, görüntüyle aynı an
 q=open('../film/kurgu.py').read();G={};exec('import os\n'+q[q.index('A=lambda'):q.index('YAZI=')],G)
-SERT={'klip9':-19,'klip10':-20,'klip13':-22,'klip18':-26} # LUFS; öbür klipler -32, en çok 12 dB yükseltilir
+SERT={'klip9':-22,'klip10':-23,'klip13':-27,'klip18':-31} # LUFS; öbür klipler -32, en çok 12 dB yükseltilir
 ARSIV={q:('sualti_3.mp3',-36) for q in('genc','boy','ince','yassi','kurek','kacis','bosluk')}|{'kazi':('kazi_0.mp3',-33),'daglar':('gumbur_2.mp3',-33)}
 for c,d in zip(G['K'],G['K'][1:]+[(549.4,)]):
     q=c[1].split('_')[0]
