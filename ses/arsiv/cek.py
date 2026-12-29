@@ -16,3 +16,4 @@ for f in sorted(glob.glob('*.mp3')+glob.glob('*.wav')+glob.glob('*.ogg')+glob.gl
     x=np.frombuffer(sp.run(['ffmpeg','-v','error','-i',f,'-vn','-f','f32le','-ac','1','-ar','16000','-'],capture_output=True).stdout,np.float32)
     if len(x)<1600:print(f,'BOŞ');continue
     x=x/max(1e-4,abs(x).max());p=m(x)[0].numpy();o=p.mean(0);t=o.argsort()[::-1][:5];print(os.path.basename(f),round(len(x)/16000,1),'sn',', '.join(f'{K[j]} {o[j]:.2f}' for j in t),'| konuşma en çok %.2f, müzik en çok %.2f'%(p[:,K.index('Speech')].max(),p[:,K.index('Music')].max()))
+# klip20-26 etiketleme
