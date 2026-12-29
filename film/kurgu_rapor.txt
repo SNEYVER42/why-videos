@@ -1,19 +1,10 @@
-118 çekim, 553.0 sn; belirgin yavaşlayan: [('kemik_b', 84.0, 0.75), ('olcu_b', 221.6, 0.68), ('kalca', 403.8, 0.74), ('saldiri', 490.4, 0.79)]
-tekrar görünen: 41 sn
+119 çekim, 553.0 sn; belirgin yavaşlayan: [('kemik_b', 84.0, 0.75), ('olcu_b', 221.6, 0.68), ('kalca', 403.8, 0.74), ('saldiri', 490.4, 0.79)]
+tekrar görünen: 42 sn
 kullanılmayan: ['kurban', 'kuspusu', 'patlama', 'pusu', 'su']
-SAHNE YOK, aslı kondu batak_d
-EKSİK KARE dis_c 87 [0, 1, 3, 5, 6, 8, 10, 11]
-EKSİK KARE kemik_e 28 [4, 9, 14, 19, 24, 29, 34, 39]
-SAHNE YOK, aslı kondu kazi_c
-EKSİK KARE kucuk_b 29 [0, 5, 10, 15, 20, 25, 30, 35]
-EKSİK KARE dis_c 87 [0, 1, 3, 5, 6, 8, 10, 11]
--rw-r--r-- 1 runner runner     533080 Dec 28 21:22 cikti/kurgu_kareler.jpg
--rw-r--r-- 1 runner runner  130701624 Dec 28 21:22 cikti/kurgu_onizleme.mp4
--rw-r--r-- 1 runner runner 1100793581 Dec 28 21:18 cikti/library_of_why_01_cut.mp4
-format|duration=552.999674|size=1100793581
+-rw-r--r-- 1 runner runner     530196 Dec 29 01:05 cikti/kurgu_kareler.jpg
+-rw-r--r-- 1 runner runner  129437490 Dec 29 01:05 cikti/kurgu_onizleme.mp4
+-rw-r--r-- 1 runner runner 1108236021 Dec 29 00:59 cikti/library_of_why_01_cut.mp4
+format|duration=552.999674|size=1108236021
 DENETİM kare 13272
 freeze_start: 307.625
 freeze_duration: 1.083333
-freeze_start: 514
-freeze_duration: 1.333333
-black_start:514 black_end:515.416667 black_duration:1.416667
