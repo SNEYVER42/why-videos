@@ -1,0 +1,31 @@
+In 2004 François Pujos found a sloth's leg bone near Iquitos, Peru. It is 13 million years old and has 46 tooth marks in it. Years later he and Rodolfo Salas-Gismondi matched the marks to Purussaurus, a giant caiman. The problem was that the marks were far too small for it.
+
+There are seven crocs in the swamp picture. Count them before you scroll down.
+
+0:00 Forty-six tooth marks
+0:28 Count the crocs
+0:59 A leg from the Amazon
+1:40 Standing in that swamp
+2:29 Ruling them out
+3:18 The marks were too small
+3:49 Now you're the sloth
+4:24 Was it already dead?
+4:57 A second leg
+5:59 The turtle that got away
+7:11 Back to the picture
+7:56 Where the big ones went
+8:29 What's real and what I made up
+
+STUDIES
+The sloth leg and the turtle shell (Pujos and Salas-Gismondi, Biology Letters, 2020): https://doi.org/10.1098/rsbl.2020.0239
+The terror bird leg (Link and others, Biology Letters, 2025), news story: https://www.livescience.com/animals/extinct-species/bite-marks-reveal-giant-terror-birds-were-potentially-prey-for-another-apex-predator-humongous-caiman
+Size, bite force and food per day (Aureliano and others, PLOS ONE, 2015): https://pmc.ncbi.nlm.nih.gov/articles/PMC4331287
+The third hip bone (Scheyer and others, eLife, 2019): https://elifesciences.org/articles/49972
+Seven crocs in one swamp (Salas-Gismondi and others, Proceedings B, 2015): https://pmc.ncbi.nlm.nih.gov/articles/PMC4375856
+
+HOW IT WAS MADE
+The scenes are 3D models and AI-generated images and clips. The narrator is an AI voice. The attack and the swamp picture are reconstructions, not real footage.
+
+3D MODELS AND MAPS
+Black caiman scan: Darwin Museum, CC0. Eremotherium skeleton: Smithsonian, CC0. Painted turtle: DigitalLife3D, CC BY 4.0, changed. Elephant: onderonvermez, CC BY 4.0, changed. Turtle shell: tyjajack, CC BY 4.0, changed. Alligator skull: RISDNaturelab, CC BY 4.0, changed. Terror bird: nebulousflynn, after the model at NHM Wien, CC BY 4.0, changed. All on sketchfab.com, found through Objaverse (ODC-By). Plants and sky: Poly Haven, CC0. Maps: NASA Blue Marble, Terrain Tiles, Natural Earth.
+License: https://creativecommons.org/licenses/by/4.0/
