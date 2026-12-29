@@ -19,8 +19,9 @@ for k,s in enumerate(S):  # seste karşılığı olmayan kelime öncekinin sonun
 def bol(c):
     w=[W[j][0] for j in c];L=len(' '.join(w))
     if L<=72: return [c]
-    def puan(i): return abs(len(' '.join(w[:i]))-L/2)-(14 if w[i-1][-1]==',' else 7 if w[i] in('and','but','that','because','so','when','which','if','y','e','pero','mas','que','porque','así','então','cuando','quando','si','se') else 0)
+    def puan(i): return abs(len(' '.join(w[:i]))-L/2)-(14 if w[i-1][-1]==',' else 7 if w[i] in('and','but','that','because','so','when','which','if','y','e','pero','mas','que','porque','así','então','cuando','quando','si','se') else 0)+(12 if w[i-1].lower() in KISA else 0)
     i=min(range(1,len(w)),key=puan); return bol(c[:i])+bol(c[i:])
+KISA=set('a an the of to in on at by for from with that and but or un una el la los las de del al en con por para su lo que y o u um uma os as do da dos das no na nos nas em com ao à e daquele daquela aquele aquela'.split())
 C=[];c=[]
 for k,(w,son) in enumerate(W):
     c.append(k)
