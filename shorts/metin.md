@@ -1,5 +1,5 @@
 # Short 1 (29 Aralık 2026)
-Başlık: You'd Never Notice Its Eyes
+Başlık: 46 Tooth Marks on a 13-Million-Year-Old Bone
 Açıklama:
 A sloth's leg from Peru, 13 million years old, with 46 tooth marks in it. Whatever bit it wasn't even full grown. The full story is on the channel.
 
