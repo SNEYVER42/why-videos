@@ -7,7 +7,7 @@ BAS=[0]
 for a,b in P:BAS.append(BAS[-1]+b-a)
 SURE=round(BAS[-1]*24)/24
 # çıktı bitişi, film başı, x baş, x son, yakınlık baş, son, y merkezi, hız
-C=[(1.36,23.17,.80,.64,1,1,.5,.9),(3.30,4.9,.49,.49,1,1.08,.45,1),(6.30,10.9,.42,.39,1,1,.5,1),(9.31,480.1,.5,.5,1,1,.5,.88),
+C=[(1.36,23.17,.80,.64,1,1,.5,.9),(3.30,4.9,.49,.49,1,1.08,.45,1),(6.30,10.9,.42,.39,1,1,.5,1),(9.31,480.1,.5,.5,1,1,.5,.45),
    (11.84,229.34,.44,.44,1,1,.5,1),(15.41,15.0,.41,.42,1,1,.5,.88),(18.45,240.2,.83,.83,1,1.1,.5,1),
    (21.35,233.42,.62,.53,1,1.06,.42,.78),(23.47,245.02,.44,.44,1,1,.5,1),(25.01,13.35,.40,.40,1,1.04,.5,1),
    (26.31,246.62,.44,.44,1.05,1.1,.5,.75),(28.07,247.8,.5,.5,1,1.18,.6,1),(SURE,249.71,.60,.60,1,1,.5,1)]
@@ -28,7 +28,7 @@ for i,(b,e) in enumerate(P):
             if g[-1] and (len(g[-1])==3 or g[-1][-1][0][-1] in ',.' or sum(len(y[0]) for y in g[-1])>14):g.append([])
             g[-1].append(q)
         for n,q in enumerate(g):
-            s=q[0][1] if n else max(a,b);f=g[n+1][0][1] if n+1<len(g) else min(z,e)
+            s=q[0][1] if n else max(a,b);f=g[n+1][0][1] if n+1<len(g) else min(z,e,w[-1][2]+.12)
             S.append((s-b+BAS[i],f-b+BAS[i],' '.join(r'{\c&H1FD2FF&}'+y+r'{\c&HFFFFFF&}' if re.sub(r'[^\w-]','',y).lower() in SARI else y for y,_ in q)))
 assert all(S[i][0]<S[i][1]<=S[i+1][0]+.02 for i in range(len(S)-1)),S
 open('/tmp/k/s.ass','w').write('[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: A,Montserrat ExtraBold,96,&H00FFFFFF,&H00000000,&H80000000,0,1,7,2,8,80,80,400\n[Events]\nFormat: Layer,Start,End,Style,Text\n'+''.join(f'Dialogue: 0,{ts(a)},{ts(b)},A,{t}\n' for a,b,t in S))
@@ -57,7 +57,7 @@ sp.run(['ffmpeg','-y','-v','error','-f','f32le','-ac','2','-ar',str(SR),'-i','-'
 f=[];o=0
 for n,(e,a,x0,x1,z0,z1,yc,h) in enumerate(C):
     k=round(e*24)-round(o*24);o=e
-    f.append(f"[{n}:v]setpts=(PTS-STARTPTS)/{h},fps=24,tpad=stop=24:stop_mode=clone,trim=end_frame={k},setpts=PTS-STARTPTS,scale=w='2*trunc(iw*1.3334*({z0}+({z1-z0:.4f})*n/{k})/2)':h=-2:eval=frame:flags=bicubic,crop=1080:1920:x='max(0\\,min(iw-1080\\,({x0}+({x1-x0:.4f})*n/{k})*iw-540))':y='max(0\\,min(ih-1920\\,{yc}*ih-960))',{'eq=saturation=.55:brightness=-.05:contrast=.95,' if a==233.42 else ''}setsar=1[v{n}]")
+    f.append(f"[{n}:v]setpts=(PTS-STARTPTS)/{h},{'minterpolate=' if h<.6 else ''}fps=24,tpad=stop=24:stop_mode=clone,trim=end_frame={k},setpts=PTS-STARTPTS,scale=w='2*trunc(iw*1.3334*({z0}+({z1-z0:.4f})*n/{k})/2)':h=-2:eval=frame:flags=bicubic,crop=1080:1920:x='max(0\\,min(iw-1080\\,({x0}+({x1-x0:.4f})*n/{k})*iw-540))':y='max(0\\,min(ih-1920\\,{yc}*ih-960))',{'eq=saturation=.5:brightness=-.09:contrast=.85,gblur=5,' if a==233.42 else ''}setsar=1[v{n}]")
 f.append(''.join(f'[v{n}]' for n in range(len(C)))+f'concat=n={len(C)}:v=1:a=0,unsharp=5:5:0.4,ass=/tmp/k/s.ass[v]')
 I=[];o=0
 for c in C:I+=['-ss',str(c[1]),'-t',str((c[0]-o)*c[7]+.1),'-i',F];o=c[0]
