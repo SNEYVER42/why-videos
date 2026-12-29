@@ -18,7 +18,6 @@ arsiv/kazi_0.mp3 18.5 sn -30.5 LUFS
 ../flow/klip21.mp4 8.0 sn -28.5 LUFS
 ../flow/klip22.mp4 6.0 sn -29.8 LUFS
 ../flow/klip23.mp4 10.0 sn -36.3 LUFS
-../flow/klip24.mp4 6.0 sn -31.2 LUFS
 arsiv/sualti_3.mp3 45.0 sn -30.9 LUFS
 ../flow/klip12.mp4 8.0 sn -30.5 LUFS
 ../flow/klip11.mp4 10.0 sn -39.9 LUFS
@@ -33,11 +32,10 @@ arsiv/sualti_3.mp3 45.0 sn -30.9 LUFS
 ../flow/klip15.mp4 8.0 sn -36.7 LUFS
 ../flow/klip18.mp4 8.0 sn -20.1 LUFS
 ../flow/klip15.mp4 8.0 sn -36.7 LUFS
-../flow/klip28.mp4 4.0 sn -22.7 LUFS
 ../flow/klip13.mp4 8.0 sn -23.6 LUFS
 ../flow/klip29.mp4 8.0 sn -32.4 LUFS
 ../flow/klip30.mp4 8.0 sn -29.2 LUFS
-../flow/klip30.mp4 8.0 sn -29.2 LUFS
+../flow/klip29.mp4 8.0 sn -32.4 LUFS
 ../flow/klip14.mp4 8.0 sn -42.0 LUFS
 ../flow/klip10.mp4 8.0 sn -14.2 LUFS
 ../flow/klip17.mp4 8.0 sn -33.7 LUFS
@@ -52,8 +50,8 @@ arsiv/sualti_3.mp3 45.0 sn -30.9 LUFS
 arsiv/kemik_2.mp3 0.8 sn -13.8 LUFS
 tepe 1.1894861459732056
 library_of_why_01_mix.mp3 553.0 sn -15.3 LUFS
-40-55 sn: konuşma -20.2, müzik -39.8, ortam -44.4 dB
-110-120 sn: konuşma -19.9, müzik -36.5, ortam -38.1 dB
+40-55 sn: konuşma -20.2, müzik -39.8, ortam -44.3 dB
+110-120 sn: konuşma -19.9, müzik -36.5, ortam -38.2 dB
 260-280 sn: konuşma -20.1, müzik -38.4, ortam -45.6 dB
 395-420 sn: konuşma -19.6, müzik -35.5, ortam -45.5 dB
-500-510 sn: konuşma -18.5, müzik -41.1, ortam -33.7 dB
+500-510 sn: konuşma -18.5, müzik -41.1, ortam -33.3 dB
