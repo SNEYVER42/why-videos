@@ -7,7 +7,7 @@ ORTA=(.5,.5);CAMUR=(.48,.50)
 # başlangıç sn, görüntü, görüntünün kaçıncı saniyesinden, yakınlaştırma, yakınlaştırma merkezi
 A=lambda t,k,b,ad,b2,*e:(t,k,b) if os.path.exists(f'../flow/{k}.mp4') else (t,ad,b2,*e) # Flow klibi gelince o, yoksa 3D sahne
 K=[(-3.6, 'klip7', 0),(-0.2, 'kemik', .4),(3.6, 'kemik_b', 0),A(7.2, 'klip8', 0, 'kurban', 0),*([(14.6, 'batak_c', 0),(17.6, 'klip9', 0),(21.7, 'klip10', 4)] if os.path.exists('../flow/klip9.mp4') else [(13.5, 'batak_c', 0),(16.7, 'kurban_b', 0),(19.0, 'patlama', 0)]),(24.8, 'sayim', 0),(37.0, 'klip2', 0),(43.2, 'supheli', 0),
-(48.2, 'dis_b', 0),A(51.6, 'klip17', 0, 'boy', 3.9),(55.5, 'harita1', 0),(63.9, 's03', 0),(66.4, 'klip1', 0),(69.0, 'kazi', 1),(73.3, 'kurban_d', 0),(76.2, 'kurban_c', 3),(79.2, 'kemik_c', 0),(84.0, 'kemik_b', 3.6),(87.2, 'izdis_b', 0),
+(48.2, 'dis_b', 0),A(51.6, 'klip17', 0, 'boy', 3.9),(55.5, 'harita1', 0),(63.9, 's03', 0),(66.4, 'klip1', 0),(69.0, 'kazi', 1),(73.3, 's11', 0, 1.35, (.56, .6)),(76.2, 's12', 0, 1.06, (.52, .6)),(79.2, 'kemik_c', 0),(84.0, 'kemik_b', 3.6),(87.2, 'izdis_b', 0),
 (90.4, 'kesit', 3.8),(96.5, 'batak', 0),(103.0, 'kiyi', 0),(110.2, 'batak_b', 0),(116.4, 'kazi_b', 0),(122.0, 'yedi', 0),(130.5, 'yedi_b', 0),(135.0, 'izdis', 1),(139.0, 'dis', 0),
 (143.0, 'supheli_b', 0),(146.1, 'sayim', 2, 1.3, (0.42, 0.42)),(152.6, 'kurek', 0),(158.2, 'batak_d', 0),(164.0, 'ince', 0),(167.6, 'yassi', 0),(172.6, 'yassi_b', 0),(177.2, 'kucuk', 0),(182.0, 'sayim', 4, 1.55, (0.66, 0.46)),
 (187.3, 'cene', 0),(190.8, 'genc', 2),(194.3, 'klip3', 0),(202.5, 'dis', 2.7),(205.7, 'cene_b', 0),(210.1, 's07', 0),(215.0, 'olcu', 0),(221.6, 'olcu_b', 4.5),(223.8, 'genc', 5.8),A(225.5, 'klip12', 0, 'kurban_b', 0),
@@ -18,7 +18,7 @@ A(344.2, 'klip18', 0, 'kuspusu', 0),(349.8, 'col_b', 0),(352.6, 'kusbacak_b', 2.
 (385.4, 'boy', 0),(392.5, 'cene', 2),(395.9, 'fil1', 0),(398.7, 'fil2', 0),(402.0, 'kiyi', 7.2),(403.8, 'kalca', 0),(411.9, 'kalca_b', 0),(416.2, 'iyilesme', 0),(422.0, 'kacis', 0),
 A(424.5, 'klip14', 0, 'kacis_b', 2),(427.6, 'sayim', 0),(434.2, 'yedi_c', 0),(438.2, 'supheli', 5),(441.2, 's05', 0, 1.7, (.55, .55)),(444.2, 'sayim', 6.8, 1.25, (0.48, 0.5)),(447.4, 'yedinci', 0),(456.0, 'kiyi_b', 0),A(460.9, 'klip10', 3.7, 'pusu', 0),
 (465.2, 'yedinci', 5.5, 1.1, (0.48, 0.5)),A(467.5, 'klip17', 3.4, 'saldiri_c', 0),A(472.5, 'klip16', 0, 'kuru', 0),(476.5, 'daglar', 0),(484.4, 'klip6', 4.7),(487.9, 'kuru', 4),(490.4, 'saldiri', 2.4),(494.3, 'buluntu_b', 0),
-(497.6, 'col_c', 0),(503.0, 'kucuk_b', 0),(505.4, 'buluntu_c', 0),(510.4, 'patlama_b', 1.45),(515.2, 'dis_c', 0),(518.2, 'kurban_c', 0),(521.3, 'olcu_b', 0),A(526.6, 'klip19', 0, 'kucuk_b', 2.4),
+(497.6, 'col_c', 0),(503.0, 'kucuk_b', 0),(505.4, 'buluntu_c', 0),(510.4, 's02', 0, 1.7, (.42, .6)),(515.2, 'dis_c', 0),(518.2, 's15', 0, 1.25, (.5, .6)),(521.3, 'olcu_b', 0),A(526.6, 'klip19', 0, 'kucuk_b', 2.4),
 (531.8, 'gece', 0),(541.6, 'son', 1.2)]
 YAZI=[('NEAR IQUITOS, PERU',61.7,63.8),('13 MILLION YEARS DOWN',94.0,96.4),('7 KINDS OF CROCS. 1 SWAMP.',127.0,130.3),('ABOUT 13 FEET',219.4,221.5),('500 MILES NORTH: COLOMBIA',303.0,305.4),('ABOUT 2 FEET',372.4,374.9),('OVER 30 FEET',389.2,392.4),('7 TONS OF BITE FORCE',396.6,398.6),('3 INSTEAD OF 2',410.2,412.8)]
 oku=lambda d,ad:eval(re.search(rf'^(?:.*;)?{ad}=(dict\(.*?\n?.*?\))(?: #|;|\n)',open(d).read(),re.M|re.S).group(1))
