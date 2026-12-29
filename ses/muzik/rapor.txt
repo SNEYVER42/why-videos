@@ -14,7 +14,7 @@ muzik/gece.mp3 20.0 sn -47.4 LUFS
 arsiv/kazi_0.mp3 18.5 sn -30.5 LUFS
 ../flow/klip20.mp4 8.0 sn -33.9 LUFS
 ../flow/klip1.mp4 8.0 sn -34.8 LUFS
-arsiv/sualti_3.mp3 45.0 sn -30.9 LUFS
+../flow/klip27.mp4 6.0 sn -29.0 LUFS
 ../flow/klip21.mp4 8.0 sn -28.5 LUFS
 ../flow/klip22.mp4 6.0 sn -29.8 LUFS
 ../flow/klip23.mp4 10.0 sn -36.3 LUFS
@@ -29,20 +29,23 @@ arsiv/sualti_3.mp3 45.0 sn -30.9 LUFS
 ../flow/klip4.mp4 8.0 sn -39.0 LUFS
 ../flow/klip25.mp4 10.0 sn -18.0 LUFS
 ../flow/klip5.mp4 8.0 sn -42.9 LUFS
+../flow/klip24.mp4 6.0 sn -31.2 LUFS
 arsiv/sualti_3.mp3 45.0 sn -30.9 LUFS
 ../flow/klip18.mp4 8.0 sn -20.1 LUFS
 ../flow/klip15.mp4 8.0 sn -36.7 LUFS
-arsiv/sualti_3.mp3 45.0 sn -30.9 LUFS
+../flow/klip28.mp4 4.0 sn -22.7 LUFS
 ../flow/klip13.mp4 8.0 sn -23.6 LUFS
-arsiv/sualti_3.mp3 45.0 sn -30.9 LUFS
-arsiv/sualti_3.mp3 45.0 sn -30.9 LUFS
+../flow/klip29.mp4 8.0 sn -32.4 LUFS
+../flow/klip30.mp4 8.0 sn -29.2 LUFS
+../flow/klip30.mp4 8.0 sn -29.2 LUFS
 ../flow/klip14.mp4 8.0 sn -42.0 LUFS
 ../flow/klip10.mp4 8.0 sn -14.2 LUFS
 ../flow/klip17.mp4 8.0 sn -33.7 LUFS
 ../flow/klip16.mp4 10.0 sn -30.6 LUFS
-arsiv/gumbur_2.mp3 12.3 sn -38.5 LUFS
+../flow/klip31.mp4 8.0 sn -22.1 LUFS
 ../flow/klip6.mp4 10.0 sn -40.4 LUFS
 ../flow/klip26.mp4 8.0 sn -27.2 LUFS
+../flow/klip32.mp4 6.0 sn -45.9 LUFS
 ../flow/klip19.mp4 8.0 sn -31.2 LUFS
 arsiv/kemik_2.mp3 0.8 sn -13.8 LUFS
 muzik/su1.mp3 5.0 sn -19.1 LUFS
@@ -51,5 +54,5 @@ library_of_why_01_mix.mp3 553.0 sn -15.4 LUFS
 40-55 sn: konuşma -20.2, müzik -39.8, ortam -42.4 dB
 110-120 sn: konuşma -19.9, müzik -36.5, ortam -36.2 dB
 260-280 sn: konuşma -20.1, müzik -38.4, ortam -43.7 dB
-395-420 sn: konuşma -19.6, müzik -35.5, ortam -180.0 dB
+395-420 sn: konuşma -19.6, müzik -35.5, ortam -43.7 dB
 500-510 sn: konuşma -18.5, müzik -41.1, ortam -31.8 dB
