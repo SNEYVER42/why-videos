@@ -8,7 +8,7 @@ def ac(p,hedef=None): # hedef: LUFS
 def koy(x,s):
     y=np.zeros((N,2),np.float32);a=int((s+ON)*SR);n=min(len(x),N-a);y[a:a+n]=x[:n];return y
 def rampa(a,b,f):return np.clip(np.minimum((t-a)/f,(b-t)/f),0,1).astype(np.float32)[:,None]
-V=koy(ac('library_of_why_01_voice.mp3',-16),0)
+D=os.environ.get('DIL','');V=koy(ac(f'dil/{D}_voice.mp3' if D else 'library_of_why_01_voice.mp3',-16),0)
 M=koy(ac('muzik/m1.mp3',-32),-1.4)*rampa(-1.5,197,4)+koy(ac('muzik/m2.mp3',-32),193.5)*rampa(193.5,352,4)+koy(ac('muzik/m3.mp3',-32),346)*rampa(346,551,4)
 O={'bataklik':(-37,[(7.2,37),(96.5,122),(146.1,187.3),(225.5,250),(427.6,438),(444.2,467.5),(518.2,531.8)]),'col':(-37,[(63.9,73.3),(305.5,313),(472.5,476.5),(494.3,497.6)]),'gece':(-33,[(-4.5,-.4),(531.8,546)])}
 E=np.zeros((N,2),np.float32)
@@ -32,6 +32,6 @@ for i,q in enumerate(r):u+=(float(q>.012)-u)*(.35 if q>.012 else .05);g[i]=u
 g=np.interp(np.arange(N),np.arange(len(g))*k+k/2,g).astype(np.float32)[:,None]
 Y=V+M*10**(-5*g/20)+E*10**(-2*g/20);print('tepe',float(abs(Y).max()))
 f=lambda z:sp.run(['ffmpeg','-y','-v','error','-f','f32le','-ac','2','-ar',str(SR),'-i','-','-af','loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000','-b:a','256k',z],input=Y.astype(np.float32).tobytes(),check=True)
-f('library_of_why_01_mix.mp3');ac('library_of_why_01_mix.mp3')
+C=f'library_of_why_01_mix{"_"+D if D else ""}.mp3';f(C);ac(C)
 for a,b in((40,55),(110,120),(260,280),(395,420),(500,510)):
     s=slice(int((a+ON)*SR),int((b+ON)*SR));d=lambda z:round(float(20*np.log10(np.sqrt((z[s]**2).mean())+1e-9)),1);print(f'{a}-{b} sn: konuşma {d(V)}, müzik {d(M*10**(-5*g/20))}, ortam {d(E)} dB')
