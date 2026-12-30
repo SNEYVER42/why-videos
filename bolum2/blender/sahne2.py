@@ -142,7 +142,7 @@ def b21(): # 140 milyon yıllık çizgi
 @sahne
 def b22(): # kol ile kuyruk aynı şey
     T=SURE['b22'];s=stego(stegomt(),mas=lambda v:v[:,0]<-.75);s.matrix_world=M((.85,0,-1.22));t=ten();k=2.5;grup(M((-.35,0,-.42),(0,0,PI),k),grup(M((0,0,0),(PI/2,0,0)),*kol_el(t,t)));bej((-1,0,0),2.6,.42,(.17,.20,.24));zemin(-1.5,(.05,.06,.07))
-    t1,t2,t3=an('b22','arm',2),an('b22','fingers',2),an('b22','spikes');yz('ARM',(.62,-.1,-.42),t1,boy=50,kay=(60,130));yz('TAIL',(-.55,-.1,.75),t1+.35,boy=50,kay=(60,-130),renk=TUR);yz('FINGERS',(-.75,-.1,-.42),t2,boy=50,kay=(-40,120));yz('SPIKES',(-2.35,-.4,1.0),t3,boy=50,kay=(-30,-130),renk=TUR)
+    t1,t2,t3=an('b22','arm',2),an('b22','fingers',2),an('b22','spikes');yz('ARM',(.62,-.1,-.42),t1,boy=50,kay=(60,130));yz('TAIL',(-.55,-.1,.75),t1+.35,boy=50,kay=(60,-130),renk=TUR);yz('FINGERS',(-.75,-.1,-.42),t2,boy=50,kay=(-40,120));yz('SPIKES',(-2.35,-.4,1.0),t3,boy=50,kay=(-30,130),renk=TUR)
     kam([(-1.9,-6.6,.7),(-.8,-5.9,.35)],[(-.75,0,.12),(-.75,0,.10)],42,8.,T)
 def masali(poz,z=.17): # masa ve altındaki kol; poz(t): bilek açısı
     a=ahsap();kutu((.12,0,z),(.42,.36,.018),a,.006);[kutu((x,y,z-.42),(.022,.022,.40),a,.004) for x in(-.27,.51) for y in(-.32,.32)]
