@@ -48,6 +48,7 @@ def kaynak(a,n):
             yield cv2.warpAffine(im,np.float32([[s,0,W/2-s*cx],[0,s,H/2-s*cy]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
         return
     p=f'flow/{a}.mp4' if a[0]=='f' else f'blender/cikti/{a}.mp4';v=''
+    if not os.path.exists(p):yield from (np.zeros((H,W,3),np.uint8) for _ in range(n));return
     if a[0]=='f':
         L=float(sp.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=duration','-of','csv=p=0',p],capture_output=True,text=True).stdout);bas,L=AR.get(a,(0,L));hiz=min(1.,L/(n/FPS));assert hiz>.55,(a,hiz);v=f'trim=start={bas}:duration={L},setpts=(PTS-STARTPTS)/{hiz:.5f},'+('minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,' if hiz<.97 else 'fps=24,')
         z,mx,my=KIRP.get(a,(1,.5,.5));v+=f'crop=iw/{z}:ih/{z}:(iw-ow)*{mx}:(ih-oh)*{my},' if z>1 else ''
@@ -71,7 +72,7 @@ def cek(i):
 P=plan();YA=None
 if __name__=='__main__':
     import cv2;assert P[0][1]==0 and all(x[2]==y[1] for x,y in zip(P,P[1:]));assert set(G)=={a for a in AD if a[0]=='g'};assert all(c[-1][0]<Z[a][1]-1 for a,c in G.items());YA=yazi();os.makedirs('cikti',exist_ok=True);S=[i for i,p in enumerate(P) if len(sys.argv)<2 or p[0] in sys.argv[1:]]
-    yok=[a for a in AD if not os.path.exists({'g':f'gorsel/{a}.jpg','f':f'flow/{a}.mp4'}.get(a[0],f'blender/cikti/{a}.mp4')) and (len(sys.argv)<2 or a in sys.argv)];assert not yok,('EKSİK',yok)
+    yok=[a for a in AD if not os.path.exists({'g':f'gorsel/{a}.jpg','f':f'flow/{a}.mp4'}.get(a[0],f'blender/cikti/{a}.mp4')) and (len(sys.argv)<2 or a in sys.argv)];print('EKSİK SAHNE (siyah kondu)',yok) if yok else None
     with ProcessPoolExecutor(os.cpu_count()) as X:K=list(X.map(cek,S))
     for k in range(0,len(K),20):
         q=K[k:k+20];q+=[np.zeros_like(K[0])]*(len(q)%2);cv2.imwrite(f'cikti/tablo_{k//20}.jpg',np.concatenate([np.concatenate(q[j:j+2],1) for j in range(0,len(q),2)]),[1,85])
