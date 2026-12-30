@@ -1,0 +1,43 @@
+name: blender2
+on: {push: {branches: [main], paths: ['bolum2/blender/is.json']}}
+permissions: {contents: write}
+defaults: {run: {working-directory: bolum2/blender}}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.p.outputs.m }}", p: "${{ steps.p.outputs.p }}", mod: "${{ steps.p.outputs.mod }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - {id: p, run: python3 plan.py >> $GITHUB_OUTPUT}
+  ciz:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: {fail-fast: false, max-parallel: "${{ fromJson(needs.plan.outputs.p) }}", matrix: {i: "${{ fromJson(needs.plan.outputs.m) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: bash ../../film/kur.sh && (which ffmpeg || sudo apt-get install -y -qq ffmpeg >/dev/null)
+      - {id: bir, continue-on-error: true, run: 'bash calis.sh "${{ matrix.i }}"'}
+      - {if: steps.bir.outcome == 'failure', run: 'bash calis.sh "${{ matrix.i }}"'}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "f-${{ strategy.job-index }}", path: bolum2/blender/gonder, retention-days: 7, compression-level: 0}
+  topla:
+    needs: [plan, ciz]
+    if: always()
+    runs-on: ubuntu-latest
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: bolum2/blender/gelen}
+      - run: pip install -q pillow; which ffmpeg || (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null); python3 topla.py ${{ needs.plan.outputs.mod }} gelen | tee rapor.txt
+      - if: needs.plan.outputs.mod == 'deneme'
+        run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com; git add deneme; git commit -qm "blender2 deneme tablosu [skip ci]"; for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 5; done
+      - if: needs.plan.outputs.mod == 'tam'
+        run: |
+          gh release view bolum-2-blender >/dev/null 2>&1 || gh release create bolum-2-blender -t "Bölüm 2 Blender sahneleri" -n "2. bölümün 3D sahneleri (sessiz, 1920x1080, 24 kare)"
+          gh release upload bolum-2-blender cikti/*.mp4 --clobber

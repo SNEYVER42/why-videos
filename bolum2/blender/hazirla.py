@@ -64,6 +64,7 @@ def kemik(b,f,pub):
     R=np.hypot(X[...,0]-cx,X[...,1]-cy);u=np.clip((X[...,2]-alt)/(ust-alt),-.3,1.3);yr=.030-.0165*u;kes=np.clip((yr+.0012*gur(3)-R)/v+.5,0,1);S=np.minimum(S,1-kes)       # altta geniş, üstte dar
     bos=np.array([cx+.052,cy+.012,ust-.012]);d=np.linalg.norm((X-bos)*[1,1.15,1.1],axis=-1);kes=np.clip((.034+.0045*gur(5)-d)/v+.5,0,1);S=np.minimum(S,1-kes)               # iltihap boşluğu
     from skimage.measure import marching_cubes
+    K=S.copy();K[:,:int((cy-lo[1])/v)]=0;kv,kf,_,_=marching_cubes(K,.5,spacing=(v,)*3);kv+=lo;q=bagli(kf,len(kv));kf=kf[q[kf[:,0]]==np.bincount(q).argmax()];kaydet('kesit',kv,kf[:,::-1]) # delikten geçen düzlemde kesilmiş yarı
     vv,ff,_,_=marching_cubes(S,.5,spacing=(v,)*3);vv+=lo;l=bagli(ff,len(vv));ff=ff[l[ff[:,0]]==np.bincount(l).argmax()]
     kaydet('kemik',vv,ff[:,::-1]);np.savez('veri/olcu.npz',delik=[cx,cy,alt,ust],bos=bos)
 def basit(ad,p,don=cevir):

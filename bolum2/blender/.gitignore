@@ -1,2 +1,7 @@
 bl/
 __pycache__/
+*.png.ok
+gonder/
+gelen/
+cikti/
+l.txt

@@ -1,4 +1,4 @@
-# 2. bölümün Blender sahneleri. Kullanım (bolum2/blender içinde): python3 sahne.py <ad> <saniye,saniye | ilk/adım> <ölçek%> <örnek>
+# 2. bölüm: temel yardımcılar ve ilk dört sahne (b02, b07, b16, b17). Çalıştırma: ciz.py
 import sys,os,json,math,numpy as np
 sys.path.insert(0,'../../film')
 import bpy
@@ -58,11 +58,3 @@ def b17(): # kuyruk ucu, kamera dört dikenin çevresinde döner
     n=N('stego');g=n.gur(3.,8.);m=fosil('stego',(.30,.20,.12),(.10,.062,.038),(.48,.36,.25),5.);o=ver('stego',m);v=np.load('veri/stego.npz')['v'];u=v[v[:,0]<-2.8].mean(0);T=SURE['b17'];zemin(-.01);karanlik(u,1.3,700,600)
     def f(t):a=-2.5+1.0*float(ss(-.5,T+.5,t));return u+np.array([math.cos(a)*1.75,math.sin(a)*1.75,.75-.25*t/T]),u+[.1,0,.02],38,4.
     kamera(f)
-@sahne
-def b05(): # iki araba üstünde aynı boyda iskelet
-    pass
-if __name__=='__main__':
-    ad,kr,ol,orn=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);kur(ol,orn);F[ad]();os.makedirs(f'bl/{ad}',exist_ok=True);n=round(SURE[ad]*FPS)
-    L=range(int(kr.split('/')[0]),n,int(kr.split('/')[1])) if '/' in kr else [min(n-1,int(float(x)*FPS)) for x in kr.split(',')]
-    for i in L:
-        ciz(i,f'bl/{ad}')
