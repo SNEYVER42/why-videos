@@ -64,7 +64,7 @@
 | b24 | 3:18 | 2.1 | Blender | Bilek döner, parmaklar yukarı; yanda kuyruk ucu aynı dönüşü dener | so you've got… |
 | f08 | 3:20 | 2.7 | Flow | Stegosaurus arkadan, kuyruğunu kaldırıp yavaşça kıvırır | A Stegosaurus would… |
 | b25 | 3:23 | 5.7 | Blender | Uca doğru sertleşen başka bir dinozor kuyruğu, sırık gibi savrulur | Most dinosaurs… |
-| g10 | 3:28 | 2.7 | Gemini | Müze salonu akşam, iskeletlerin arasında arkadan görünen sakallı, şapkalı bir adam | Bakker works at… |
+| g10 | 3:28 | 2.7 | Gemini | Kapanış saatinde boş müze salonu, iskeletlerin uzun gölgeleri | Bakker works at… |
 | b26 | 3:31 | 5.7 | Blender | Kuyruk omurları tek tek ayrılır, eklemler uca kadar oynar | When he looked… |
 | f09 | 3:37 | 2.4 | Flow | Maymun kuyruğu dala dolanır, yakın plan | and they reminded… |
 | b27 | 3:39 | 4.8 | Blender | Saydam deri altında kuyruk dibinin kasları gerilir | There were huge… |
@@ -175,7 +175,7 @@
 | b59 | 9:22 | 5.1 | Blender | Müze etiketi: numara ve koleksiyon satırları boş | The summary doesn't… |
 | b60 | 9:27 | 5.4 | Blender | Sonsuz depo koridoru, bütün çekmeceler etiketsiz | So if another… |
 | g24 | 9:33 | 7.5 | Gemini | Işıklı masada fosil röntgenlerini inceleyen eldivenli eller | There's an expert… |
-| g25 | 9:40 | 3.6 | Gemini | Ofis, kitap dolu raflar, pencereye dönük arkadan bir adam | Steve Brusatte… |
+| g25 | 9:40 | 3.6 | Gemini | Boş ofis: kitap dolu raflar, pencere önünde boş koltuk, masada diz üstü iskelet maketi | Steve Brusatte… |
 | b61 | 9:44 | 5.7 | Blender | Kuyruğun çevresinde her yöne açılan oklar, birer birer soru işaretine döner | The idea that… |
 | b62 | 9:49 | 3.6 | Blender | Tel kafes model bilgisayarda döner, "NOT TESTED" yazısı | and he'd like to… |
 | b63 | 9:53 | 4.8 | Blender | Kemik döner, yalnız kesin bilgiler işaretli: alttan, iyileşmemiş | So there's a hole… |

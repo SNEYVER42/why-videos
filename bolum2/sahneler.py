@@ -49,7 +49,7 @@ Now say there's|B|Masa belirir, kol masanın altına girer, parmaklar yana bakar
 so you've got|B|Bilek döner, parmaklar yukarı; yanda kuyruk ucu aynı dönüşü dener
 A Stegosaurus would|F|Stegosaurus arkadan, kuyruğunu kaldırıp yavaşça kıvırır
 Most dinosaurs|B|Uca doğru sertleşen başka bir dinozor kuyruğu, sırık gibi savrulur
-Bakker works at|G|Müze salonu akşam, iskeletlerin arasında arkadan görünen sakallı, şapkalı bir adam
+Bakker works at|G|Kapanış saatinde boş müze salonu, iskeletlerin uzun gölgeleri
 When he looked|B|Kuyruk omurları tek tek ayrılır, eklemler uca kadar oynar
 and they reminded|F|Maymun kuyruğu dala dolanır, yakın plan
 There were huge|B|Saydam deri altında kuyruk dibinin kasları gerilir
@@ -136,7 +136,7 @@ The two in Portland have|G|Portland, yağmurlu pencere, masada posterin çıktı
 The summary doesn't|B|Müze etiketi: numara ve koleksiyon satırları boş
 So if another|B|Sonsuz depo koridoru, bütün çekmeceler etiketsiz
 There's an expert|G|Işıklı masada fosil röntgenlerini inceleyen eldivenli eller
-Steve Brusatte|G|Ofis, kitap dolu raflar, pencereye dönük arkadan bir adam
+Steve Brusatte|G|Boş ofis: kitap dolu raflar, pencere önünde boş koltuk, masada diz üstü iskelet maketi
 The idea that|B|Kuyruğun çevresinde her yöne açılan oklar, birer birer soru işaretine döner
 and he'd like to|B|Tel kafes model bilgisayarda döner, "NOT TESTED" yazısı
 So there's a hole|B|Kemik döner, yalnız kesin bilgiler işaretli: alttan, iyileşmemiş
