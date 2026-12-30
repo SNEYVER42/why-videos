@@ -158,7 +158,17 @@ But if you walk|F|Bugün: karlı çayırda bizon başını kaldırıp kameraya b
 So maybe that|F|Stegosaurus çalıdan çıkar, durur, kuyruğu kalkar, siyaha geçiş
 '''
 T=' '.join(open(f'ses/{i}.txt').read() for i in (1,2,3,4));T=re.sub(r'\s+',' ',T)
-HIZ=1841/553 # 1. bölümün sözcük/saniye hızı
+# gerçek zaman: metin sözcükleri ses/zaman.json (Whisper) ile hizalanır
+import json,difflib
+N=lambda w:re.sub(r"[^a-z0-9]",'',w.lower())
+_w=T.split();_z=json.load(open('ses/zaman.json'));_t=[None]*len(_w)
+for i,j,n in difflib.SequenceMatcher(None,[N(w) for w in _w],[N(q[0]) for q in _z],autojunk=False).get_matching_blocks():
+    for k in range(n):_t[i+k]=_z[j+k][1]
+_t[0]=0.
+for i in range(len(_t)): # eşleşmeyen sözcük (147, Mallison): iki yanından ara değer
+    if _t[i] is None:
+        a=i-1;b=next((k for k in range(i,len(_t)) if _t[k] is not None),None);_t[i]=_t[a]+(.3 if b is None else (_t[b]-_t[a])/(b-a))
+SON=660.18
 R=[];pos=0;bol=''
 for s in L.strip().split('\n'):
     if s[0]=='#':bol=s[1:];continue
@@ -166,8 +176,8 @@ for s in L.strip().split('\n'):
     assert k in 'FGBH';pos=i+1;R.append([bol,i,k,d,a])
 assert R[0][1]==0
 c=collections.Counter(r[3] for r in R);assert max(c.values())==1,'tekrar eden sahne'
-z=lambda i:len(T[:i].split())/HIZ
-B=[z(r[1]) for r in R]+[len(T.split())/HIZ]
+z=lambda i:_t[len(T[:i].split())]-(.12 if i else 0) # görüntü sözden 0,12 sn önce gelir
+B=[z(r[1]) for r in R]+[SON]
 say=collections.Counter();AD=dict(F='Flow',G='Gemini',B='Blender',H='Harita');O=[];b0=''
 for n,r in enumerate(R):
     if r[0]!=b0:b0=r[0];O+=['',f'## {b0}','','| Sahne | Başlar | Süre | Araç | Görüntü | Söz |','|---|---|---|---|---|---|']
@@ -177,5 +187,6 @@ D=[B[n+1]-B[n] for n in range(len(R))]
 top={AD[k]:(v,round(sum(d for d,r in zip(D,R) if r[2]==k))) for k,v in say.items()}
 print(len(R),'sahne',top,'ort',round(sum(D)/len(D),1),'toplam',round(B[-1]))
 print('kısa',[(r[4],round(d,1)) for d,r in zip(D,R) if d<2]);print('uzun',[(r[4],round(d,1),r[2]) for d,r in zip(D,R) if d>8])
-bas=f"# 2. bölüm sahne listesi (v1, onay bekliyor)\n\n{len(R)} sahne, hiçbiri tekrar etmiyor. "+', '.join(f'{k} {v[0]} ({v[1]} sn)' for k,v in top.items())+f". Ortalama {sum(D)/len(D):.1f} sn. Süreler 1. bölümün okuma hızıyla tahmin; ses gelince `python3 sahneler.py` gerçek zamana geçirilir.\n"
+bas=f"# 2. bölüm sahne listesi \n\n{len(R)} sahne, hiçbiri tekrar etmiyor. "+', '.join(f'{k} {v[0]} ({v[1]} sn)' for k,v in top.items())+f". Ortalama {sum(D)/len(D):.1f} sn. Süreler gerçek sesten (ses/zaman.json); `python3 sahneler.py` ile yenilenir.\n"
 open('SAHNELER.md','w').write(bas+'\n'.join(O)+'\n')
+json.dump({re.search(r'\| (\w+)',o)[1]:[round(B[n],3),round(B[n+1]-B[n],3)] for n,o in enumerate(x for x in O if re.match(r'\| [fgbh]\d',x))},open('zaman.json','w'))
