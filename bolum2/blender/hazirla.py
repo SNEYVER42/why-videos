@@ -51,18 +51,20 @@ def yazla():
     z,y=u[:,2],u[:,1];sil=(z>.7)&(y<.2)|(np.abs(z-.925)<.035)&(y<.52)|(np.abs(z-2.625)<.03)&(y<.3)|(np.abs(z-3.93)<.03)&(y<.39)|(y<.3)&(c[:,0]-c[:,2]>75)|(y<.022);f=f[~sil[f].any(1)]
     kes=(z<-.42)&(z>-1.12)&(y>1.45)&(y<1.98)&(y<1.77+(z+1.1)*.42);l=bagli(f[kes[f].all(1)],len(u));t=np.argmin((z+.85)**2+(y-1.55)**2+(u[:,0]-ORTA)**2);pub=(l==l[t])&kes;print('kasık',pub.sum(),'orta',ORTA)
     k=bagli(f,len(u));f=f[np.bincount(k)[k[f[:,0]]]>3000]
-    q=pozla(u,pub);b=cevir(q);b[:,1]+=ORTA;b[:,2]-=np.percentile(b[(z>-1.1)&(z<.1)&(y<.15)][:,2],2);kaydet('allo',b,f,c);return b,f,c,pub
+    q=pozla(u,pub);b=cevir(q);b[:,1]+=ORTA;b[:,2]-=np.percentile(b[(z>-1.1)&(z<.1)&(y<.15)][:,2],2)
+    x,h=b[:,0],b[:,2];sil=(h<.079)|(x<-.7)&(h<.6)|(h<.355)&((x>-.15)&(x<-.079)|(x>.32)&(x<.386));e=np.max([np.linalg.norm(b[f[:,i]]-b[f[:,(i+1)%3]],axis=1) for i in range(3)],0);f=f[~sil[f].any(1)&(e<.12)] # müze altlığı, ayak arkası direkler
+    k=bagli(f,len(b));f=f[np.bincount(k)[k[f[:,0]]]>3000];b[:,2]-=.079;kaydet('allo',b,f,c);return b,f,c,pub
 def kemik(b,f,pub):
     g=f[pub[f].all(1)];m=trimesh.Trimesh(b,g,process=True);v=.002;p=m.sample(4000000);lo=p.min(0)-.03;n=np.ceil((p.max(0)+.03-lo)/v).astype(int);G=np.zeros(n,bool);G[tuple(((p-lo)/v).astype(int).T)]=1
     for x in range(n[0]):G[x]|=binary_fill_holes(G[x])
     for y in range(n[1]):G[:,y]|=binary_fill_holes(G[:,y])
     for z in range(n[2]):G[:,:,z]|=binary_fill_holes(G[:,:,z])
-    X=np.stack(np.meshgrid(*[np.arange(k)*v for k in n],indexing='ij'),-1)+lo;al=p[p[:,2]<p[:,2].min()+.09];arka=p[:,0].min();cx=arka+.13;s=np.abs(p[:,0]-cx)<.01;cy=np.median(p[s,1]);alt,ust=p[s&(np.abs(p[:,1]-cy)<.01),2].min(),p[s&(np.abs(p[:,1]-cy)<.01)][:,2].max()
-    print('kemik kutu',lo.round(3),(p.max(0)).round(3),'delik',cx.round(3),cy.round(3),alt.round(3),ust.round(3),'kalınlık',(ust-alt).round(3))
+    X=np.stack(np.meshgrid(*[np.arange(k)*v for k in n],indexing='ij'),-1)+lo;cx,cy=.605,-.100;q=p[(np.hypot(p[:,0]-cx,p[:,1]-cy)<.008)&(p[:,2]<p[:,2].min()+.17)];alt,ust=q[:,2].min(),q[:,2].max() # ucun her yanı kemikle çevrili yeri
+    print('kemik kutu',lo.round(3),(p.max(0)).round(3),'delik',cx,cy,alt.round(3),ust.round(3),'kalınlık',(ust-alt).round(3))
     r=np.random.RandomState(1);gur=lambda s:(lambda q:q/q.std())(gaussian_filter(r.randn(*n).astype(np.float32),s))
     S=gaussian_filter(G.astype(np.float32),1.1)
     R=np.hypot(X[...,0]-cx,X[...,1]-cy);u=np.clip((X[...,2]-alt)/(ust-alt),-.3,1.3);yr=.030-.0165*u;kes=np.clip((yr+.0012*gur(3)-R)/v+.5,0,1);S=np.minimum(S,1-kes)       # altta geniş, üstte dar
-    bos=np.array([cx+.052,cy+.012,ust-.012]);d=np.linalg.norm((X-bos)*[1,1.15,1.1],axis=-1);kes=np.clip((.034+.0045*gur(5)-d)/v+.5,0,1);S=np.minimum(S,1-kes)               # iltihap boşluğu
+    bos=np.array([cx-.066,cy+.010,ust-.004]);d=np.linalg.norm((X-bos)*[1,1.15,1.1],axis=-1);kes=np.clip((.034+.0045*gur(5)-d)/v+.5,0,1);S=np.minimum(S,1-kes)               # iltihap boşluğu
     from skimage.measure import marching_cubes
     K=S.copy();K[:,:int((cy-lo[1])/v)]=0;kv,kf,_,_=marching_cubes(K,.5,spacing=(v,)*3);kv+=lo;q=bagli(kf,len(kv));kf=kf[q[kf[:,0]]==np.bincount(q).argmax()];kaydet('kesit',kv,kf[:,::-1]) # delikten geçen düzlemde kesilmiş yarı
     vv,ff,_,_=marching_cubes(S,.5,spacing=(v,)*3);vv+=lo;l=bagli(ff,len(vv));ff=ff[l[ff[:,0]]==np.bincount(l).argmax()]

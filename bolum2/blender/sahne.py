@@ -41,18 +41,18 @@ def b02(): # delik: alttan giren ışık üstten çıkar
     kemik_();karanlik((0,0,0),.42,700,420)
     n=N('isin');m=n.bag(Base_Color=(0,0,0),Emission_Color=(1,.55,.2),Emission_Strength=7.);r=cubuk((0,0,-.5),(0,0,0),.0026,m);T=SURE['b02']
     har(r,lambda t:Matrix.Translation((0,0,-.5))@Matrix.Diagonal((1,1,max(.001,2.0*float(ss(.8,2.6,t))),1))@Matrix.Translation((0,0,.5)))
-    kam([(-.34,-.40,-.42),(-.30,-.40,.42)],[(.05,0,0),(.05,0,.02)],45,5.6,T)
+    kam([(.26,-.52,-.46),(.24,-.50,.40)],[(-.07,0,.0),(-.07,0,.02)],45,5.6,T)
 @sahne
 def b16(): # diken deliğe iner ve oturur: gerçek yön, alttan yukarı
     kemik_();karanlik((0,0,0),.42,700,420);T=SURE['b16']
     isik('AREA',(-.7,-.8,-.5),(0,0,-.1),9,(1,.86,.7),.5)
     d=np.load('veri/diken.npz')['v'];i=ver('diken',fosil('dk',(.36,.25,.15),(.16,.10,.06),(.62,.50,.36),30.));uc=d[d[:,0]>d[:,0].max()-.004].mean(0);R=Matrix.Rotation(-PI/2,4,'Y') # ucu +X'te, yukarı çevrilir
     u=R@Vector(uc);har(i,lambda t:Matrix.Translation((-u.x,-u.y,-u.z+float(lerp(-.30,.075,ss(.5,T-1.4,t)))))@R)
-    kam([(-.55,-.80,-.42),(-.36,-.52,-.26)],[(.06,0,-.10),(.05,0,-.02)],45,5.6,T)
+    kam([(.50,-.84,-.42),(.32,-.56,-.28)],[(-.05,0,-.10),(-.04,0,-.03)],45,5.6,T)
 @sahne
 def b07(): # iskelet yandan, kamera leğenin alt ucuna iner
     ver('allo',muze());zemin(-.03);T=SURE['b07'];karanlik((0,0,1.5),2.6,1500,1100);isik('AREA',(-5,-5,4),(-3,0,1.6),260,(1,.85,.65),2.);isik('AREA',(4,-3,4),(2.6,0,2.3),200,(1,.85,.65),1.5)
-    kam([(-.9,-11.4,1.9),(1.35,-1.35,1.0)],[(-1.2,0,1.35),(DX+.06,DY,DA+.08)],[42,60],4.,T)
+    kam([(-.9,-11.4,1.9),(1.55,-1.75,.85)],[(-1.2,0,1.30),(DX-.07,DY,DA+.08)],[42,60],4.,T)
 @sahne
 def b17(): # kuyruk ucu, kamera dört dikenin çevresinde döner
     n=N('stego');g=n.gur(3.,8.);m=fosil('stego',(.30,.20,.12),(.10,.062,.038),(.48,.36,.25),5.);o=ver('stego',m);v=np.load('veri/stego.npz')['v'];u=v[v[:,0]<-2.8].mean(0);T=SURE['b17'];zemin(-.01);karanlik(u,1.3,700,600)

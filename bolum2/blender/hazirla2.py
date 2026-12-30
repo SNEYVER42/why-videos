@@ -1,5 +1,6 @@
 # Kodla modellenen parçalar (uzaklık alanından): insan kolu, omur, levhalar, boyun plakası, hayvan gövde zarfları -> veri/*.npz
 import numpy as np
+PI=np.pi
 from scipy.ndimage import gaussian_filter,distance_transform_edt
 from skimage.measure import marching_cubes
 from hazirla import kaydet,bagli
@@ -28,7 +29,7 @@ def levha(): # kemik levha: düz saplanma deliği, savrulma yırtığı ve kesit
     d=np.maximum(S,-(R-(.026-.28*(X[...,1]+.026)*.9)-.0011*g));cik('levha_delik',d,lo,v,True);k=d.copy();k[...,int(.13/v):]=1;cik('levha_kesit',k,lo,v,True)
     y=np.abs(X[...,2]+.02*np.sin(X[...,0]*30))-(.030*np.clip((X[...,0]+.12)/.25,0,1)**.8+.0055*g*np.clip((X[...,0]+.12)/.1,0,1));cik('levha_yirtik',np.maximum(S,-np.maximum(y,-(X[...,0]+.12))),lo,v,True)
 def plaka(): # Stegosaurus boyun plakası; kenarında U biçiminde eksik
-    lo,hi=(-.17,-.04,-.16),(.17,.04,.20);v=.0024;X=alan(lo,hi,v);x,z=X[...,0],X[...,2];sinir=np.maximum(np.abs(x)/.135+np.maximum(z,0)/.175*.9,np.maximum(np.abs(x)/.135-.0,-z/.13))-1;S=np.maximum(gaussian_filter(sinir*.12,3),np.abs(X[...,1])-(.013-.045*np.maximum(z,0)*.5))+.0011*gur(X,3)
+    lo,hi=(-.17,-.04,-.16),(.17,.04,.20);v=.0024;X=alan(lo,hi,v);x,z=X[...,0],X[...,2];w=.138*np.sin(PI*np.clip((z+.135)/.32,.0,1)**.72)**.62;sinir=np.where((z<-.13)|(z>.18),.4,(np.abs(x)-w)/.12);S=np.maximum(gaussian_filter(sinir*.12,3),np.abs(X[...,1])-(.013-.045*np.maximum(z,0)*.5))+.0011*gur(X,3)
     u=np.hypot(x-.105,np.minimum(z-.075,0)*1.)-.043;u=np.where(z>.075,np.hypot((x-.105),(z-.075)*.35)-.043,u);cik('plaka',np.maximum(S,-(u-.0012*gur(X,2))),lo,v,True)
 def zarf(ad,cik_,v=.028,kal=.055,dol=.24): # iskeletten gövde: kaburgaların arası dolar, ince kemikler etlenir
     p=np.load(f'veri/{ad}.npz')['v'];lo=p.min(0)-.45;n=np.ceil((p.max(0)+.45-lo)/v).astype(int);G=np.zeros(n,bool);G[tuple(((p-lo)/v).astype(int).T)]=1;d=distance_transform_edt(~G)*v;D=d<dol;ic=distance_transform_edt(D)*v;S=np.minimum(d-kal,dol-ic-.05+0*d);S=gaussian_filter(np.clip(S,-.2,.2),1.5);cik(cik_,S.astype(np.float32),lo,v,True)

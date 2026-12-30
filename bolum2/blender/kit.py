@@ -29,7 +29,7 @@ yum=lambda a,b,t:float(ss(a,b,t))
 def cikis(n,s):n.t.links.new(s,next(x for x in n.t.nodes if x.type=='OUTPUT_MATERIAL').inputs[0]);return n.m
 def hayalet(ad,renk,g=1.6,us=2.,taban=.03,kat=.55,leke=None,ac=None,deri=None): # kenarı parlayan saydam gövde; leke: (merkez, yarıçap(t)) kırmızılık; ac(t): görünürlük; deri: 0 deri..1 saydam
     n=N(ad);f=n('LayerWeight',{'Blend':.5}).outputs['Facing'];k=n.mt('ADD',taban,n.mt('MULTIPLY',n.mt('POWER',f,us),kat));c=renk
-    if leke:u=n('VectorMath',{0:n.obj(),1:tuple(leke[0])},operation='DISTANCE').outputs['Value'];y=n.mt('SUBTRACT',zd(n,leke[1]),n.mt('ADD',u,n.mt('MULTIPLY',n.gur(5.,4.),.35)));y=n.ara(y,-.25,.2);c=n.mix(y,renk,(1.,.07,.03));k=n.mt('ADD',k,n.mt('MULTIPLY',y,.12),True)
+    if leke:u=n('VectorMath',{0:n.obj(),1:tuple(leke[0])},operation='DISTANCE').outputs['Value'];y=n.mt('SUBTRACT',zd(n,leke[1]),n.mt('ADD',u,n.mt('MULTIPLY',n.gur(5.,4.),.35)));y=n.ara(y,-.25,.2);c=n.mix(y,renk,(1.,.07,.03));k=n.mt('ADD',k,n.mt('MULTIPLY',y,.045),True)
     if ac:k=n.mt('MULTIPLY',k,zd(n,ac))
     s=n('MixShader',{0:k,1:n('BsdfTransparent').outputs[0],2:n('Emission',{'Color':c,'Strength':g}).outputs[0]}).outputs[0]
     if deri:
@@ -91,7 +91,7 @@ def stego(mt,poz=None,ad='stego',mas=None):
     if poz:
         v=np.empty(len(o.data.vertices)*3,np.float32);o.data.vertices.foreach_get('co',v);v=v.reshape(-1,3).astype(float);dyn(o,lambda t:buk(v,*poz(t)))
     return o
-def dikenmt(taban,c=(1,.42,.12),g=1.6):return hayalet(taban,c,g,1.2,.35,.5)
+def dikenmt(taban,c=(1,.42,.12),g=1.6):return hayalet(taban,c,g,1.2,.55,.45)
 # --- omur zinciri ---
 _om=np.load('veri/omur.npz')
 def zincir(n,mt,poz): # poz(t) → (merkez n×3, dönüş n×3×3, ölçek n)
@@ -118,7 +118,7 @@ class Kentro: # bilgisayarda kurulan Kentrosaurus kuyruğu: omurlar + çift çif
 # --- ayak izi ---
 def _kap(x,y,a,b,r0,r1):d=np.subtract(b,a);t=np.clip(((x-a[0])*d[0]+(y-a[1])*d[1])/(d@d),0,1);return np.hypot(x-a[0]-t*d[0],y-a[1]-t*d[1])-(r0+(r1-r0)*t)
 def izd_(x,y,tip): # tek izin derinliği (0..1), ayak +X'e bakar, boy ~0,4 m
-    if tip=='et':D=np.minimum.reduce([_kap(x,y,(-.10,0),(.10+.13*math.cos(a)*q,.21*math.sin(a)*q),.062,.018) for a,q in((-.62,.92),(0,1.12),(.62,.95))])
+    if tip=='et':D=np.minimum.reduce([_kap(x,y,(-.07,0),(-.07+.30*math.cos(a)*q,.30*math.sin(a)*q),.043,.013) for a,q in((-.62,.88),(0,1.08),(.60,.92))])
     else:D=np.minimum(np.hypot(x/1.15,y)-.15,np.minimum.reduce([_kap(x,y,(.10,.0),(.17,.11*k),.05,.035) for k in(-1,0,1)]))
     return ss(.022,-.022,D)-.22*np.exp(-((D-.045)/.022)**2)
 def izler(L,X,Y,adim=.012,renk=((.33,.15,.085),(.52,.29,.17)),guc=None,der=.055,hz=None): # L: (x,y,yön,boy,tip); guc(t) → iz başına 0..1
