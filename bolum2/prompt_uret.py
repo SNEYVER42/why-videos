@@ -114,7 +114,7 @@ F={
 'f40':('stego',f"Evening light at the edge of dark fern bushes. {ST} comes out of the bushes toward the right.","It takes two steps, stops, turns its head toward the camera, and its spiked tail rises slowly behind it.","Still camera, whole animal in frame.","ferns, two heavy steps, then silence"),
 }
 SIF="""STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -141,5 +141,12 @@ for b,n,L in A:
     H+=f'<h2>{html.escape(b)}</h2><p>{kir(n)}</p>';M+=f'\n# {b}\n\n{n}\n'
     for t,q,p in L:H+=f'<section><h2>{kir(t,'^(allo|stego|kemik)(?=:)')}</h2><p>{kir(q)}</p><details><summary>Promptu göster</summary><pre>{html.escape(p)}</pre></details><button>Kopyala</button></section>';M+=f'\n## {t}\n\n{q}\n\n```\n{p}\n```\n'
 open('Library_of_Why_2_Promptlar.html','w').write(H+js);open('PROMPTLAR.md','w').write(M)
+# yalnız Flow sayfası: önce dört deneme klibi, sonra kalanlar
+D4=['f02','f08','f12','f19'];FL={t[:3]:(t,q,p) for t,q,p in A[2][2]};assert len(FL)==40
+X=H[:H.index('<h1>')]+'<h1>Library of Why 2: Flow klipleri</h1><p>'+kir('Kırmızı yazan görseli zipten al, Flow klibine ekle. "görsel yok" yazanda yalnız promptu yapıştır. Yatay 16:9. Süre başlığın altında yazıyor.')+'</p>'
+for b,ks in(('Önce bu dört klip (360p deneme)',D4),('Kalan 36 klip (denemeler onaylanınca)',[k for k in sorted(F) if k not in D4])):
+    X+=f'<h2>{b}</h2>'
+    for k in ks:t,q,p=FL[k];X+=f'<section><h2>{html.escape(t)}</h2><p>{kir(q)}</p><details><summary>Promptu göster</summary><pre>{html.escape(p)}</pre></details><button>Kopyala</button></section>'
+open('Library_of_Why_2_Flow.html','w').write(X+js)
 print(len(F),'klip, toplam',sum(sure(S[k][1]) for k in F),'sn;',len(G),'görsel;',sum(1 for k in F if F[k][0]),'referanslı klip; en uzun',max(len(fp(k)) for k in F))
 print(js[:600])
