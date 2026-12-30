@@ -135,6 +135,9 @@ import os
 e=open(K if os.path.exists(K) else 'Library_of_Why_2_Promptlar.html').read();stil=e[e.index('<style>'):e.index('</style>')+8];js=e[e.rindex('<script>'):]
 if 'details' not in stil:stil=stil.replace('</style>','details{margin:0 0 12px}summary{cursor:pointer}.ref{color:#d00000;font-weight:700;font-size:1.15em}</style>')
 js=js.replace('b.previousElementSibling,',"b.parentElement.querySelector('pre'),")
+# kopyalanan düğme kırmızı kalır, sayfa yeniden açılınca da (tarayıcı izin verirse)
+js=js.replace("b.textContent='Kopyalandı';setTimeout(()=>b.textContent='Kopyala',1500)","isaret(b);try{localStorage.setItem(ad(b),1)}catch(e){}")
+if 'isaret=' not in js:js=js.replace('<script>',"<script>const ad=b=>document.title+b.parentElement.querySelector('h2').textContent,isaret=b=>{b.textContent='Kopyalandı';b.style.background='#c00000'};document.querySelectorAll('button').forEach(b=>{try{if(localStorage.getItem(ad(b)))isaret(b)}catch(e){}});")
 kir=lambda x,d=r'\b(allo|stego|kemik)\b':re.sub(d,r'<b class="ref">\1</b>',html.escape(x)) # referans görsel adları kırmızı
 H='<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Library of Why 2: promptlar</title>'+stil+'<h1>Library of Why 2: promptlar</h1>';M='# Library of Why 2: promptlar\n'
 for b,n,L in A:
@@ -143,7 +146,7 @@ for b,n,L in A:
 open('Library_of_Why_2_Promptlar.html','w').write(H+js);open('PROMPTLAR.md','w').write(M)
 # yalnız Flow sayfası: önce dört deneme klibi, sonra kalanlar
 D4=['f02','f08','f12','f19'];FL={t[:3]:(t,q,p) for t,q,p in A[2][2]};assert len(FL)==40
-X=H[:H.index('<h1>')]+'<h1>Library of Why 2: Flow klipleri</h1><p>'+kir('Kırmızı yazan görseli zipten al, Flow klibine ekle. "görsel yok" yazanda yalnız promptu yapıştır. Yatay 16:9. Süre başlığın altında yazıyor.')+'</p>'
+X=H[:H.index('<h1>')].replace(': promptlar</title>',': Flow</title>')+'<h1>Library of Why 2: Flow klipleri</h1><p>'+kir('Kırmızı yazan görseli zipten al, Flow klibine ekle. "görsel yok" yazanda yalnız promptu yapıştır. Yatay 16:9. Süre başlığın altında yazıyor.')+'</p>'
 X+='<p>Önce <b>f02, f08, f12, f19</b> kliplerini 360p dene, yanlarında ÖNCE DENE yazıyor.</p>'
 sira=[]
 for r,b in(('allo','allo'),('stego','stego'),('allo, stego','allo ve stego'),('','görsel yok')): # referansa göre, içinde kısadan uzuna
