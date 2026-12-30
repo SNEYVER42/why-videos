@@ -133,10 +133,13 @@ A.append(('3. Adım: 40 Flow klibi','16:9. Önce 360p, tutarsa 1080p. Yanında y
 K='/home/claude/ortak-hafiza/sohbetler/ekler/library-of-why/Library_of_Why_Flow_2.html'
 import os
 e=open(K if os.path.exists(K) else 'Library_of_Why_2_Promptlar.html').read();stil=e[e.index('<style>'):e.index('</style>')+8];js=e[e.rindex('<script>'):]
+if 'details' not in stil:stil=stil.replace('</style>','details{margin:0 0 12px}summary{cursor:pointer}.ref{color:#d00000;font-weight:700;font-size:1.15em}</style>')
+js=js.replace('b.previousElementSibling,',"b.parentElement.querySelector('pre'),")
+kir=lambda x,d=r'\b(allo|stego|kemik)\b':re.sub(d,r'<b class="ref">\1</b>',html.escape(x)) # referans görsel adları kırmızı
 H='<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Library of Why 2: promptlar</title>'+stil+'<h1>Library of Why 2: promptlar</h1>';M='# Library of Why 2: promptlar\n'
 for b,n,L in A:
-    H+=f'<h2>{html.escape(b)}</h2><p>{html.escape(n)}</p>';M+=f'\n# {b}\n\n{n}\n'
-    for t,q,p in L:H+=f'<section><h2>{html.escape(t)}</h2><p>{html.escape(q)}</p><pre>{html.escape(p)}</pre><button>Kopyala</button></section>';M+=f'\n## {t}\n\n{q}\n\n```\n{p}\n```\n'
+    H+=f'<h2>{html.escape(b)}</h2><p>{kir(n)}</p>';M+=f'\n# {b}\n\n{n}\n'
+    for t,q,p in L:H+=f'<section><h2>{kir(t,'^(allo|stego|kemik)(?=:)')}</h2><p>{kir(q)}</p><details><summary>Promptu göster</summary><pre>{html.escape(p)}</pre></details><button>Kopyala</button></section>';M+=f'\n## {t}\n\n{q}\n\n```\n{p}\n```\n'
 open('Library_of_Why_2_Promptlar.html','w').write(H+js);open('PROMPTLAR.md','w').write(M)
 print(len(F),'klip, toplam',sum(sure(S[k][1]) for k in F),'sn;',len(G),'görsel;',sum(1 for k in F if F[k][0]),'referanslı klip; en uzun',max(len(fp(k)) for k in F))
 print(js[:600])
