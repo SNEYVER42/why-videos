@@ -6,3 +6,12 @@ A sloth's leg from Peru, 13 million years old, with 46 tooth marks in it. Whatev
 The attack is a reconstruction made with AI and 3D. The bone and the tooth marks are real.
 Study: Pujos and Salas-Gismondi, Biology Letters, 2020
 İlgili video: b2-jKdCkZ18
+
+# Short 2 (30 Aralık 2026) — kaplumbağa, ONAY BEKLİYOR
+Başlık: This Turtle Survived a Giant Bite
+Açıklama:
+A turtle shell from Peru with about two feet of it missing, in what looks like one bite. The edge of the break had started to heal, so the turtle got away. The full story is on the channel.
+
+Nobody can prove what bit it. A full-grown Purussaurus is the best guess. The animals here are a reconstruction made with AI and 3D.
+Study: Pujos and Salas-Gismondi, Biology Letters, 2020
+İlgili video: b2-jKdCkZ18
