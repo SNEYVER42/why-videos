@@ -196,12 +196,12 @@ g27: BU SAHNE ÇİZİM. Eski bir müzenin duvarındaki büyük, solmuş, çatlak
 ```
 DURATION: 6 seconds. FORMAT: horizontal 16:9.
 REFERENCE: Use the attached image 'allo' as the exact look of the Allosaurus. Take only the animal from it, not the background.
-SCENE: Extreme wide view of a dry dusty Late Jurassic plain with scattered ferns and distant conifer trees, late afternoon sun low on the horizon. Very far away, small in the frame, the Allosaurus from the attached image 'allo' walks alone from left to right.
-ACTION: The animal keeps walking slowly. It limps on its right hind leg: it puts that foot down for only a moment and quickly shifts its weight to the left leg. A little dust rises behind it.
-CAMERA: Locked wide shot, almost no movement.
+SCENE: Extreme wide view of a dry dusty Late Jurassic plain with scattered ferns and distant conifer trees, low late afternoon sun. The plain and the sky fill almost the whole frame. the Allosaurus from the attached image 'allo' is very far away near the horizon, tiny, not wider than one tenth of the frame. It is the only animal on the whole plain.
+ACTION: It walks slowly from left to right and limps: with every second step its body dips and its head drops a little. A little dust rises behind it.
+CAMERA: Locked very wide shot, no movement, no zoom.
 SOUND LIST: wind, very distant uneven heavy footsteps.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -220,7 +220,7 @@ ACTION: It walks calmly over the camera: one huge clawed foot lands beside the l
 CAMERA: Still camera on the ground, small shake with each step.
 SOUND LIST: deep heavy footsteps, dust, low breathing.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -239,7 +239,7 @@ ACTION: The tail with its four long spikes swings slowly to the left and then sl
 CAMERA: Still camera, shallow depth of field, the four spikes sharp.
 SOUND LIST: soft wind, low creak of heavy skin.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -258,7 +258,7 @@ ACTION: It reaches the top with firm even steps, stops, and slowly raises its he
 CAMERA: Slow gentle push in from the front side, whole animal in frame.
 SOUND LIST: morning wind, distant small animal calls, heavy steps.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -276,7 +276,7 @@ ACTION: The gate swings open and a big brown longhorn bull with very wide horns 
 CAMERA: Low camera behind the fence, follows the bull smoothly.
 SOUND LIST: gate slamming, hooves, dust, one snort of the bull.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
 SOUND RULE: Only the natural sounds listed. No voices, no music.
@@ -294,7 +294,7 @@ ACTION: The three toed foot comes down weakly, slides a little sideways in the m
 CAMERA: Still macro shot.
 SOUND LIST: wet mud, slow heavy breath.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -313,7 +313,7 @@ ACTION: It bites off a fern leaf with its small beak and chews calmly.
 CAMERA: Still close shot, shallow depth of field.
 SOUND LIST: leaves tearing, quiet chewing, insects.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -327,12 +327,12 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 ```
 DURATION: 4 seconds. FORMAT: horizontal 16:9.
 REFERENCE: Use the attached image 'stego' as the exact look of the Stegosaurus. Take only the animal from it, not the background.
-SCENE: Rear three quarter view of the Stegosaurus from the attached image 'stego' standing on a dry dusty Late Jurassic plain with scattered ferns and distant conifer trees, clear daylight.
-ACTION: It lifts its tail a little higher, bends the end of the tail slowly to one side in a smooth curve, and holds it there.
-CAMERA: Slow half circle around the tail, the four spikes always visible.
+SCENE: High view from above and behind, looking down on the back half of the Stegosaurus from the attached image 'stego' standing on a dry dusty Late Jurassic plain with scattered ferns and distant conifer trees: the hips, the last plates and the whole tail. Exactly four spikes near the tail tip, two on the left side and two on the right side.
+ACTION: Only the tail moves: its last third bends slowly to the left in one smooth curve and stays there. The body and legs stand still.
+CAMERA: Locked shot from above, the camera does not move at all.
 SOUND LIST: soft wind, low rumble from the animal.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -350,7 +350,7 @@ ACTION: The tail curls slowly around the branch, twice, and grips it tightly.
 CAMERA: Still close shot.
 SOUND LIST: leaves, distant birds.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
 SOUND RULE: Only the natural sounds listed. No voices, no music.
@@ -368,7 +368,7 @@ ACTION: The view breathes slightly up and down and takes one slow step forward t
 CAMERA: First person view, slow and heavy.
 SOUND LIST: slow deep breathing, one soft footstep, ferns brushing.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -387,7 +387,7 @@ ACTION: The vertical pupil slowly narrows and the eye turns slightly to follow s
 CAMERA: Still macro shot.
 SOUND LIST: very quiet slow breathing.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -406,7 +406,7 @@ ACTION: It walks calmly with its small head low to the ground and its tail held 
 CAMERA: Smooth sideways movement at the same speed, whole animal in frame.
 SOUND LIST: slow heavy steps, ferns, insects.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -425,7 +425,7 @@ ACTION: The animal breathes slowly, the plates rise and fall a little and sunbea
 CAMERA: Very slow slide along the row of plates.
 SOUND LIST: wind, slow breath.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -439,12 +439,12 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 ```
 DURATION: 7 seconds. FORMAT: horizontal 16:9.
 REFERENCE: Use the attached image 'stego' as the exact look of the Stegosaurus. Take only the animal from it, not the background.
-SCENE: First person view of a large predator about three meters above the ground, the dark scaly top of its own snout at the bottom of the frame. the Stegosaurus from the attached image 'stego' stands close, seen from the rear side.
-ACTION: The view moves slowly in a curve along the side of the Stegosaurus, from its hips toward its shoulders and neck. The tail stays visible at the right edge at first.
-CAMERA: First person view, slow and careful, no fast turns.
-SOUND LIST: quiet heavy steps, slow breathing.
+SCENE: Low view close beside the Stegosaurus from the attached image 'stego', looking slightly up along its body from the hips toward the shoulders. The big plates stand against the bright sky, sunlight comes through the trees.
+ACTION: The Stegosaurus stands still and only breathes. The camera moves slowly forward along its side, past the belly and the front leg, and ends at the base of the neck.
+CAMERA: One slow smooth forward move at a constant height. No other animal and no body part of another animal is in the frame.
+SOUND LIST: slow heavy breathing, one soft footstep, leaves.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -463,7 +463,7 @@ ACTION: The view moves closer until the neck fills almost the whole frame. The t
 CAMERA: Slow push in.
 SOUND LIST: one held breath, wind stops.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -477,12 +477,12 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 ```
 DURATION: 4 seconds. FORMAT: horizontal 16:9.
 REFERENCE: Use the attached image 'stego' as the exact look of the Stegosaurus. Take only the animal from it, not the background.
-SCENE: First person view close to the shoulder of the Stegosaurus from the attached image 'stego'. Bright dusty light.
-ACTION: A large blurred shape moves fast through the lower right corner of the frame, then the view shakes hard once and tilts, and thick dust covers everything. No contact is visible.
-CAMERA: First person view, one strong shake.
+SCENE: Very close view of the shoulder and side of the Stegosaurus from the attached image 'stego'. Scaly grey green skin fills almost the whole frame, the head is outside the frame.
+ACTION: The camera is suddenly jolted hard to the left and tilts up toward the bright sky, and a thick cloud of brown dust bursts in from the lower right corner and covers the whole frame.
+CAMERA: Handheld view, one single hard jolt. No other animal, no moving shape, only dust.
 SOUND LIST: one short rush of air, one dull heavy thud, dust.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -495,12 +495,12 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ```
 DURATION: 4 seconds. FORMAT: horizontal 16:9.
-SCENE: Wide view of a line of tall Jurassic conifer trees across a dry plain in daylight. Many small pterosaurs sit in the treetops.
-ACTION: All of them take off at the same moment and spread across the pale sky.
+SCENE: Very wide, distant view of a line of tall conifer trees across a dry plain in daylight. Many small early pterosaurs, each about as big as a crow, with a smooth round head without any crest, a short neck and a long thin tail sit hidden in the treetops, seen only as tiny dark shapes.
+ACTION: All of them take off at the same moment and spread across the pale sky, staying small and far away.
 CAMERA: Locked wide shot.
-SOUND LIST: sudden wing beats, a few sharp calls, then silence.
+SOUND LIST: sudden small wing beats, a few sharp calls, then silence.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -519,7 +519,7 @@ ACTION: The leg takes weight, trembles, gives way a little, and the foot is quic
 CAMERA: Still close shot.
 SOUND LIST: one unsteady step, dust, a low short growl.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -534,12 +534,12 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 DURATION: 6 seconds. FORMAT: horizontal 16:9.
 REFERENCE: Use the attached image 'allo' as the exact look of the Allosaurus. Take only the animal from it, not the background.
 REFERENCE: Use the attached image 'stego' as the exact look of the Stegosaurus. Take only the animal from it, not the background.
-SCENE: Rear view on a dry dusty Late Jurassic plain with scattered ferns and distant conifer trees in warm afternoon light. In the left foreground the Stegosaurus from the attached image 'stego' stands still, large and out of focus. In the middle distance the Allosaurus from the attached image 'allo' is walking away from the camera.
-ACTION: The Allosaurus goes farther away and does not look back. It limps on its right hind leg: it puts that foot down for only a moment and quickly shifts its weight to the left leg. The Stegosaurus only turns its head slightly after it.
+SCENE: Wide view on a dry dusty Late Jurassic plain with scattered ferns and distant conifer trees in warm afternoon light. the Stegosaurus from the attached image 'stego' stands in the left foreground, cut by the left edge of the frame, only its shoulder, neck and head visible, out of focus. Far behind it, on the right half of the frame, the Allosaurus from the attached image 'allo' is seen from behind with a wide empty space between the two animals. The tail of the Allosaurus is long, smooth and bare, it has no spikes. Only the Stegosaurus has tail spikes.
+ACTION: The Allosaurus walks straight away from the camera, gets smaller and does not look back. It limps on its right hind leg: it puts that foot down for only a moment and quickly shifts its weight to the left leg. The Stegosaurus stands still.
 CAMERA: Still camera, focus on the Allosaurus.
 SOUND LIST: wind, uneven footsteps getting quieter.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -558,7 +558,7 @@ ACTION: It breathes slowly and heavily, then lowers its chin onto the ground and
 CAMERA: Very slow push in, animal clearly visible.
 SOUND LIST: slow heavy breathing, night insects.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -577,7 +577,7 @@ ACTION: The herd runs away to the right in a cloud of dust. The Allosaurus takes
 CAMERA: Still wide shot.
 SOUND LIST: many light fast feet, dust, one heavy step.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -596,7 +596,7 @@ ACTION: It takes two slow unsteady steps toward the water, its head stays low.
 CAMERA: Slow follow just above the ground.
 SOUND LIST: hot wind, dragging steps, tired breathing.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -615,7 +615,7 @@ ACTION: It walks relaxed with even steps, looks ahead, and passes the bushes wit
 CAMERA: Smooth sideways movement, soft light but the animal clearly visible.
 SOUND LIST: soft steps on wet ground, drops falling from leaves.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -629,12 +629,12 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 ```
 DURATION: 4 seconds. FORMAT: horizontal 16:9.
 REFERENCE: Use the attached image 'stego' as the exact look of the Stegosaurus. Take only the animal from it, not the background.
-SCENE: View through dark green fern leaves. Behind them one eye and part of the small head of the Stegosaurus from the attached image 'stego', and farther back its tail.
-ACTION: The eye opens wider and turns toward the camera, and behind it the spiked tail rises slowly.
-CAMERA: Slow small push in through the leaves.
+SCENE: Close view through dark green fern leaves. Behind the leaves only the small head of the Stegosaurus from the attached image 'stego', one eye in the middle of the frame. Its body and tail are outside the frame. It is the only animal.
+ACTION: The eye opens wider and turns toward the camera, the head stays completely still.
+CAMERA: Slow small push in through the leaves toward the eye.
 SOUND LIST: leaves, one short sharp breath through the nose.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -652,7 +652,7 @@ ACTION: It walks slowly, stops, lowers its head to sniff the dry ground, and wal
 CAMERA: Smooth slow side follow, whole animal in frame.
 SOUND LIST: dry cracking ground, wind.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -670,7 +670,7 @@ ACTION: It walks on with a slight limp on its left hind leg. A lightning flash f
 CAMERA: Low camera, slow side follow, animal clearly visible.
 SOUND LIST: steady rain, puddles, one distant thunder.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -683,12 +683,12 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ```
 DURATION: 4 seconds. FORMAT: horizontal 16:9.
-SCENE: Wide low view of a green river plain. A herd of five gigantic long necked sauropods, each more than twenty meters long, walks past trees that look small beside them.
-ACTION: They walk slowly from right to left, legs like columns, the ground shakes and dust falls from the ferns in the foreground.
-CAMERA: Still low camera, light shake with every step.
+SCENE: Wide low view of a green river plain. A herd of four gigantic long necked sauropods, each more than twenty meters long, walks past trees that look small beside them. Low ferns along the bottom edge.
+ACTION: They walk slowly from right to left with legs like columns. The ferns only tremble a little, no plant leaves the ground.
+CAMERA: Still low camera.
 SOUND LIST: very deep slow footsteps, low long calls.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -701,12 +701,12 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ```
 DURATION: 6 seconds. FORMAT: horizontal 16:9.
-SCENE: High wide view of a dry plain in evening light. A dead gigantic long necked sauropod lies on its side far away, clean and intact, like a small grey hill. No wounds, no blood.
-ACTION: Several pterosaurs circle slowly above it, two of them glide down and land on its back.
+SCENE: High wide view of a dry plain in evening light. A dead gigantic long necked sauropod lies on its side far away, clean and intact, like a small grey hill. No wounds, no blood. High above it a few small early pterosaurs, each about as big as a crow, with a smooth round head without any crest, a short neck and a long thin tail circle, tiny against the sky.
+ACTION: They keep circling slowly high in the air. None of them lands.
 CAMERA: Very slow flight closer, staying far away.
-SOUND LIST: wind, distant pterosaur calls.
+SOUND LIST: wind, distant thin calls.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -724,7 +724,7 @@ ACTION: They lower their heads, stretch their necks toward each other and growl.
 CAMERA: Still camera at eye level of the animals.
 SOUND LIST: two deep growls, heavy step.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -739,12 +739,12 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 DURATION: 4 seconds. FORMAT: horizontal 16:9.
 REFERENCE: Use the attached image 'allo' as the exact look of the Allosaurus. Take only the animal from it, not the background.
 REFERENCE: Use the attached image 'stego' as the exact look of the Stegosaurus. Take only the animal from it, not the background.
-SCENE: Wide side view on a dry dusty Late Jurassic plain with scattered ferns and distant conifer trees. the Allosaurus from the attached image 'allo', healthy, on the left. the Stegosaurus from the attached image 'stego' about thirty meters away on the right, its spiked tail toward the Allosaurus.
-ACTION: The Allosaurus stops, looks at the Stegosaurus for a moment, then turns and walks away to the left. The Stegosaurus stays in its place.
-CAMERA: Still wide shot, both animals fully in frame.
+SCENE: Very wide side view on a dry dusty Late Jurassic plain with scattered ferns and distant conifer trees. the Stegosaurus from the attached image 'stego' stands far away on the right, small in the frame, its tail toward the left. the Allosaurus from the attached image 'allo', healthy, is near the left edge, facing left, away from the Stegosaurus. More than half of the frame between them is empty ground. The tail of the Allosaurus is long, smooth and bare, it has no spikes. Only the Stegosaurus has tail spikes.
+ACTION: The Allosaurus walks away to the left with calm even steps and leaves the frame. The Stegosaurus stays in its place. Neither animal turns around.
+CAMERA: Still very wide shot.
 SOUND LIST: wind, slow steps.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -764,7 +764,7 @@ ACTION: Both stand completely still and tense. Only the dust drifts, the chest o
 CAMERA: Very slow push in toward the narrow space between them.
 SOUND LIST: wind, two different slow breaths, nothing else.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -777,12 +777,12 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ```
 DURATION: 6 seconds. FORMAT: horizontal 16:9.
-SCENE: The green bank of a wide shallow river in clear morning light. A strong adult Allosaurus with sandy yellow skin and dark brown bands stands at the water. Its tail has one old healed bend near the middle.
-ACTION: It drinks, raises its head with water dripping from it, then walks away strongly, and the bent tail swings from side to side.
-CAMERA: Slow side follow, the tail clearly visible.
+SCENE: The green bank of a wide shallow river in clear morning light. A strong adult Allosaurus with sandy yellow skin and dark brown bands, two small horns in front of its eyes, stands at the water in side view, its whole tail in the frame. Near the middle of the tail there is one old scar: closed, dry, pale smooth skin with a small dent. No open wound, no red color.
+ACTION: It drinks, raises its head with water dripping from it, then walks on strongly.
+CAMERA: Slow side follow, the scar on the tail clearly visible.
 SOUND LIST: water, drops, firm steps.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -791,16 +791,17 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f33: Yerde yatan Stegosaurus, avcı plakanın kenarını çekiştirir (kansız, uzak)
 
-7 sn, filmde 7:33, görsel yok
+7 sn, filmde 7:33, ek: allo
 
 ```
 DURATION: 7 seconds. FORMAT: horizontal 16:9.
-SCENE: Wide view from far away in soft evening light. A dead Stegosaurus lies on its side in the ferns, intact and clean. An olive colored Allosaurus stands beside its neck. No blood, no wounds visible.
+REFERENCE: Use the attached image 'allo' as the exact look of the Allosaurus. Take only the animal from it, not the background.
+SCENE: Wide view from far away in soft evening light. A dead Stegosaurus lies on its side in the ferns, intact and clean. A different Allosaurus stands beside its neck: exactly the same body and head shape as in the attached image, with the two small horns in front of the eyes, but its skin is dark olive green. No blood, no wounds.
 ACTION: The Allosaurus takes the edge of one neck plate carefully between its front teeth and pulls twice, the plate moves a little.
 CAMERA: Still far shot with a long lens.
 SOUND LIST: wind, dull scraping sound.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -819,7 +820,7 @@ ACTION: It swings its tail sideways once with full force against the trunk. The 
 CAMERA: Still camera from the side, whole tail in frame.
 SOUND LIST: rush of air, one loud wooden crack, splinters falling.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -837,7 +838,7 @@ ACTION: It walks through the ferns from right to left, stops and swings its spik
 CAMERA: Smooth side view, whole animal in frame.
 SOUND LIST: distant waves, ferns, insects.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -856,7 +857,7 @@ ACTION: The animal walks out toward the right edge. It limps on its right hind l
 CAMERA: One slow smooth pan from right to left.
 SOUND LIST: wind, uneven steps fading away.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -874,7 +875,7 @@ ACTION: Wind blows fine sand across the prints and they slowly disappear.
 CAMERA: Very slow forward glide above the ground.
 SOUND LIST: soft wind, moving sand.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -887,12 +888,12 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ```
 DURATION: 5 seconds. FORMAT: horizontal 16:9.
-SCENE: An old Stegosaurus with scarred dark grey skin and faded brown plates stands alone on a hill at sunset, seen from behind and to the side. Its tail end has only three long spikes and one short broken stump.
-ACTION: It lowers its tail slowly and looks out over the valley, breathing calmly.
-CAMERA: Slow half circle, the broken stump clearly visible.
-SOUND LIST: evening wind, one long breath.
+SCENE: Close low view at sunset of the end of a Stegosaurus tail resting on dry ground. Three long pale spikes, and beside them a fourth spike that is snapped off near its base: only a short thick stump with a rough broken end is left. No blood. The grey body of the old animal is out of focus in the background.
+ACTION: The tail lifts a little, moves slowly and sinks back to the ground.
+CAMERA: Slow push in toward the broken stump.
+SOUND LIST: evening wind, one long tired breath.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
@@ -910,7 +911,7 @@ ACTION: It stops eating, raises its heavy head slowly and looks straight into th
 CAMERA: Still camera, long lens.
 SOUND LIST: quiet cold wind, one strong breath through the nose.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
 SOUND RULE: Only the natural sounds listed. No voices, no music.
@@ -923,12 +924,12 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 ```
 DURATION: 4 seconds. FORMAT: horizontal 16:9.
 REFERENCE: Use the attached image 'stego' as the exact look of the Stegosaurus. Take only the animal from it, not the background.
-SCENE: Evening light at the edge of dark fern bushes. the Stegosaurus from the attached image 'stego' comes out of the bushes toward the right.
-ACTION: It takes two steps, stops, turns its head toward the camera, and its spiked tail rises slowly behind it.
+SCENE: Evening light at the edge of dark fern bushes. the Stegosaurus from the attached image 'stego' stands half hidden between the ferns, its head and chest already facing the camera, the tail behind it.
+ACTION: It takes one step toward the camera and stops. Its spiked tail rises slowly behind it. It looks at the camera the whole time and never turns around.
 CAMERA: Still camera, whole animal in frame.
-SOUND LIST: ferns, two heavy steps, then silence.
+SOUND LIST: ferns, one heavy step, then silence.
 STYLE LOCK: Photorealistic nature documentary footage, natural light, dry earthy colors, clear details, sharp eyes. The animal is bright and easy to see. No dark image, no animation look, no added glow, no blood.
-ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has four spikes unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
+ANIMAL LOCK: Each animal keeps its exact shape, size, color, legs, plates and spikes. Dinosaurs hold the body level and the tail off the ground. A Stegosaurus tail has exactly four spikes, two on the left and two on the right, unless stated otherwise. The tail spikes always point out to the sides and slightly backward, level with the ground, never up to the sky. Real weight, real muscles, smooth natural movement, no sliding, no teleporting, no melting.
 PLANTS: Only ferns, cycads and conifers in prehistoric scenes. No grass, no flowers.
 CAMERA RULE: One continuous take. No cuts, no zoom jumps.
 SCENE LOCK: Nothing new appears except what is described. No text, no logos, no people.
