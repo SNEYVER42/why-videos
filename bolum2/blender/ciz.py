@@ -2,6 +2,7 @@
 import sys,os,time
 from sahne2 import *
 import sahne2,kit
+if any(x[0]=="h" for a in sys.argv[1:] for x in [a] if x[1:].isdigit()):import harita # veri indirir
 def ac(ad,ol,orn):
     for L in(DYN,HAR,KAM,ZAMAN,HER,YZ):L.clear()
     kur(ol,orn);F[ad]();assert len(KAM)==1,ad

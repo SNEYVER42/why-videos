@@ -1,0 +1,15 @@
+name: harita2
+on: {push: {branches: [main], paths: ['bolum2/blender/harita_veri.py']}}
+permissions: {contents: write}
+jobs:
+  veri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - working-directory: bolum2/blender
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          pip install -q numpy pillow scipy; python3 harita_veri.py; ls -la varlik3; gh release upload varlik3 varlik3/yama_* --clobber
