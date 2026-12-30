@@ -144,9 +144,14 @@ open('Library_of_Why_2_Promptlar.html','w').write(H+js);open('PROMPTLAR.md','w')
 # yalnız Flow sayfası: önce dört deneme klibi, sonra kalanlar
 D4=['f02','f08','f12','f19'];FL={t[:3]:(t,q,p) for t,q,p in A[2][2]};assert len(FL)==40
 X=H[:H.index('<h1>')]+'<h1>Library of Why 2: Flow klipleri</h1><p>'+kir('Kırmızı yazan görseli zipten al, Flow klibine ekle. "görsel yok" yazanda yalnız promptu yapıştır. Yatay 16:9. Süre başlığın altında yazıyor.')+'</p>'
-for b,ks in(('Önce bu dört klip (360p deneme)',D4),('Kalan 36 klip (denemeler onaylanınca)',[k for k in sorted(F) if k not in D4])):
-    X+=f'<h2>{b}</h2>'
-    for k in ks:t,q,p=FL[k];X+=f'<section><h2>{html.escape(t)}</h2><p>{kir(q)}</p><details><summary>Promptu göster</summary><pre>{html.escape(p)}</pre></details><button>Kopyala</button></section>'
+X+='<p>Önce <b>f02, f08, f12, f19</b> kliplerini 360p dene, yanlarında ÖNCE DENE yazıyor.</p>'
+sira=[]
+for r,b in(('allo','allo'),('stego','stego'),('allo, stego','allo ve stego'),('','görsel yok')): # referansa göre, içinde kısadan uzuna
+    ks=sorted((k for k in F if F[k][0]==r),key=lambda k:(sure(S[k][1]),k));sira+=ks
+    X+=f'<h2 style="margin-top:34px;font-size:22px">{kir(b)}: {len(ks)} klip</h2>'
+    for k in ks:
+        t,q,p=FL[k];X+=f'<section><h2>{html.escape(t)}{" · ÖNCE DENE" if k in D4 else ""}</h2><p><b>{sure(S[k][1])} saniye</b>, {kir(q.split(", ",1)[1])}</p><details><summary>Promptu göster</summary><pre>{html.escape(p)}</pre></details><button>Kopyala</button></section>'
+assert sorted(sira)==sorted(F)
 open('Library_of_Why_2_Flow.html','w').write(X+js)
 print(len(F),'klip, toplam',sum(sure(S[k][1]) for k in F),'sn;',len(G),'görsel;',sum(1 for k in F if F[k][0]),'referanslı klip; en uzun',max(len(fp(k)) for k in F))
 print(js[:600])
