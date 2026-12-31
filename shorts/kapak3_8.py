@@ -11,5 +11,5 @@ for n,f,(t,x,z,y),satir,ust in [
  (5,FILM,(101.5,.5,1.05,.5),[('HOW LONG',175,B),('WOULD YOU',165,B),('LAST?',250,S)],250),
  (6,'../flow/klip26.mp4',(1.5,.5,1,.5),[('WHY DID THEY',122,B),('DISAPPEAR?',150,S)],1400),
  (7,FILM,(199.5,.58,1.02,.5),[('THE BITE WAS',128,B),('TOO SMALL',165,S)],1420),
- (8,FILM,(407.5,.54,1.03,.5),[('TOO HEAVY',165,B),('FOR ITS BONES',112,S)],1400)]:
+ (8,FILM,(407.5,.54,1.03,.5),[('SO HEAVY',165,B),('ITS SPINE CHANGED',112,S)],1400)]:
     F=f;yaz(kare(t,1080,1920,x,z,y),sig(satir),ust).save(f'kapak/{n}.jpg',quality=93)
