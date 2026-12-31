@@ -17,7 +17,7 @@ Study: Pujos and Salas-Gismondi, Biology Letters, 2020
 İlgili video: b2-jKdCkZ18
 
 # Short 3–8 — kullanıcı 31 Aralık 12:57'de onayladı: günde 2
-Hepsi filmden kesildi (`python3 yap.py <no> film.mp4`), yeni ses yok. Videolar: short-aktar dalı (short_03.mp4–short_08.mp4). İlgili video: b2-jKdCkZ18. Başlık ve açıklama 15 dilde: diller3_8.json. Altyazı: altyazi3–altyazi8 (.ytt, .srt).
+Hepsi filmden kesildi (`python3 yap.py <no> film.mp4`), yeni ses yok. Videolar: short-aktar-2 dalı (short_03.mp4–short_08.mp4). İlgili video: b2-jKdCkZ18. Başlık ve açıklama 15 dilde: diller3_8.json. Altyazı: altyazi3–altyazi8 (.ytt, .srt).
 Çocuklara özel değil, yapay görüntü Evet. Etiket ve öteki ayarlar Short 2 ile aynı.
 
 ## 31 Aralık 17:00 TR — Short 3
