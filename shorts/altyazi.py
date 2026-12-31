@@ -22,6 +22,6 @@ for D in sorted([*KISA,*TAM]):
     # av=28: gömülü İngilizce yazının (yüzde 21-26) hemen altı
     open(f'{CIK}/{D}.ytt','w').write('<?xml version="1.0" encoding="utf-8"?>\n<timedtext format="3"><head>'+''.join(f'<pen id="{k}" b="1" fc="{r}" fo="254" bc="#000000" bo="0" et="3" ec="#000000"/>' for k,r in RENK.items())+'<ws id="1" ju="2" pd="0" sd="0"/><wp id="1" ap="1" ah="50" av="28"/></head><body>\n'+'\n'.join(f'<p t="{round(a*1000)}" d="{round((b-a)*1000)}" wp="1" ws="1">{par(t)}</p>' for a,b,t in K)+'\n</body></timedtext>\n')
     xml.dom.minidom.parse(f'{CIK}/{D}.ytt')
-    assert all(K[i][0]<K[i][1]<=K[i+1][0]+1e-6 for i in range(len(K)-1)) and K[-1][1]<=SON
+    assert all(K[i][0]<K[i][1]<=K[i+1][0]+1e-6 for i in range(len(K)-1)) and K[-1][1]<=SON+1e-6
     assert ' '.join(t.replace(' \n',' ') for *_,t in K)==' '.join(C[i] for i in Z)
     print(D,len(K),'en hızlı',max((round(len(t)/(b-a),1),t.replace('\n','/')) for a,b,t in K),'satır',max(len(s) for *_,t in K for s in t.split('\n')))

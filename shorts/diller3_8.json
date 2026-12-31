@@ -1,0 +1,374 @@
+{
+ "3": {
+  "en": {
+   "baslik": "Can You Find All 7 Crocs?",
+   "aciklama": "There are seven crocs in this swamp. One of them never moves. The full story is on the channel.\n\nThe animals are a reconstruction made with AI and 3D. 3D model credits are under the full video.\nStudy: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "tr": {
+   "baslik": "7 Timsahın Hepsini Bulabilir misin?",
+   "aciklama": "Bu bataklıkta 7 timsah var. Biri hiç kıpırdamıyor. Hikâyenin tamamı kanalda.\n\nHayvanlar yapay zekâ ve 3D ile yapılmış bir canlandırma.\nÇalışma: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "es": {
+   "baslik": "¿Puedes encontrar los 7 cocodrilos?",
+   "aciklama": "En este pantano hay 7 cocodrilos. Uno de ellos nunca se mueve. La historia completa está en el canal.\n\nLos animales son una recreación hecha con IA y 3D.\nEstudio: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "pt": {
+   "baslik": "Você consegue achar os 7 crocodilos?",
+   "aciklama": "Tem 7 crocodilos neste pântano. Um deles nunca se mexe. A história completa está no canal.\n\nOs animais são uma reconstituição feita com IA e 3D.\nEstudo: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "de": {
+   "baslik": "Findest du alle 7 Krokodile?",
+   "aciklama": "In diesem Sumpf sind 7 Krokodile. Eins davon bewegt sich nie. Die ganze Geschichte gibt es auf dem Kanal.\n\nDie Tiere sind eine Rekonstruktion mit KI und 3D.\nStudie: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "fr": {
+   "baslik": "Trouveras-tu les 7 crocodiles ?",
+   "aciklama": "Il y a 7 crocodiles dans ce marais. L’un d’eux ne bouge jamais. L'histoire complète est sur la chaîne.\n\nLes animaux sont une reconstitution faite avec l'IA et la 3D.\nÉtude: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "it": {
+   "baslik": "Riesci a trovare tutti e 7 i coccodrilli?",
+   "aciklama": "In questa palude ci sono 7 coccodrilli. Uno non si muove mai. La storia completa è sul canale.\n\nGli animali sono una ricostruzione fatta con IA e 3D.\nStudio: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "ro": {
+   "baslik": "Poți găsi toți cei 7 crocodili?",
+   "aciklama": "În mlaștina asta sunt 7 crocodili. Unul nu se mișcă niciodată. Povestea completă e pe canal.\n\nAnimalele sunt o reconstituire făcută cu AI și 3D.\nStudiu: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "ar": {
+   "baslik": "هل تستطيع العثور على التماسيح السبعة كلها؟",
+   "aciklama": "في هذا المستنقع 7 تماسيح، وأحدها لا يتحرك أبدًا. القصة كاملة على القناة.\n\nالحيوانات إعادة تمثيل بالذكاء الاصطناعي والرسوم ثلاثية الأبعاد.\nالدراسة: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "hi": {
+   "baslik": "क्या आप सातों मगरमच्छ ढूँढ सकते हैं?",
+   "aciklama": "इस दलदल में 7 मगरमच्छ हैं। उनमें से एक कभी नहीं हिलता। पूरी कहानी चैनल पर है।\n\nजानवर AI और 3D से बनाए गए हैं।\nशोध: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "id": {
+   "baslik": "Bisakah Kamu Menemukan Ketujuh Buaya?",
+   "aciklama": "Ada 7 buaya di rawa ini. Salah satunya tidak pernah bergerak. Cerita lengkapnya ada di channel.\n\nHewan-hewannya adalah rekonstruksi dengan AI dan 3D.\nStudi: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "fil": {
+   "baslik": "Mahahanap Mo Ba ang Lahat ng 7 Buwaya?",
+   "aciklama": "May 7 buwaya sa latiang ito. Ang isa ay hindi kailanman gumagalaw. Nasa channel ang buong kuwento.\n\nAng mga hayop ay muling paglalarawan gamit ang AI at 3D.\nPag-aaral: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "vi": {
+   "baslik": "Bạn có tìm được cả 7 con cá sấu không?",
+   "aciklama": "Có 7 con cá sấu trong đầm lầy này. Một con không bao giờ nhúc nhích. Câu chuyện đầy đủ có trên kênh.\n\nCác con vật được dựng lại bằng AI và 3D.\nNghiên cứu: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "th": {
+   "baslik": "คุณหาจระเข้ครบทั้ง 7 ตัวไหม",
+   "aciklama": "ในหนองน้ำนี้มีจระเข้ 7 ตัว มีตัวหนึ่งไม่เคยขยับเลย เรื่องเต็มอยู่ในช่อง\n\nสัตว์ในคลิปสร้างขึ้นใหม่ด้วย AI และ 3D\nงานวิจัย: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "ko": {
+   "baslik": "악어 7마리를 모두 찾을 수 있나요?",
+   "aciklama": "이 늪에는 악어가 7마리 있습니다. 그중 하나는 절대 움직이지 않습니다. 전체 이야기는 채널에 있습니다.\n\n동물은 AI와 3D로 재현한 것입니다.\n연구: Salas-Gismondi et al., Proceedings B, 2015"
+  }
+ },
+ "4": {
+  "en": {
+   "baslik": "Something Bit This 9-Foot Terror Bird",
+   "aciklama": "A terror bird's leg from Colombia with four tooth marks in it. The best match is Purussaurus, and it may have been a young one. The full story is on the channel.\n\nThe animals are a reconstruction made with AI and 3D. 3D model credits are under the full video.\nStudy: Link et al., Biology Letters, 2025"
+  },
+  "tr": {
+   "baslik": "2,7 Metrelik Terör Kuşunu Bir Şey Isırdı",
+   "aciklama": "Kolombiya'dan bir terör kuşu bacağı, üzerinde 4 diş izi var. En iyi uyan Purussaurus, üstelik genç olabilir. Hikâyenin tamamı kanalda.\n\nHayvanlar yapay zekâ ve 3D ile yapılmış bir canlandırma.\nÇalışma: Link et al., Biology Letters, 2025"
+  },
+  "es": {
+   "baslik": "Algo mordió a esta ave del terror de casi 3 metros",
+   "aciklama": "La pata de un ave del terror de Colombia, con 4 marcas de dientes. El que mejor encaja es Purussaurus, y quizá era joven. La historia completa está en el canal.\n\nLos animales son una recreación hecha con IA y 3D.\nEstudio: Link et al., Biology Letters, 2025"
+  },
+  "pt": {
+   "baslik": "Algo mordeu esta ave do terror de quase 3 metros",
+   "aciklama": "A perna de uma ave do terror da Colômbia, com 4 marcas de dentes. Quem mais combina é o Purussaurus, e talvez fosse jovem. A história completa está no canal.\n\nOs animais são uma reconstituição feita com IA e 3D.\nEstudo: Link et al., Biology Letters, 2025"
+  },
+  "de": {
+   "baslik": "Etwas hat diesen 2,7 Meter großen Terrorvogel gebissen",
+   "aciklama": "Das Bein eines Terrorvogels aus Kolumbien mit 4 Zahnspuren. Am besten passt Purussaurus, und vielleicht war es ein junger. Die ganze Geschichte gibt es auf dem Kanal.\n\nDie Tiere sind eine Rekonstruktion mit KI und 3D.\nStudie: Link et al., Biology Letters, 2025"
+  },
+  "fr": {
+   "baslik": "Quelque chose a mordu cet oiseau-terreur de 2,7 mètres",
+   "aciklama": "La patte d’un oiseau-terreur de Colombie, avec 4 marques de dents. Ce qui colle le mieux, c’est Purussaurus, peut-être un jeune. L'histoire complète est sur la chaîne.\n\nLes animaux sont une reconstitution faite avec l'IA et la 3D.\nÉtude: Link et al., Biology Letters, 2025"
+  },
+  "it": {
+   "baslik": "Qualcosa ha morso questo uccello del terrore di 2,7 metri",
+   "aciklama": "La zampa di un uccello del terrore della Colombia, con 4 segni di denti. Il più compatibile è Purussaurus, forse un giovane. La storia completa è sul canale.\n\nGli animali sono una ricostruzione fatta con IA e 3D.\nStudio: Link et al., Biology Letters, 2025"
+  },
+  "ro": {
+   "baslik": "Ceva a mușcat această pasăre a terorii de 2,7 metri",
+   "aciklama": "Piciorul unei păsări a terorii din Columbia, cu 4 urme de dinți. Cel mai bine se potrivește Purussaurus, poate unul tânăr. Povestea completă e pe canal.\n\nAnimalele sunt o reconstituire făcută cu AI și 3D.\nStudiu: Link et al., Biology Letters, 2025"
+  },
+  "ar": {
+   "baslik": "شيء ما عضّ طائر الرعب هذا الذي بلغ طوله 2.7 متر",
+   "aciklama": "ساق طائر رعب من كولومبيا عليها 4 آثار أسنان. الأقرب تطابقًا هو بوروسوروس، وربما كان صغير السن. القصة كاملة على القناة.\n\nالحيوانات إعادة تمثيل بالذكاء الاصطناعي والرسوم ثلاثية الأبعاد.\nالدراسة: Link et al., Biology Letters, 2025"
+  },
+  "hi": {
+   "baslik": "इस 2.7 मीटर ऊँचे टेरर बर्ड को किसी ने काटा था",
+   "aciklama": "कोलंबिया के एक टेरर बर्ड की टाँग, जिस पर दाँतों के 4 निशान हैं। सबसे अच्छा मेल पुरुसॉरस से है, और शायद वह छोटी उम्र का था। पूरी कहानी चैनल पर है।\n\nजानवर AI और 3D से बनाए गए हैं।\nशोध: Link et al., Biology Letters, 2025"
+  },
+  "id": {
+   "baslik": "Sesuatu Menggigit Burung Teror Setinggi 2,7 Meter Ini",
+   "aciklama": "Kaki burung teror dari Kolombia dengan 4 bekas gigi. Yang paling cocok adalah Purussaurus, mungkin yang masih muda. Cerita lengkapnya ada di channel.\n\nHewan-hewannya adalah rekonstruksi dengan AI dan 3D.\nStudi: Link et al., Biology Letters, 2025"
+  },
+  "fil": {
+   "baslik": "May Kumagat sa Terror Bird na Ito na 2.7 Metro ang Taas",
+   "aciklama": "Binti ng terror bird mula sa Colombia na may 4 na marka ng ngipin. Pinakatugma ang Purussaurus, at baka bata pa ito. Nasa channel ang buong kuwento.\n\nAng mga hayop ay muling paglalarawan gamit ang AI at 3D.\nPag-aaral: Link et al., Biology Letters, 2025"
+  },
+  "vi": {
+   "baslik": "Có thứ gì đó đã cắn con chim khủng bố cao 2,7 mét này",
+   "aciklama": "Chân của một con chim khủng bố ở Colombia với 4 vết răng. Khớp nhất là Purussaurus, có thể là một con còn non. Câu chuyện đầy đủ có trên kênh.\n\nCác con vật được dựng lại bằng AI và 3D.\nNghiên cứu: Link et al., Biology Letters, 2025"
+  },
+  "th": {
+   "baslik": "มีบางอย่างกัดนกสยองขวัญสูง 2.7 เมตรตัวนี้",
+   "aciklama": "ขาของนกสยองขวัญจากโคลอมเบีย มีรอยฟัน 4 รอย ตัวที่ตรงที่สุดคือเพอร์รัสซอรัส และอาจยังเป็นตัวอ่อน เรื่องเต็มอยู่ในช่อง\n\nสัตว์ในคลิปสร้างขึ้นใหม่ด้วย AI และ 3D\nงานวิจัย: Link et al., Biology Letters, 2025"
+  },
+  "ko": {
+   "baslik": "무언가가 키 2.7미터의 공포새를 물었다",
+   "aciklama": "콜롬비아에서 나온 공포새 다리뼈에 이빨 자국이 4개 있습니다. 가장 잘 맞는 건 푸루사우루스이고, 어린 녀석이었을 수 있습니다. 전체 이야기는 채널에 있습니다.\n\n동물은 AI와 3D로 재현한 것입니다.\n연구: Link et al., Biology Letters, 2025"
+  }
+ },
+ "5": {
+  "en": {
+   "baslik": "How Long Would You Last in This Swamp?",
+   "aciklama": "Peru, 13 million years ago. Seven kinds of crocs lived in one swamp at the same time. The full story is on the channel.\n\nThe animals are a reconstruction made with AI and 3D. 3D model credits are under the full video.\nStudy: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "tr": {
+   "baslik": "Bu Bataklıkta Ne Kadar Dayanırdın?",
+   "aciklama": "Peru, 13 milyon yıl önce. 7 timsah türü aynı bataklıkta, aynı dönemde yaşıyordu. Hikâyenin tamamı kanalda.\n\nHayvanlar yapay zekâ ve 3D ile yapılmış bir canlandırma.\nÇalışma: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "es": {
+   "baslik": "¿Cuánto durarías en este pantano?",
+   "aciklama": "Perú, hace 13 millones de años. 7 tipos de cocodrilos vivían en el mismo pantano y al mismo tiempo. La historia completa está en el canal.\n\nLos animales son una recreación hecha con IA y 3D.\nEstudio: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "pt": {
+   "baslik": "Quanto tempo você duraria neste pântano?",
+   "aciklama": "Peru, 13 milhões de anos atrás. 7 tipos de crocodilos viviam no mesmo pântano, ao mesmo tempo. A história completa está no canal.\n\nOs animais são uma reconstituição feita com IA e 3D.\nEstudo: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "de": {
+   "baslik": "Wie lange würdest du in diesem Sumpf durchhalten?",
+   "aciklama": "Peru vor 13 Millionen Jahren. 7 Krokodilarten lebten zur selben Zeit im selben Sumpf. Die ganze Geschichte gibt es auf dem Kanal.\n\nDie Tiere sind eine Rekonstruktion mit KI und 3D.\nStudie: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "fr": {
+   "baslik": "Combien de temps tiendrais-tu dans ce marais ?",
+   "aciklama": "Pérou, il y a 13 millions d’années. 7 sortes de crocodiles vivaient dans le même marais, à la même époque. L'histoire complète est sur la chaîne.\n\nLes animaux sont une reconstitution faite avec l'IA et la 3D.\nÉtude: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "it": {
+   "baslik": "Quanto resisteresti in questa palude?",
+   "aciklama": "Perù, 13 milioni di anni fa. 7 tipi di coccodrilli vivevano nella stessa palude, nello stesso periodo. La storia completa è sul canale.\n\nGli animali sono una ricostruzione fatta con IA e 3D.\nStudio: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "ro": {
+   "baslik": "Cât ai rezista în mlaștina asta?",
+   "aciklama": "Peru, acum 13 milioane de ani. 7 feluri de crocodili trăiau în aceeași mlaștină, în același timp. Povestea completă e pe canal.\n\nAnimalele sunt o reconstituire făcută cu AI și 3D.\nStudiu: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "ar": {
+   "baslik": "كم ستصمد في هذا المستنقع؟",
+   "aciklama": "بيرو قبل 13 مليون سنة. عاشت 7 أنواع من التماسيح في المستنقع نفسه وفي الوقت نفسه. القصة كاملة على القناة.\n\nالحيوانات إعادة تمثيل بالذكاء الاصطناعي والرسوم ثلاثية الأبعاد.\nالدراسة: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "hi": {
+   "baslik": "इस दलदल में आप कितनी देर टिकते?",
+   "aciklama": "पेरू, 1.3 करोड़ साल पहले। 7 तरह के मगरमच्छ एक ही दलदल में, एक ही समय में रहते थे। पूरी कहानी चैनल पर है।\n\nजानवर AI और 3D से बनाए गए हैं।\nशोध: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "id": {
+   "baslik": "Berapa Lama Kamu Bertahan di Rawa Ini?",
+   "aciklama": "Peru, 13 juta tahun lalu. 7 jenis buaya hidup di rawa yang sama pada waktu yang sama. Cerita lengkapnya ada di channel.\n\nHewan-hewannya adalah rekonstruksi dengan AI dan 3D.\nStudi: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "fil": {
+   "baslik": "Gaano Ka Katagal Tatagal sa Latiang Ito?",
+   "aciklama": "Peru, 13 milyong taon na ang nakalipas. 7 uri ng buwaya ang sabay-sabay na nabuhay sa iisang latian. Nasa channel ang buong kuwento.\n\nAng mga hayop ay muling paglalarawan gamit ang AI at 3D.\nPag-aaral: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "vi": {
+   "baslik": "Bạn trụ được bao lâu trong đầm lầy này?",
+   "aciklama": "Peru, 13 triệu năm trước. 7 loài cá sấu sống trong cùng một đầm lầy, cùng một thời. Câu chuyện đầy đủ có trên kênh.\n\nCác con vật được dựng lại bằng AI và 3D.\nNghiên cứu: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "th": {
+   "baslik": "คุณจะอยู่ในหนองน้ำนี้ได้นานแค่ไหน",
+   "aciklama": "เปรู เมื่อ 13 ล้านปีก่อน จระเข้ 7 ชนิดอยู่ในหนองน้ำเดียวกัน ในช่วงเวลาเดียวกัน เรื่องเต็มอยู่ในช่อง\n\nสัตว์ในคลิปสร้างขึ้นใหม่ด้วย AI และ 3D\nงานวิจัย: Salas-Gismondi et al., Proceedings B, 2015"
+  },
+  "ko": {
+   "baslik": "이 늪에서 얼마나 버틸 수 있을까?",
+   "aciklama": "1300만 년 전 페루. 악어 7종이 같은 늪에서 같은 시기에 살았습니다. 전체 이야기는 채널에 있습니다.\n\n동물은 AI와 3D로 재현한 것입니다.\n연구: Salas-Gismondi et al., Proceedings B, 2015"
+  }
+ },
+ "6": {
+  "en": {
+   "baslik": "Why the Giant Crocs of the Amazon Disappeared",
+   "aciklama": "The swamp probably went away first. Something related to one of the little ones is still out there. The full story is on the channel.\n\nThe animals are a reconstruction made with AI and 3D. 3D model credits are under the full video.\nStudy: Aureliano et al., PLOS ONE, 2015"
+  },
+  "tr": {
+   "baslik": "Amazon'un Dev Timsahları Neden Yok Oldu?",
+   "aciklama": "Muhtemelen önce bataklık yok oldu. Küçüklerden birinin akrabası hâlâ orada. Hikâyenin tamamı kanalda.\n\nHayvanlar yapay zekâ ve 3D ile yapılmış bir canlandırma.\nÇalışma: Aureliano et al., PLOS ONE, 2015"
+  },
+  "es": {
+   "baslik": "Por qué desaparecieron los cocodrilos gigantes de la Amazonia",
+   "aciklama": "Lo más probable es que primero desapareciera el pantano. Un pariente de uno de los pequeños sigue ahí. La historia completa está en el canal.\n\nLos animales son una recreación hecha con IA y 3D.\nEstudio: Aureliano et al., PLOS ONE, 2015"
+  },
+  "pt": {
+   "baslik": "Por que os crocodilos gigantes da Amazônia sumiram",
+   "aciklama": "O mais provável é que o pântano tenha sumido primeiro. Um parente de um dos pequenos ainda está por aí. A história completa está no canal.\n\nOs animais são uma reconstituição feita com IA e 3D.\nEstudo: Aureliano et al., PLOS ONE, 2015"
+  },
+  "de": {
+   "baslik": "Warum die Riesenkrokodile im Amazonas verschwanden",
+   "aciklama": "Wahrscheinlich verschwand zuerst der Sumpf. Ein Verwandter von einem der Kleinen lebt dort noch heute. Die ganze Geschichte gibt es auf dem Kanal.\n\nDie Tiere sind eine Rekonstruktion mit KI und 3D.\nStudie: Aureliano et al., PLOS ONE, 2015"
+  },
+  "fr": {
+   "baslik": "Pourquoi les crocodiles géants d’Amazonie ont disparu",
+   "aciklama": "C’est sans doute le marais qui a disparu en premier. Un parent de l’un des petits est toujours là. L'histoire complète est sur la chaîne.\n\nLes animaux sont une reconstitution faite avec l'IA et la 3D.\nÉtude: Aureliano et al., PLOS ONE, 2015"
+  },
+  "it": {
+   "baslik": "Perché i coccodrilli giganti dell'Amazzonia sono scomparsi",
+   "aciklama": "Probabilmente è scomparsa prima la palude. Un parente di uno dei piccoli è ancora lì. La storia completa è sul canale.\n\nGli animali sono una ricostruzione fatta con IA e 3D.\nStudio: Aureliano et al., PLOS ONE, 2015"
+  },
+  "ro": {
+   "baslik": "De ce au dispărut crocodilii uriași din Amazon",
+   "aciklama": "Probabil că mlaștina a dispărut prima. O rudă a unuia dintre cei mici e încă acolo. Povestea completă e pe canal.\n\nAnimalele sunt o reconstituire făcută cu AI și 3D.\nStudiu: Aureliano et al., PLOS ONE, 2015"
+  },
+  "ar": {
+   "baslik": "لماذا اختفت تماسيح الأمازون العملاقة؟",
+   "aciklama": "الأرجح أن المستنقع اختفى أولًا. وما زال قريب لأحد الصغار يعيش هناك. القصة كاملة على القناة.\n\nالحيوانات إعادة تمثيل بالذكاء الاصطناعي والرسوم ثلاثية الأبعاد.\nالدراسة: Aureliano et al., PLOS ONE, 2015"
+  },
+  "hi": {
+   "baslik": "अमेज़न के विशाल मगरमच्छ क्यों गायब हुए",
+   "aciklama": "शायद पहले दलदल खत्म हुआ। छोटे वालों में से एक का रिश्तेदार आज भी वहाँ है। पूरी कहानी चैनल पर है।\n\nजानवर AI और 3D से बनाए गए हैं।\nशोध: Aureliano et al., PLOS ONE, 2015"
+  },
+  "id": {
+   "baslik": "Mengapa Buaya Raksasa Amazon Punah",
+   "aciklama": "Kemungkinan rawanya yang hilang lebih dulu. Kerabat salah satu yang kecil masih ada di sana. Cerita lengkapnya ada di channel.\n\nHewan-hewannya adalah rekonstruksi dengan AI dan 3D.\nStudi: Aureliano et al., PLOS ONE, 2015"
+  },
+  "fil": {
+   "baslik": "Bakit Nawala ang mga Higanteng Buwaya ng Amazon",
+   "aciklama": "Malamang na ang latian ang unang nawala. Naroon pa rin ang kamag-anak ng isa sa maliliit. Nasa channel ang buong kuwento.\n\nAng mga hayop ay muling paglalarawan gamit ang AI at 3D.\nPag-aaral: Aureliano et al., PLOS ONE, 2015"
+  },
+  "vi": {
+   "baslik": "Vì sao cá sấu khổng lồ ở Amazon biến mất",
+   "aciklama": "Nhiều khả năng đầm lầy biến mất trước. Họ hàng của một trong những con nhỏ vẫn còn ở đó. Câu chuyện đầy đủ có trên kênh.\n\nCác con vật được dựng lại bằng AI và 3D.\nNghiên cứu: Aureliano et al., PLOS ONE, 2015"
+  },
+  "th": {
+   "baslik": "ทำไมจระเข้ยักษ์แห่งแอมะซอนจึงหายไป",
+   "aciklama": "น่าจะเป็นหนองน้ำที่หายไปก่อน ส่วนญาติของตัวเล็กตัวหนึ่งยังอยู่ที่นั่น เรื่องเต็มอยู่ในช่อง\n\nสัตว์ในคลิปสร้างขึ้นใหม่ด้วย AI และ 3D\nงานวิจัย: Aureliano et al., PLOS ONE, 2015"
+  },
+  "ko": {
+   "baslik": "아마존의 거대 악어는 왜 사라졌을까",
+   "aciklama": "아마 늪이 먼저 사라졌을 겁니다. 작은 녀석 중 하나의 친척은 아직 그곳에 있습니다. 전체 이야기는 채널에 있습니다.\n\n동물은 AI와 3D로 재현한 것입니다.\n연구: Aureliano et al., PLOS ONE, 2015"
+  }
+ },
+ "7": {
+  "en": {
+   "baslik": "The Bite Marks Were Too Small",
+   "aciklama": "The teeth matched, but the marks were too small. The gaps between them gave the answer. The full story is on the channel.\n\nThe animals are a reconstruction made with AI and 3D. 3D model credits are under the full video.\nStudy: Pujos & Salas-Gismondi, Biology Letters, 2020"
+  },
+  "tr": {
+   "baslik": "Diş İzleri Fazla Küçüktü",
+   "aciklama": "Dişler uyuyordu ama izler fazla küçüktü. Cevap, izlerin arasındaki boşluklardan çıktı. Hikâyenin tamamı kanalda.\n\nHayvanlar yapay zekâ ve 3D ile yapılmış bir canlandırma.\nÇalışma: Pujos & Salas-Gismondi, Biology Letters, 2020"
+  },
+  "es": {
+   "baslik": "Las marcas de dientes eran demasiado pequeñas",
+   "aciklama": "Los dientes coincidían, pero las marcas eran demasiado pequeñas. La respuesta estaba en la distancia entre ellas. La historia completa está en el canal.\n\nLos animales son una recreación hecha con IA y 3D.\nEstudio: Pujos & Salas-Gismondi, Biology Letters, 2020"
+  },
+  "pt": {
+   "baslik": "As marcas de dentes eram pequenas demais",
+   "aciklama": "Os dentes batiam, mas as marcas eram pequenas demais. A resposta estava na distância entre elas. A história completa está no canal.\n\nOs animais são uma reconstituição feita com IA e 3D.\nEstudo: Pujos & Salas-Gismondi, Biology Letters, 2020"
+  },
+  "de": {
+   "baslik": "Die Zahnspuren waren zu klein",
+   "aciklama": "Die Zähne passten, aber die Spuren waren zu klein. Die Abstände dazwischen brachten die Antwort. Die ganze Geschichte gibt es auf dem Kanal.\n\nDie Tiere sind eine Rekonstruktion mit KI und 3D.\nStudie: Pujos & Salas-Gismondi, Biology Letters, 2020"
+  },
+  "fr": {
+   "baslik": "Les marques de dents étaient trop petites",
+   "aciklama": "Les dents correspondaient, mais les marques étaient trop petites. La réponse était dans l’écart entre elles. L'histoire complète est sur la chaîne.\n\nLes animaux sont une reconstitution faite avec l'IA et la 3D.\nÉtude: Pujos & Salas-Gismondi, Biology Letters, 2020"
+  },
+  "it": {
+   "baslik": "I segni dei denti erano troppo piccoli",
+   "aciklama": "I denti corrispondevano, ma i segni erano troppo piccoli. La risposta era nella distanza tra uno e l’altro. La storia completa è sul canale.\n\nGli animali sono una ricostruzione fatta con IA e 3D.\nStudio: Pujos & Salas-Gismondi, Biology Letters, 2020"
+  },
+  "ro": {
+   "baslik": "Urmele de dinți erau prea mici",
+   "aciklama": "Dinții se potriveau, dar urmele erau prea mici. Răspunsul era în distanța dintre ele. Povestea completă e pe canal.\n\nAnimalele sunt o reconstituire făcută cu AI și 3D.\nStudiu: Pujos & Salas-Gismondi, Biology Letters, 2020"
+  },
+  "ar": {
+   "baslik": "آثار الأسنان كانت أصغر من اللازم",
+   "aciklama": "الأسنان متطابقة لكن الآثار أصغر من اللازم. وجاء الجواب من المسافات بينها. القصة كاملة على القناة.\n\nالحيوانات إعادة تمثيل بالذكاء الاصطناعي والرسوم ثلاثية الأبعاد.\nالدراسة: Pujos & Salas-Gismondi, Biology Letters, 2020"
+  },
+  "hi": {
+   "baslik": "दाँतों के निशान बहुत छोटे थे",
+   "aciklama": "दाँत मेल खाते थे, लेकिन निशान बहुत छोटे थे। जवाब उनके बीच की दूरी से मिला। पूरी कहानी चैनल पर है।\n\nजानवर AI और 3D से बनाए गए हैं।\nशोध: Pujos & Salas-Gismondi, Biology Letters, 2020"
+  },
+  "id": {
+   "baslik": "Bekas Giginya Terlalu Kecil",
+   "aciklama": "Giginya cocok, tapi bekasnya terlalu kecil. Jawabannya ada pada jarak di antara bekas itu. Cerita lengkapnya ada di channel.\n\nHewan-hewannya adalah rekonstruksi dengan AI dan 3D.\nStudi: Pujos & Salas-Gismondi, Biology Letters, 2020"
+  },
+  "fil": {
+   "baslik": "Masyadong Maliit ang mga Marka ng Ngipin",
+   "aciklama": "Tugma ang mga ngipin, pero masyadong maliit ang mga marka. Nasa pagitan ng mga ito ang sagot. Nasa channel ang buong kuwento.\n\nAng mga hayop ay muling paglalarawan gamit ang AI at 3D.\nPag-aaral: Pujos & Salas-Gismondi, Biology Letters, 2020"
+  },
+  "vi": {
+   "baslik": "Các vết răng quá nhỏ",
+   "aciklama": "Răng thì khớp, nhưng vết răng lại quá nhỏ. Khoảng cách giữa chúng đã cho câu trả lời. Câu chuyện đầy đủ có trên kênh.\n\nCác con vật được dựng lại bằng AI và 3D.\nNghiên cứu: Pujos & Salas-Gismondi, Biology Letters, 2020"
+  },
+  "th": {
+   "baslik": "รอยฟันเล็กเกินไป",
+   "aciklama": "ฟันตรงกัน แต่รอยเล็กเกินไป คำตอบอยู่ที่ระยะห่างระหว่างรอย เรื่องเต็มอยู่ในช่อง\n\nสัตว์ในคลิปสร้างขึ้นใหม่ด้วย AI และ 3D\nงานวิจัย: Pujos & Salas-Gismondi, Biology Letters, 2020"
+  },
+  "ko": {
+   "baslik": "이빨 자국이 너무 작았다",
+   "aciklama": "이빨은 맞았지만 자국이 너무 작았습니다. 답은 자국 사이의 간격에 있었습니다. 전체 이야기는 채널에 있습니다.\n\n동물은 AI와 3D로 재현한 것입니다.\n연구: Pujos & Salas-Gismondi, Biology Letters, 2020"
+  }
+ },
+ "8": {
+  "en": {
+   "baslik": "This Croc Got So Heavy It Changed Its Skeleton",
+   "aciklama": "Crocs today have two bones in the spine that hold up the hips. This giant from Venezuela had three. The full story is on the channel.\n\nThe animals are a reconstruction made with AI and 3D. 3D model credits are under the full video.\nStudy: Aureliano et al., PLOS ONE, 2015; Scheyer et al., eLife, 2019"
+  },
+  "tr": {
+   "baslik": "Bu Timsah O Kadar Ağırlaştı ki İskeleti Değişti",
+   "aciklama": "Bugünkü timsahların omurgasında kalçayı taşıyan 2 kemik var. Venezuela'daki bu devde 3 tane vardı. Hikâyenin tamamı kanalda.\n\nHayvanlar yapay zekâ ve 3D ile yapılmış bir canlandırma.\nÇalışma: Aureliano et al., PLOS ONE, 2015; Scheyer et al., eLife, 2019"
+  },
+  "es": {
+   "baslik": "Este cocodrilo pesaba tanto que le cambió el esqueleto",
+   "aciklama": "Los cocodrilos de hoy tienen 2 vértebras que sostienen la cadera. Este gigante de Venezuela tenía 3. La historia completa está en el canal.\n\nLos animales son una recreación hecha con IA y 3D.\nEstudio: Aureliano et al., PLOS ONE, 2015; Scheyer et al., eLife, 2019"
+  },
+  "pt": {
+   "baslik": "Este crocodilo ficou tão pesado que o esqueleto mudou",
+   "aciklama": "Os crocodilos de hoje têm 2 ossos na coluna que sustentam o quadril. Este gigante da Venezuela tinha 3. A história completa está no canal.\n\nOs animais são uma reconstituição feita com IA e 3D.\nEstudo: Aureliano et al., PLOS ONE, 2015; Scheyer et al., eLife, 2019"
+  },
+  "de": {
+   "baslik": "Dieses Krokodil wurde so schwer, dass sich sein Skelett änderte",
+   "aciklama": "Heutige Krokodile haben 2 Wirbel, die das Becken tragen. Dieser Riese aus Venezuela hatte 3. Die ganze Geschichte gibt es auf dem Kanal.\n\nDie Tiere sind eine Rekonstruktion mit KI und 3D.\nStudie: Aureliano et al., PLOS ONE, 2015; Scheyer et al., eLife, 2019"
+  },
+  "fr": {
+   "baslik": "Ce crocodile est devenu si lourd que son squelette a changé",
+   "aciklama": "Les crocodiles d’aujourd’hui ont 2 vertèbres qui portent le bassin. Ce géant du Venezuela en avait 3. L'histoire complète est sur la chaîne.\n\nLes animaux sont une reconstitution faite avec l'IA et la 3D.\nÉtude: Aureliano et al., PLOS ONE, 2015; Scheyer et al., eLife, 2019"
+  },
+  "it": {
+   "baslik": "Questo coccodrillo era così pesante che il suo scheletro cambiò",
+   "aciklama": "I coccodrilli di oggi hanno 2 vertebre che reggono il bacino. Questo gigante del Venezuela ne aveva 3. La storia completa è sul canale.\n\nGli animali sono una ricostruzione fatta con IA e 3D.\nStudio: Aureliano et al., PLOS ONE, 2015; Scheyer et al., eLife, 2019"
+  },
+  "ro": {
+   "baslik": "Crocodilul ăsta era atât de greu încât i s-a schimbat scheletul",
+   "aciklama": "Crocodilii de azi au 2 vertebre care susțin bazinul. Uriașul ăsta din Venezuela avea 3. Povestea completă e pe canal.\n\nAnimalele sunt o reconstituire făcută cu AI și 3D.\nStudiu: Aureliano et al., PLOS ONE, 2015; Scheyer et al., eLife, 2019"
+  },
+  "ar": {
+   "baslik": "تمساح ثقل وزنه حتى تغيّر هيكله العظمي",
+   "aciklama": "لدى تماسيح اليوم عظمتان في العمود الفقري تحملان الحوض. أما هذا العملاق من فنزويلا فكان لديه 3. القصة كاملة على القناة.\n\nالحيوانات إعادة تمثيل بالذكاء الاصطناعي والرسوم ثلاثية الأبعاد.\nالدراسة: Aureliano et al., PLOS ONE, 2015; Scheyer et al., eLife, 2019"
+  },
+  "hi": {
+   "baslik": "यह मगरमच्छ इतना भारी हुआ कि इसका कंकाल बदल गया",
+   "aciklama": "आज के मगरमच्छों की रीढ़ में 2 हड्डियाँ कूल्हे को सँभालती हैं। वेनेज़ुएला के इस विशाल जीव में 3 थीं। पूरी कहानी चैनल पर है।\n\nजानवर AI और 3D से बनाए गए हैं।\nशोध: Aureliano et al., PLOS ONE, 2015; Scheyer et al., eLife, 2019"
+  },
+  "id": {
+   "baslik": "Buaya Ini Begitu Berat Sampai Kerangkanya Berubah",
+   "aciklama": "Buaya masa kini punya 2 tulang di punggung yang menopang pinggul. Raksasa dari Venezuela ini punya 3. Cerita lengkapnya ada di channel.\n\nHewan-hewannya adalah rekonstruksi dengan AI dan 3D.\nStudi: Aureliano et al., PLOS ONE, 2015; Scheyer et al., eLife, 2019"
+  },
+  "fil": {
+   "baslik": "Sa Bigat ng Buwayang Ito, Nagbago ang Kalansay Nito",
+   "aciklama": "Ang mga buwaya ngayon ay may 2 buto sa gulugod na bumubuhat sa balakang. Ang higanteng ito mula sa Venezuela ay may 3. Nasa channel ang buong kuwento.\n\nAng mga hayop ay muling paglalarawan gamit ang AI at 3D.\nPag-aaral: Aureliano et al., PLOS ONE, 2015; Scheyer et al., eLife, 2019"
+  },
+  "vi": {
+   "baslik": "Con cá sấu này nặng đến mức bộ xương thay đổi",
+   "aciklama": "Cá sấu ngày nay có 2 đốt xương sống đỡ hông. Con khổng lồ ở Venezuela này có 3. Câu chuyện đầy đủ có trên kênh.\n\nCác con vật được dựng lại bằng AI và 3D.\nNghiên cứu: Aureliano et al., PLOS ONE, 2015; Scheyer et al., eLife, 2019"
+  },
+  "th": {
+   "baslik": "จระเข้ตัวนี้หนักจนโครงกระดูกเปลี่ยน",
+   "aciklama": "จระเข้ทุกวันนี้มีกระดูกสันหลัง 2 ข้อที่รับสะโพก แต่ยักษ์จากเวเนซุเอลาตัวนี้มี 3 ข้อ เรื่องเต็มอยู่ในช่อง\n\nสัตว์ในคลิปสร้างขึ้นใหม่ด้วย AI และ 3D\nงานวิจัย: Aureliano et al., PLOS ONE, 2015; Scheyer et al., eLife, 2019"
+  },
+  "ko": {
+   "baslik": "너무 무거워져 골격까지 바뀐 악어",
+   "aciklama": "오늘날 악어는 골반을 받치는 척추뼈가 2개입니다. 베네수엘라의 이 거대 악어는 3개였습니다. 전체 이야기는 채널에 있습니다.\n\n동물은 AI와 3D로 재현한 것입니다.\n연구: Aureliano et al., PLOS ONE, 2015; Scheyer et al., eLife, 2019"
+  }
+ }
+}
