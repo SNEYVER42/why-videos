@@ -1,0 +1,7 @@
+kare 15876 beklenen 15876 sn 661.5
+black_start:19.708333 black_end:20.5 black_duration:0.791667
+lavfi.freezedetect.freeze_start: 140.5
+lavfi.freezedetect.freeze_duration: 1
+lavfi.freezedetect.freeze_end: 141.5
+black_start:588 black_end:588.958333 black_duration:0.958333
+black_start:636.416667 black_end:636.875 black_duration:0.458333

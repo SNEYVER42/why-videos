@@ -1,0 +1,62 @@
+library_of_why_02_voice.mp3 660.2 sn -20.9 LUFS
+muzik/m1.mp3 150.0 sn -19.8 LUFS
+muzik/m2.mp3 85.0 sn -21.1 LUFS
+muzik/m3.mp3 170.0 sn -15.7 LUFS
+muzik/m1.mp3 150.0 sn -19.8 LUFS
+muzik/ova.mp3 20.0 sn -50.0 LUFS
+muzik/depo.mp3 20.0 sn -43.1 LUFS
+muzik/gecis.mp3 1.5 sn -18.9 LUFS
+muzik/kemik.mp3 1.0 sn -25.2 LUFS
+../flow/f01.mp4 6.0 sn -26.2 LUFS
+../flow/f02.mp4 5.0 sn -19.7 LUFS
+../flow/f03.mp4 4.0 sn -20.3 LUFS
+../flow/f04.mp4 6.0 sn -23.4 LUFS
+../flow/f05.mp4 9.0 sn -24.6 LUFS
+../flow/f06.mp4 5.0 sn -23.7 LUFS
+../flow/f07.mp4 4.0 sn -28.8 LUFS
+../flow/f08.mp4 4.0 sn -25.2 LUFS
+../flow/f09.mp4 4.0 sn -32.6 LUFS
+../flow/f10.mp4 4.0 sn -23.0 LUFS
+klip sesi kapalı f11 0.33 0.0
+../flow/f12.mp4 5.0 sn -23.7 LUFS
+klip sesi kapalı f13 0.57 0.01
+../flow/f14.mp4 7.0 sn -24.6 LUFS
+../flow/f15.mp4 4.0 sn -24.2 LUFS
+../flow/f16.mp4 4.0 sn -16.1 LUFS
+../flow/f17.mp4 4.0 sn -21.8 LUFS
+../flow/f18.mp4 4.0 sn -17.9 LUFS
+../flow/f19.mp4 6.0 sn -25.6 LUFS
+../flow/f20.mp4 4.0 sn -29.5 LUFS
+../flow/f21.mp4 5.0 sn -20.1 LUFS
+../flow/f22.mp4 4.0 sn -23.3 LUFS
+../flow/f23.mp4 5.0 sn -25.7 LUFS
+klip sesi kapalı f24 0.42 0.02
+../flow/f25.mp4 5.0 sn -30.4 LUFS
+../flow/f26.mp4 6.0 sn -19.8 LUFS
+klip sesi kapalı f27 0.02 0.26
+../flow/f28.mp4 6.0 sn -40.6 LUFS
+../flow/f29.mp4 7.0 sn -18.0 LUFS
+../flow/f30.mp4 4.0 sn -26.7 LUFS
+klip sesi kapalı f31 0.52 0.01
+../flow/f32.mp4 6.0 sn -27.7 LUFS
+klip sesi kapalı f33 0.3 0.0
+../flow/f34.mp4 5.0 sn -17.3 LUFS
+../flow/f35.mp4 5.0 sn -26.2 LUFS
+../flow/f36.mp4 5.0 sn -22.7 LUFS
+../flow/f37.mp4 5.0 sn -36.9 LUFS
+klip sesi kapalı f38 1 1
+../flow/f39.mp4 7.0 sn -37.2 LUFS
+../flow/f40.mp4 4.0 sn -25.0 LUFS
+tepe 1.1684752702713013
+library_of_why_02_mix.mp3 661.5 sn -15.3 LUFS
+b01 konuşma -21.4 müzik -41.5 ortam -45.6 dB
+b09 konuşma -19.3 müzik -41.9 ortam -45.8 dB
+g08 konuşma -19.8 müzik -39.7 ortam -46.3 dB
+b22 konuşma -19.3 müzik -38.7 ortam -46.2 dB
+f14 konuşma -22.1 müzik -36.6 ortam -33.2 dB
+f20 konuşma -20.0 müzik -32.5 ortam -37.9 dB
+b36 konuşma -21.5 müzik -38.8 ortam -46.9 dB
+b45 konuşma -18.2 müzik -37.6 ortam -46.7 dB
+b56 konuşma -18.7 müzik -37.3 ortam -46.8 dB
+g22 konuşma -19.9 müzik -38.7 ortam -46.6 dB
+f39 konuşma -20.2 müzik -37.3 ortam -36.1 dB
