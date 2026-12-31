@@ -1,0 +1,91 @@
+es: metinle benzerlik 0.974, bitiş 659.1 (İngilizce 658.4)
+ 1 yer    0.2 kayma +0.25 hız 1.00 süre  14.5 | Hace unos ciento cuarenta y siete millones de
+ 2 yer   15.1 kayma +0.00 hız 1.14 süre   4.6 | Para golpearlo ahí, tendrías que meterte deba
+ 3 yer   19.3 kayma +0.00 hız 1.00 süre   9.9 | Lo único que encaja en el agujero es una púa 
+ 4 yer   29.5 kayma +0.02 hız 1.10 süre   2.5 | ¿Entonces cómo llegó esa cola ahí debajo?
+ 5 yer   32.1 kayma +0.00 hız 1.03 süre  27.5 | El esqueleto salió de la tierra en mil noveci
+ 6 yer   59.2 kayma +0.01 hız 1.15 süre   8.4 | El agujero está en la parte de la cadera que 
+ 7 yer   66.7 kayma +0.11 hız 1.00 süre  14.5 | Es redondo y ancho por donde entró la cosa, y
+ 8 yer   81.7 kayma +0.00 hız 1.00 süre  13.7 | Al lado del agujero hay un hueco del tamaño d
+ 9 yer   95.6 kayma +0.04 hız 1.02 süre  16.6 | Si alguna vez te rompiste el brazo, sabes que
+10 yer  112.1 kayma +0.01 hız 1.00 süre  17.4 | En esas rocas hay dientes, y también garras. 
+11 yer  129.9 kayma +0.00 hız 1.00 süre  25.0 | Si de niño tenías dinosaurios de juguete, seg
+12 yer  155.1 kayma +0.11 hız 1.02 süre  26.5 | Los científicos tienen un nombre para esa pun
+13 yer  181.3 kayma +0.01 hız 1.03 süre  18.2 | Estira el brazo hacia un lado, con los dedos 
+14 yer  199.4 kayma +0.00 hız 1.12 süre  10.5 | Un Stegosaurus habría tenido que hacer algo a
+15 yer  209.0 kayma +0.01 hız 1.04 süre  15.4 | Bakker trabaja en el museo de ciencias natura
+16 yer  224.0 kayma +0.02 hız 1.00 süre   6.7 | Según Bakker, el Stegosaurus metió la cola de
+17 yer  231.6 kayma +0.00 hız 1.07 süre   7.3 | Y el agujero no se parece a lo que dejaría un
+18 yer  238.7 kayma +0.01 hız 1.11 süre   7.8 | Bakker está bastante seguro. Le gustan las se
+19 yer  246.0 kayma +0.01 hız 1.15 süre   2.0 | Ahora tú eres el Allosaurus.
+20 yer  248.0 kayma +0.09 hız 1.00 süre  18.1 | Tienes hambre, y hay un montón de carne parad
+21 yer  267.6 kayma +0.00 hız 1.08 süre   6.8 | No lo ves venir. Algo te golpea desde abajo, 
+22 yer  274.2 kayma +0.00 hız 1.01 süre  20.9 | Te alejas caminando. El Stegosaurus sigue ahí
+23 yer  295.2 kayma +0.01 hız 1.07 süre  12.2 | Pero podría contarte la historia de esa herid
+24 yer  306.9 kayma +0.01 hız 1.10 süre   5.4 | Las dos me las inventé. El hueso no puede dec
+25 yer  312.0 kayma +0.01 hız 1.15 süre   3.8 | Pero hay un lugar donde todavía puedes ver co
+26 yer  315.6 kayma +0.15 hız 1.00 süre  26.6 | Está en Utah, cerca de Moab, y son siete huel
+27 yer  343.4 kayma +0.00 hız 1.05 süre  21.3 | Hay otro Allosaurus de Wyoming que sí tiene n
+28 yer  364.0 kayma +0.01 hız 1.05 süre   5.9 | Así que un Allosaurus podía lastimarse bastan
+29 yer  369.8 kayma +0.01 hız 1.00 süre   7.3 | Este agujero también se metió en una discusió
+30 yer  377.7 kayma +0.00 hız 1.00 süre  16.8 | En dos mil veintiuno, dos investigadores de P
+31 yer  394.7 kayma +0.05 hız 1.09 süre  11.4 | Entonces les preguntaron por los huesos lesio
+32 yer  405.5 kayma +0.01 hız 1.00 süre  10.5 | Con un solo hueso no puedo decirte quién tien
+33 yer  416.4 kayma +0.00 hız 1.00 süre   6.4 | Y no es el único hueso así. En Utah hay una c
+34 yer  423.8 kayma +0.00 hız 1.05 süre  22.9 | En dos mil cinco, un equipo publicó un estudi
+35 yer  445.9 kayma +0.00 hız 1.12 süre  17.0 | En la misma cantera había una placa del cuell
+36 yer  461.3 kayma +0.00 hız 1.15 süre  23.8 | El equipo también revisó cincuenta y una púas
+37 yer  482.3 kayma +0.13 hız 1.15 süre   7.4 | Entonces, una púa puede atravesar hueso. En l
+38 yer  489.0 kayma +0.20 hız 1.12 süre  21.6 | Uno de los que estudiaron esas púas había hec
+39 yer  508.4 kayma +0.01 hız 1.08 süre  39.1 | Después lo intentó Heinrich Mallison, en Berl
+40 yer  544.9 kayma +0.02 hız 1.00 süre   9.1 | Pero esa es la cola de un Kentrosaurus, y él 
+41 yer  554.4 kayma +0.00 hız 1.06 süre  23.5 | Volvamos al hueso de Wyoming. En dos mil cato
+42 yer  576.9 kayma +0.02 hız 1.02 süre  19.7 | Un experto en lesiones de fósiles no tiene ni
+43 yer  596.4 kayma +0.02 hız 1.03 süre  22.7 | Entonces: hay un agujero en el hueso, se hizo
+44 yer  618.7 kayma +0.01 hız 1.15 süre   9.7 | Cuando ese Allosaurus se alejó cojeando, habí
+45 yer  627.3 kayma +0.49 hız 1.10 süre  19.5 | Pero en el museo de Denver hay otro Stegosaur
+46 yer  645.3 kayma +0.01 hız 1.00 süre   9.8 | Y no sabemos quién empezó. Todos dicen que el
+47 yer  655.9 kayma +0.00 hız 1.09 süre   3.5 | Así que quizá ese día, el herbívoro golpeó pr
+--- farklı duyulanlar
+"ciento cuarenta y siete" -> "147"
+"allosaurus" -> "alosaurus"
+"mil novecientos noventa y nueve" -> "1999"
+"albany" -> "aldany"
+"allosaurus" -> "alosaurus"
+"quince" -> "15"
+"bakker" -> "backer"
+"bakker" -> "backer"
+"noventa" -> "90"
+"allosaurus" -> "halosaurus"
+"ciento cuarenta" -> "140"
+"estegosaurio" -> "stegosaurio"
+"allosaurus" -> "halosaurus"
+"allosaurus" -> "halosaurus"
+"a quien" -> "aqui en"
+"ciento cincuenta" -> "150"
+"allosaurus" -> "alosaurus"
+"allosaurus" -> "alosaurus"
+"diecisiete" -> "17"
+"diecinueve" -> "19"
+"allosaurus" -> "alosaurus"
+"allosaurus" -> "alosaurus"
+"dos mil veintiuno" -> "2021"
+"allosaurus" -> "alosaurus"
+"clevelandlloyd" -> "cleveland lloyd"
+"allosaurus" -> "alosaurus"
+"dos mil cinco" -> "2005"
+"estegosaurio" -> "stegosaurus"
+"allosaurus" -> "alosaurus"
+"allosaurus" -> "alosaurus"
+"mallison" -> "mallesen"
+"kentrosaurus" -> "centrosaurus"
+"mallison" -> "mallesen"
+"ciento cuarenta y cinco" -> "145"
+"kentrosaurus" -> "centrosaurus"
+"dos mil catorce" -> "2014"
+"a" -> ""
+"brusatte" -> "brussati"
+"allosaurus" -> "alosaurus"
+"allosaurus" -> "alosaurus"
+"otro stegosaurus" -> "otros estegosaurus"
+"allosaurus" -> "alosaurus"
