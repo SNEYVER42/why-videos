@@ -26,5 +26,5 @@ const dil=async(n,k)=>{adim=k+' altyazı';
  if(!L())await ac(k);const kb=[...L().querySelectorAll('#textbox')].filter(gor),m=J[n][k];yaz(kb[0],m.baslik);await uy(300);yaz(kb[1],m.aciklama);await uy(500);
  if(nm(kb[0].innerText)!=nm(m.baslik)||nm(kb[1].innerText)!=nm(m.aciklama)||!L().innerText.trim().startsWith(DL[k]))throw 'metin uymuyor';
  (await bek(()=>dgm(L(),'Güncelle'))).click();await bek(()=>!L(),60000);await bek(()=>/Yayınlandı/.test(satir(DL[k]).innerText),25000)};
-w.hepsi1=async n=>{w.olan=[];w.bitti='';w.adim='';w.J=await (await fetch(RW+'diller3_8.json')).json();for(const k in DL)try{await dil(n,k);olan.push(k)}catch(e){bitti='HATA '+k+' '+adim+' '+e+' '+(P().at(-1)?.innerText||'').slice(0,150);return}bitti='BITTI'};
+w.hepsi1=async n=>{w.olan=[];w.bitti='';w.adim='';w.J=await (await fetch(RW+(n>8?'diller9_14.json':'diller3_8.json'))).json();for(const k in DL)try{await dil(n,k);olan.push(k)}catch(e){bitti='HATA '+k+' '+adim+' '+e+' '+(P().at(-1)?.innerText||'').slice(0,150);return}bitti='BITTI'};
 w.hepsi=async n=>{for(let i=0;i<4;i++){await hepsi1(n);if(bitti=='BITTI')return;await uy(4000)}}})(); // sekme arkadayken pencere geç açılabiliyor, 4 kez dener
