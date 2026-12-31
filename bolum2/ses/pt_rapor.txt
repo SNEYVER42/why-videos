@@ -1,0 +1,117 @@
+pt: metinle benzerlik 0.953, bitiş 659.4 (İngilizce 658.4)
+ 1 yer    0.2 kayma +0.25 hız 1.00 süre  14.5 | Há uns cento e quarenta e sete milhões de ano
+ 2 yer   15.1 kayma +0.00 hız 1.15 süre   5.0 | Para acertar ali, você teria que entrar embai
+ 3 yer   19.7 kayma +0.32 hız 1.09 süre  10.5 | A única coisa que encaixa no buraco é um espi
+ 4 yer   29.5 kayma +0.00 hız 1.15 süre   2.8 | Então como essa cauda foi parar ali embaixo?
+ 5 yer   32.2 kayma +0.13 hız 1.12 süre  29.9 | O esqueleto saiu da terra em mil novecentos e
+ 6 yer   59.2 kayma +0.02 hız 1.11 süre   7.9 | O buraco fica na parte do quadril que aponta 
+ 7 yer   66.6 kayma +0.01 hız 1.02 süre  15.2 | Ele é redondo e largo do lado por onde a cois
+ 8 yer   81.7 kayma +0.01 hız 1.00 süre  13.3 | Ao lado do buraco tem uma cavidade do tamanho
+ 9 yer   95.6 kayma +0.00 hız 1.03 süre  16.8 | Se você já quebrou o braço, sabe que o osso c
+10 yer  112.1 kayma +0.01 hız 1.01 süre  17.6 | Naquelas rochas tem dentes, e tem garras tamb
+11 yer  129.9 kayma +0.00 hız 1.03 süre  25.6 | Se você teve dinossauros de brinquedo, devia 
+12 yer  155.0 kayma +0.02 hız 1.04 süre  27.0 | Os cientistas têm um nome para essa ponta da 
+13 yer  181.3 kayma +0.00 hız 1.12 süre  19.9 | Estique o braço para o lado, com os dedos apo
+14 yer  199.4 kayma +0.01 hız 1.05 süre   9.8 | Um Stegosaurus teria que fazer algo assim. A 
+15 yer  209.0 kayma +0.00 hız 1.03 süre  15.2 | Bakker trabalha no museu de ciências naturais
+16 yer  224.0 kayma +0.01 hız 1.00 süre   7.2 | Então, para Bakker, o Stegosaurus enfiou a ca
+17 yer  231.6 kayma +0.00 hız 1.04 süre   7.2 | E o buraco não parece o que uma grande pancad
+18 yer  238.7 kayma +0.01 hız 1.05 süre   7.4 | Bakker tem bastante certeza. Ele é fã de séri
+19 yer  246.0 kayma +0.01 hız 1.15 süre   2.2 | Agora você é o Allosaurus.
+20 yer  248.1 kayma +0.18 hız 1.06 süre  20.4 | Você está com fome, e tem um monte de carne p
+21 yer  267.6 kayma +0.01 hız 1.15 süre   7.5 | Você não vê chegando. Alguma coisa te acerta 
+22 yer  274.4 kayma +0.20 hız 1.01 süre  20.8 | Você vai embora andando. O Stegosaurus contin
+23 yer  295.2 kayma +0.00 hız 1.12 süre  12.8 | Mas eu poderia contar a história dessa ferida
+24 yer  306.9 kayma +0.02 hız 1.12 süre   5.5 | As duas eu inventei. O osso não tem como dize
+25 yer  312.0 kayma +0.00 hız 1.09 süre   3.4 | Mas tem um lugar onde você ainda pode ver um 
+26 yer  315.4 kayma +0.01 hız 1.00 süre  26.9 | Fica em Utah, perto de Moab, e são sete pegad
+27 yer  343.4 kayma +0.00 hız 1.01 süre  20.6 | Tem outro Allosaurus de Wyoming que tem nome,
+28 yer  364.0 kayma +0.01 hız 1.11 süre   6.2 | Então um Allosaurus podia se machucar feio e 
+29 yer  369.8 kayma +0.00 hız 1.00 süre   7.3 | Este buraco também entrou numa discussão mais
+30 yer  377.7 kayma +0.00 hız 1.07 süre  17.9 | Em dois mil e vinte e um, dois pesquisadores 
+31 yer  394.7 kayma +0.01 hız 1.10 süre  11.6 | Aí perguntaram a eles sobre os ossos machucad
+32 yer  405.5 kayma +0.01 hız 1.00 süre  10.6 | Com um osso só, não dá para eu dizer quem tem
+33 yer  416.4 kayma +0.00 hız 1.00 süre   6.8 | E não é o único osso assim. Em Utah tem uma p
+34 yer  423.8 kayma +0.00 hız 1.08 süre  23.6 | Em dois mil e cinco, uma equipe publicou um e
+35 yer  445.9 kayma +0.01 hız 1.11 süre  16.8 | Na mesma pedreira tinha uma placa do pescoço 
+36 yer  461.3 kayma +0.02 hız 1.14 süre  23.5 | A equipe também examinou cinquenta e um espin
+37 yer  482.2 kayma +0.01 hız 1.15 süre   7.8 | Então um espinho consegue atravessar osso. O 
+38 yer  489.2 kayma +0.44 hız 1.15 süre  22.6 | Uma das pessoas que estudaram esses espinhos 
+39 yer  509.1 kayma +0.70 hız 1.12 süre  39.9 | Aí o Heinrich Mallison, em Berlim, resolveu t
+40 yer  544.9 kayma +0.01 hız 1.07 süre   9.8 | Mas essa é a cauda de um Kentrosaurus, e ele 
+41 yer  554.4 kayma +0.01 hız 1.05 süre  23.3 | De volta ao osso de Wyoming. Em dois mil e ca
+42 yer  576.8 kayma +0.01 hız 1.04 süre  20.1 | Um especialista em lesões de fósseis não tem 
+43 yer  596.4 kayma +0.01 hız 1.03 süre  22.7 | Então tem um buraco no osso, ele foi feito de
+44 yer  618.7 kayma +0.01 hız 1.15 süre   9.2 | Quando aquele Allosaurus foi embora mancando,
+45 yer  627.0 kayma +0.12 hız 1.07 süre  19.5 | Mas no museu de Denver tem outro Stegosaurus.
+46 yer  645.3 kayma +0.02 hız 1.08 süre  11.1 | E a gente não sabe quem começou. Todo mundo d
+47 yer  655.9 kayma +0.01 hız 1.15 süre   4.0 | Então talvez, naquele dia, o herbívoro tenha 
+--- farklı duyulanlar
+"uns cento e quarenta e sete" -> "um 147"
+"allosaurus" -> "halossaurus"
+"tres" -> "3"
+"um stegosaurus" -> "uns tegosauros"
+"mil novecentos e noventa e nove" -> "1999"
+"allosaurus" -> "halossaurus"
+"quinze" -> "15"
+"o" -> ""
+"beisebol" -> "baseball"
+"bakker" -> "becker"
+"bakker" -> "becker"
+"stegosaurus" -> "estegossauros"
+"noventa" -> "90"
+"allosaurus" -> "alossauro"
+"cento e quarenta" -> "140"
+"um stegosaurus" -> "uns tegosauros"
+"bakker" -> "bacher"
+"bakker" -> "bacher"
+"stegosaurus" -> "estegossauro"
+"allosaurus" -> "alossauro"
+"bakker" -> "bacher"
+"allosaurus" -> "alossauro"
+"o stegosaurus continua" -> "os estegossauros continuam"
+"comprido" -> "cumprido"
+"um stegosaurus" -> "uns estegossauros"
+"cento e cinquenta" -> "150"
+"a" -> ""
+"sete quilometros" -> "7 km"
+"allosaurus" -> "halossauros"
+"allosaurus" -> "halossauros"
+"dezessete" -> "17"
+"dezenove" -> "19"
+"allosaurus" -> "halossauros"
+"allosaurus" -> "halossauros"
+"dois mil e vinte e um" -> "2021"
+"tres" -> "3"
+"um stegosaurus" -> "uns halossauros"
+"para" -> "pra"
+"aquele stegosaurus" -> "aqueles halossauros"
+"allosaurus" -> "halossauros"
+"clevelandlloyd" -> "cleveland lloyd"
+"allosaurus" -> "halossauros"
+"dois mil e cinco" -> "2005"
+"quatro centimetros" -> "4 cm"
+"allosaurus" -> "halossauro"
+"stegosaurus" -> "estegossauro"
+"allosaurus" -> "halossauro"
+"stegosaurus" -> "estegossauro"
+"cinquenta e um" -> "51"
+"um" -> "1"
+"dez" -> "10"
+"uns cinco" -> "um 5"
+"stegosaurus" -> "estegossauros"
+"mallison" -> "mallesen"
+"o stegosaurus tinha" -> "os estegossauros tinham"
+"kentrosaurus" -> "kentrossaurus"
+"quatro" -> "4"
+"mallison" -> "mallesen"
+"cento e quarenta e cinco quilometros" -> "145 km"
+"kentrosaurus" -> "kentrossaurus"
+"dois mil e catorze" -> "2014"
+"o" -> ""
+"aonde" -> "onde"
+"brusatte" -> "bursari"
+"allosaurus" -> "alossauro"
+"allosaurus" -> "alossauro"
+"outro stegosaurus" -> "outros estegossauros"
+"allosaurus" -> "alossauro"
