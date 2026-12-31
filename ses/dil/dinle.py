@@ -1,8 +1,11 @@
-# Şüpheli yerleri büyük modelle yeniden dinler: dil bas son
-import subprocess as sp,numpy as np,os
+# Short dublajlarını (shorts/ses) büyük modelle dinler, beklenen metinle karşılaştırır -> shorts/ses/dinle.txt
+import sys,os,io,contextlib,difflib,glob
+os.chdir(os.path.dirname(os.path.abspath(__file__))+'/../../shorts');sys.path.insert(0,'.');import dublaj
 from faster_whisper import WhisperModel
-os.chdir(os.path.dirname(os.path.abspath(__file__)));m=WhisperModel('large-v3',compute_type='int8')
-with open('dinle.txt','w') as f:
-    for d,a,b in(('pt',394.5,406),('pt',405.3,416.5),('pt',318,323),('es',227,235)):
-        x=np.frombuffer(sp.run(['ffmpeg','-v','error','-ss',str(a),'-t',str(b-a),'-i',f'../../bolum2/ses/{d}_voice.mp3','-f','f32le','-ac','1','-ar','16000','-'],capture_output=True,check=True).stdout,np.float32)
-        t=' '.join(s.text for s in m.transcribe(x,language=d)[0]);print(d,a,b,t);print(d,a,b,t,file=f)
+m=WhisperModel('large-v3',compute_type='int8')
+with open('ses/dinle.txt','w') as f:
+    for p in sorted(glob.glob('ses/*.mp3'),key=lambda p:(int(p[4:].split('_')[0]),p)):
+        n,d=p[4:-4].split('_');t=' '.join(s.text for s in m.transcribe(p,language=d)[0])
+        with contextlib.redirect_stdout(io.StringIO()):_,W,C=dublaj.yerler(n,d,'../bolum2/' if int(n)>8 else '../',.5 if int(n)>8 else 3.6)
+        B=' '.join(w[0] for s,e,_,_ in C.values() for w in W[s:e+1]);a,b=[[dublaj.nn(x) for x in q.split()] for q in(B,t)];S=difflib.SequenceMatcher(None,a,b,autojunk=False)
+        r=f'{n} {d} benzerlik {S.ratio():.2f} | '+'; '.join(f'{" ".join(a[i:j])} -> {" ".join(b[k:l])}' for o,i,j,k,l in S.get_opcodes() if o!='equal');print(r);print(r,file=f)

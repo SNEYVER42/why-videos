@@ -46,6 +46,9 @@ v=ac(f'{KOK}ses/{SESM}.mp3',-16);v=np.concatenate([np.zeros((int(ON*SR),2),np.fl
 V=np.zeros((N,2),np.float32)
 for (a,b),o in zip(P,BAS):
     x=v[int(a*SR):int(b*SR)].copy();f=int(.012*SR);r=np.linspace(0,1,f)[:,None];x[:f]*=r;x[-f:]*=r[::-1];i=int(o*SR);n=min(len(x),N-i);V[i:i+n]+=x[:n]
+DIL=next((x[6:] for x in sys.argv if x.startswith('--dil=')),'')
+if DIL:
+    import dublaj;V,DZ=dublaj.ses(NO,DIL,KOK,ON,SURE,ac,SR,N);json.dump(DZ,open(f'ses/{NO}_{DIL}.json','w'))
 M=dongu(ac(f'{KOK}ses/muzik/{MUZ[0]}.mp3',-29,MUZ[1],45));E=dongu(ac(f'{KOK}ses/muzik/{ORT}.mp3',-35))
 K={}
 if not B2:q=open('../film/kurgu.py').read();exec('import os\n'+q[q.index('A=lambda'):q.index('YAZI=')],K)
@@ -63,7 +66,8 @@ b=SR//20;r=np.sqrt((V[:N//b*b,0].reshape(-1,b)**2).mean(1));g=np.zeros_like(r);u
 for i,y in enumerate(r):u+=(float(y>.012)-u)*(.35 if y>.012 else .05);g[i]=u
 g=np.interp(np.arange(N),np.arange(len(g))*b+b/2,g).astype(np.float32)[:,None]
 Y=(V+M*10**(-4*g/20)+E*10**(-2*g/20)).astype(np.float32)
-sp.run(['ffmpeg','-y','-v','error','-f','f32le','-ac','2','-ar',str(SR),'-i','-','-af','volume=1.5dB,alimiter=limit=0.82:level=disabled',f'/tmp/k/{NO}.wav'],input=Y.tobytes(),check=True)
+sp.run(['ffmpeg','-y','-v','error','-f','f32le','-ac','2','-ar',str(SR),'-i','-','-af','volume=1.5dB,alimiter=limit=0.82:level=disabled',*(['-b:a','256k',f'ses/{NO}_{DIL}.mp3'] if DIL else [f'/tmp/k/{NO}.wav'])],input=Y.tobytes(),check=True)
+if DIL:sys.exit()
 f=[];o=0
 for n,(e,a,x0,x1,z0,z1,yc,h,*ek) in enumerate(C):
     k=round(e*24)-round(o*24);o=e
