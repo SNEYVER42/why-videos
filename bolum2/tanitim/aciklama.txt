@@ -1,0 +1,27 @@
+There's a hole in the hip of an Allosaurus from Wyoming. Something went in from underneath. The only thing around with a spike that shape was a Stegosaurus, and its tail spikes point sideways.
+
+0:00 A limping Allosaurus
+0:32 The hole
+1:52 One suspect left
+3:01 Your arm can't do this
+4:06 Now you're the Allosaurus
+5:12 Big Al
+5:38 Hunter or scavenger?
+6:25 Two more bones
+7:31 Could the tail get there?
+8:43 How sure can we be?
+9:47 The other animal
+
+STUDIES
+The Wyoming Allosaurus (Bakker and others, GSA meeting, 2014): https://gsa.confex.com/gsa/2014AM/webprogram/Paper247355.html
+News stories about it: https://www.sciencenews.org/article/stegosaurus-landed-low-blow-dino-brawl and https://www.snexplores.org/article/spiked-tail-rescue
+Allosaurus as a scavenger (Pahl and Ruedas, Ecological Modelling, 2023): https://pdxscholar.library.pdx.edu/bio_fac/417/
+The bitten plate and the pierced tail bone (Carpenter and others, 2005), Smithsonian story: https://www.smithsonianmag.com/science-nature/watch-out-for-that-thagomizer-98891562/
+The Kentrosaurus tail model (Mallison, Palaeontologia Electronica, 2011): https://palaeo-electronica.org/2011_2/255/255.pdf
+
+HOW IT WAS MADE
+The scenes are 3D models and AI-generated images and clips. The narrator is an AI voice. The animals and the attack are reconstructions, not real footage.
+
+3D MODELS AND MAPS
+Stegosaurus skeleton: Artec 3D, CC BY 4.0, changed. Allosaurus skeleton: Osaka Museum of Natural History, CC BY 4.0, changed. Both on sketchfab.com. Stegosaurus tail spike: Smithsonian, CC0. Car: Khronos Group, CC BY 4.0, changed. Maps: NASA Blue Marble, Terrain Tiles, Natural Earth.
+License: https://creativecommons.org/licenses/by/4.0/

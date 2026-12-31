@@ -191,10 +191,10 @@ g27: BU SAHNE ÇİZİM. Eski bir müzenin duvarındaki büyük, solmuş, çatlak
 
 ## f01: Uçsuz kuru ova, akşamüstü, ufukta tek başına topallayan Allosaurus, çok uzak plan
 
-8 sn, filmde 0:00, ek: allo
+6 sn, filmde 0:00, ek: allo
 
 ```
-DURATION: 8 seconds. FORMAT: horizontal 16:9.
+DURATION: 6 seconds. FORMAT: horizontal 16:9.
 REFERENCE: Use the attached image 'allo' as the exact look of the Allosaurus. Take only the animal from it, not the background.
 SCENE: Extreme wide view of a dry dusty Late Jurassic plain with scattered ferns and distant conifer trees, low late afternoon sun. The plain and the sky fill almost the whole frame. the Allosaurus from the attached image 'allo' is very far away near the horizon, tiny, not wider than one tenth of the frame. It is the only animal on the whole plain.
 ACTION: It walks slowly from left to right and limps: with every second step its body dips and its head drops a little. A little dust rises behind it.
@@ -210,7 +210,7 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f02: Yer hizasından, üzerinden geçen dev Allosaurus'un karnı ve bacakları
 
-5 sn, filmde 0:14, ek: allo
+5 sn, filmde 0:13, ek: allo
 
 ```
 DURATION: 5 seconds. FORMAT: horizontal 16:9.
@@ -229,7 +229,7 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f03: Tozun içinde ağır ağır sallanan Stegosaurus kuyruğu, arkadan yakın plan
 
-4 sn, filmde 0:29, ek: stego
+4 sn, filmde 0:27, ek: stego
 
 ```
 DURATION: 4 seconds. FORMAT: horizontal 16:9.
@@ -248,10 +248,10 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f04: Yetişkin Allosaurus sırttan sabah ışığına çıkar, başını kaldırır
 
-7 sn, filmde 0:36, ek: allo
+6 sn, filmde 0:33, ek: allo
 
 ```
-DURATION: 7 seconds. FORMAT: horizontal 16:9.
+DURATION: 6 seconds. FORMAT: horizontal 16:9.
 REFERENCE: Use the attached image 'allo' as the exact look of the Allosaurus. Take only the animal from it, not the background.
 SCENE: A low ridge above a dry dusty Late Jurassic plain with scattered ferns and distant conifer trees at sunrise, thin golden mist in the valley. the Allosaurus from the attached image 'allo', healthy, walks up from behind the ridge.
 ACTION: It reaches the top with firm even steps, stops, and slowly raises its head to look over the valley. It is not limping.
@@ -267,7 +267,7 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f05: Rodeo alanı, toz, uzun boynuzlu boğa kapıdan fırlar, insan yok
 
-9 sn, filmde 1:27, görsel yok
+9 sn, filmde 1:28, görsel yok
 
 ```
 DURATION: 9 seconds. FORMAT: horizontal 16:9.
@@ -284,7 +284,7 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f06: Aksayan arka ayak çamura basar, iz kayık kalır, yakın plan
 
-5 sn, filmde 1:47, ek: allo
+5 sn, filmde 1:49, ek: allo
 
 ```
 DURATION: 5 seconds. FORMAT: horizontal 16:9.
@@ -303,7 +303,7 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f07: Stegosaurus eğreltiotu yer, küçük baş yakın planda
 
-4 sn, filmde 2:16, ek: stego
+4 sn, filmde 2:18, ek: stego
 
 ```
 DURATION: 4 seconds. FORMAT: horizontal 16:9.
@@ -322,7 +322,7 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f08: Stegosaurus arkadan, kuyruğunu kaldırıp yavaşça kıvırır
 
-4 sn, filmde 3:19, ek: stego
+4 sn, filmde 3:20, ek: stego
 
 ```
 DURATION: 4 seconds. FORMAT: horizontal 16:9.
@@ -341,7 +341,7 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f09: Maymun kuyruğu dala dolanır, yakın plan
 
-4 sn, filmde 3:36, görsel yok
+4 sn, filmde 3:37, görsel yok
 
 ```
 DURATION: 4 seconds. FORMAT: horizontal 16:9.
@@ -377,7 +377,7 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f11: Avcının gözü çok yakın, göz bebeği daralır
 
-5 sn, filmde 4:07, ek: allo
+5 sn, filmde 4:06, ek: allo
 
 ```
 DURATION: 5 seconds. FORMAT: horizontal 16:9.
@@ -434,10 +434,10 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f14: Gözden: hayvanın çevresinde dönerek boynuna yaklaşma
 
-6 sn, filmde 4:19, ek: stego
+7 sn, filmde 4:19, ek: stego
 
 ```
-DURATION: 6 seconds. FORMAT: horizontal 16:9.
+DURATION: 7 seconds. FORMAT: horizontal 16:9.
 REFERENCE: Use the attached image 'stego' as the exact look of the Stegosaurus. Take only the animal from it, not the background.
 SCENE: Low view close beside the Stegosaurus from the attached image 'stego', looking slightly up along its body from the hips toward the shoulders. The big plates stand against the bright sky, sunlight comes through the trees.
 ACTION: The Stegosaurus stands still and only breathes. The camera moves slowly forward along its side, past the belly and the front leg, and ends at the base of the neck.
@@ -491,7 +491,7 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f17: Kuşlar ağaçlardan topluca havalanır, uzak plan
 
-4 sn, filmde 4:28, görsel yok
+4 sn, filmde 4:29, görsel yok
 
 ```
 DURATION: 4 seconds. FORMAT: horizontal 16:9.
@@ -528,10 +528,10 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f19: Allosaurus kameradan uzağa topallar, solda bulanık Stegosaurus hâlâ ayakta
 
-7 sn, filmde 4:34, ek: allo, stego
+6 sn, filmde 4:34, ek: allo, stego
 
 ```
-DURATION: 7 seconds. FORMAT: horizontal 16:9.
+DURATION: 6 seconds. FORMAT: horizontal 16:9.
 REFERENCE: Use the attached image 'allo' as the exact look of the Allosaurus. Take only the animal from it, not the background.
 REFERENCE: Use the attached image 'stego' as the exact look of the Stegosaurus. Take only the animal from it, not the background.
 SCENE: Wide view on a dry dusty Late Jurassic plain with scattered ferns and distant conifer trees in warm afternoon light. the Stegosaurus from the attached image 'stego' stands in the left foreground, cut by the left edge of the frame, only its shoulder, neck and head visible, out of focus. Far behind it, on the right half of the frame, the Allosaurus from the attached image 'allo' is seen from behind with a wide empty space between the two animals. The tail of the Allosaurus is long, smooth and bare, it has no spikes. Only the Stegosaurus has tail spikes.
@@ -548,7 +548,7 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f20: Alacakaranlıkta yere çökmüş, soluyan Allosaurus
 
-4 sn, filmde 4:40, ek: allo
+4 sn, filmde 4:39, ek: allo
 
 ```
 DURATION: 4 seconds. FORMAT: horizontal 16:9.
@@ -643,7 +643,7 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f25: Genç ve zayıf bir Allosaurus kurumuş nehir yatağında yürür
 
-5 sn, filmde 5:48, görsel yok
+5 sn, filmde 5:47, görsel yok
 
 ```
 DURATION: 5 seconds. FORMAT: horizontal 16:9.
@@ -661,10 +661,10 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f26: Yağmurda aksayarak yürüyen Allosaurus, gece şimşeği
 
-7 sn, filmde 6:03, görsel yok
+6 sn, filmde 6:03, görsel yok
 
 ```
-DURATION: 7 seconds. FORMAT: horizontal 16:9.
+DURATION: 6 seconds. FORMAT: horizontal 16:9.
 SCENE: Night rain on an open plain, seen from the side. A large dark grey green Allosaurus walks through shallow puddles, wet skin shining.
 ACTION: It walks on with a slight limp on its left hind leg. A lightning flash far behind lights up the whole animal for a moment.
 CAMERA: Low camera, slow side follow, animal clearly visible.
@@ -679,7 +679,7 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f27: Uzun boyunlu dev otçul sürüsü ovadan geçer, yer titrer
 
-4 sn, filmde 6:22, görsel yok
+4 sn, filmde 6:19, görsel yok
 
 ```
 DURATION: 4 seconds. FORMAT: horizontal 16:9.
@@ -697,10 +697,10 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f28: Yerde dev bir otçul leşi, uzaktan, tepesinde uçan sürüngenler (kansız)
 
-5 sn, filmde 6:25, görsel yok
+6 sn, filmde 6:22, görsel yok
 
 ```
-DURATION: 5 seconds. FORMAT: horizontal 16:9.
+DURATION: 6 seconds. FORMAT: horizontal 16:9.
 SCENE: High wide view of a dry plain in evening light. A dead gigantic long necked sauropod lies on its side far away, clean and intact, like a small grey hill. No wounds, no blood. High above it a few small early pterosaurs, each about as big as a crow, with a smooth round head without any crest, a short neck and a long thin tail circle, tiny against the sky.
 ACTION: They keep circling slowly high in the air. None of them lands.
 CAMERA: Very slow flight closer, staying far away.
@@ -715,10 +715,10 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f29: İki Allosaurus leşin iki yanında durur, birbirine hırlar
 
-6 sn, filmde 6:29, görsel yok
+7 sn, filmde 6:27, görsel yok
 
 ```
-DURATION: 6 seconds. FORMAT: horizontal 16:9.
+DURATION: 7 seconds. FORMAT: horizontal 16:9.
 SCENE: Two adult Allosaurus with different colors, one reddish brown, one dark grey, stand face to face on both sides of the large grey back of a dead sauropod that is only partly visible in the foreground. No blood.
 ACTION: They lower their heads, stretch their necks toward each other and growl. The grey one takes one step back.
 CAMERA: Still camera at eye level of the animals.
@@ -733,10 +733,10 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f30: Allosaurus uzaktan Stegosaurus'a bakar, yolunu değiştirir
 
-5 sn, filmde 6:41, ek: allo, stego
+4 sn, filmde 6:40, ek: allo, stego
 
 ```
-DURATION: 5 seconds. FORMAT: horizontal 16:9.
+DURATION: 4 seconds. FORMAT: horizontal 16:9.
 REFERENCE: Use the attached image 'allo' as the exact look of the Allosaurus. Take only the animal from it, not the background.
 REFERENCE: Use the attached image 'stego' as the exact look of the Stegosaurus. Take only the animal from it, not the background.
 SCENE: Very wide side view on a dry dusty Late Jurassic plain with scattered ferns and distant conifer trees. the Stegosaurus from the attached image 'stego' stands far away on the right, small in the frame, its tail toward the left. the Allosaurus from the attached image 'allo', healthy, is near the left edge, facing left, away from the Stegosaurus. More than half of the frame between them is empty ground. The tail of the Allosaurus is long, smooth and bare, it has no spikes. Only the Stegosaurus has tail spikes.
@@ -753,7 +753,7 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f31: İki hayvan burun buruna kadar yakın, donmuş an, aralarında toz
 
-9 sn, filmde 6:48, ek: allo, stego
+9 sn, filmde 6:47, ek: allo, stego
 
 ```
 DURATION: 9 seconds. FORMAT: horizontal 16:9.
@@ -773,7 +773,7 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f32: Kuyruğu eğri yaralı başka bir Allosaurus, nehir kıyısında, diri
 
-6 sn, filmde 7:20, görsel yok
+6 sn, filmde 7:18, görsel yok
 
 ```
 DURATION: 6 seconds. FORMAT: horizontal 16:9.
@@ -791,7 +791,7 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f33: Yerde yatan Stegosaurus, avcı plakanın kenarını çekiştirir (kansız, uzak)
 
-7 sn, filmde 7:34, ek: allo
+7 sn, filmde 7:33, ek: allo
 
 ```
 DURATION: 7 seconds. FORMAT: horizontal 16:9.
@@ -810,7 +810,7 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f34: Stegosaurus kuyruğunu kuru bir ağaç gövdesine vurur, kıymıklar uçar
 
-5 sn, filmde 7:49, ek: stego
+5 sn, filmde 7:46, ek: stego
 
 ```
 DURATION: 5 seconds. FORMAT: horizontal 16:9.
@@ -829,10 +829,10 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f35: Kentrosaurus kıyı ormanında, omuz ve kuyruk dikenleriyle, daha küçük
 
-6 sn, filmde 8:32, görsel yok
+5 sn, filmde 8:28, görsel yok
 
 ```
-DURATION: 6 seconds. FORMAT: horizontal 16:9.
+DURATION: 5 seconds. FORMAT: horizontal 16:9.
 SCENE: A coastal forest of ferns and conifers in Late Jurassic Africa, humid bright light, the sea visible behind the trees. A Kentrosaurus, four and a half meters long, brown with cream stripes, small plates on the neck and front back, long pairs of spikes on the rear back and tail, and one long spike on each shoulder.
 ACTION: It walks through the ferns from right to left, stops and swings its spiked tail once slowly in a wide arc.
 CAMERA: Smooth side view, whole animal in frame.
@@ -847,7 +847,7 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f36: Açılıştaki ova, farklı açı: hayvan uzaklaşırken kamera geldiği yöne döner
 
-5 sn, filmde 10:18, ek: allo
+5 sn, filmde 10:17, ek: allo
 
 ```
 DURATION: 5 seconds. FORMAT: horizontal 16:9.
@@ -902,10 +902,10 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f39: Bugün: karlı çayırda bizon başını kaldırıp kameraya bakar
 
-6 sn, filmde 10:50, görsel yok
+7 sn, filmde 10:50, görsel yok
 
 ```
-DURATION: 6 seconds. FORMAT: horizontal 16:9.
+DURATION: 7 seconds. FORMAT: horizontal 16:9.
 SCENE: Present day. A snowy meadow in Yellowstone in clear cold morning light. A large American bison stands sideways about ten meters away, snow on its head and shoulders, steam from its nose.
 ACTION: It stops eating, raises its heavy head slowly and looks straight into the camera. It does not move closer.
 CAMERA: Still camera, long lens.
@@ -919,10 +919,10 @@ SOUND RULE: Only the natural sounds listed. No voices, no music.
 
 ## f40: Stegosaurus çalıdan çıkar, durur, kuyruğu kalkar, siyaha geçiş
 
-5 sn, filmde 10:55, ek: stego
+4 sn, filmde 10:56, ek: stego
 
 ```
-DURATION: 5 seconds. FORMAT: horizontal 16:9.
+DURATION: 4 seconds. FORMAT: horizontal 16:9.
 REFERENCE: Use the attached image 'stego' as the exact look of the Stegosaurus. Take only the animal from it, not the background.
 SCENE: Evening light at the edge of dark fern bushes. the Stegosaurus from the attached image 'stego' stands half hidden between the ferns, its head and chest already facing the camera, the tail behind it.
 ACTION: It takes one step toward the camera and stops. Its spiked tail rises slowly behind it. It looks at the camera the whole time and never turns around.
