@@ -11,8 +11,9 @@ def uzat(x,sn,g=5.): # sonunu başına yumuşak geçişle bağlayarak uzatır
     e=np.flatnonzero(np.sqrt((x[:len(x)//4800*4800].reshape(-1,4800*2)**2).mean(1))>10**(-50/20));x=x[e[0]*4800:(e[-1]+1)*4800];k=int(g*SR);r=np.linspace(0,1,k,dtype=np.float32)[:,None];y=x.copy()
     while len(y)<sn*SR:y=np.concatenate([y[:-k],y[-k:]*np.sqrt(1-r)+x[:k]*np.sqrt(r),x[k:]])
     return y[:int(sn*SR)]
-V=koy(ac('library_of_why_02_voice.mp3' if D=='en' else f'{D}_voice.mp3',-16),0);A1,B1=Z['f10'][0],Z['h02'][0];A2=Z['f36'][0]
+V=koy(ac('library_of_why_02_voice.mp3' if D=='en' else f'{D}_voice.mp3',-16),0);A1,B1=Z['f10'][0],Z['g16'][0];A2=Z['f36'][0]
 M=koy(uzat(ac('muzik/m1.mp3',-32),A1+6),-ON)*rampa(-ON-.1,A1+2.5,3.5)+koy(uzat(ac('muzik/m2.mp3',-31),B1-A1+4),A1-1)*rampa(A1-1,B1+2,3)+koy(uzat(ac('muzik/m3.mp3',-32),A2-B1+6),B1-1)*rampa(B1-1,A2+3,4)+koy(uzat(ac('muzik/m1.mp3',-32),BIT-A2+6),A2-1)*rampa(A2-1,BIT+SON+1.2,3.)
+for a,b in((306.3,308.4),(520.9,522.9)):M*=1-rampa(a,b,.25) # iki espride müzik susar
 E=np.zeros((N,2),np.float32);don=lambda x:np.tile(x,(N//len(x)+1,1))[:N]
 ova,depo=don(ac('muzik/ova.mp3',-38)),don(ac('muzik/depo.mp3',-42));ET=json.load(open('klip_etiket.json'));gecis=ac('muzik/gecis.mp3',-30);kemik=ac('muzik/kemik.mp3',-30)
 for a,(b,d) in Z.items():

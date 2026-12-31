@@ -141,18 +141,26 @@ def terazi(sal,sol,sag,mt=None,g=1.25,ip_=.85,p=(0,0,0)): # sal(t): kol açısı
     cubuk(p,p+[0,0,1.8],(.045,.028),mt);torna([0,.36,.36,.10,.05],[0,0,.03,.07,.16],mt).location=p;o=cubuk((-g,0,0),(g,0,0),.022,mt);har(o,lambda t:Matrix.Translation(t0)@Matrix.Rotation(-sal(t),4,'Y'))
     for y,L in((-1,sol),(1,sag)):
         tb=torna(np.r_[0,np.linspace(.1,.52,9),.53,.51,0],np.r_[-.09,-.09+.09*np.linspace(0,1,9)**2.4,.012,.0,-.075],mt);tb.location=(0,0,-ip_);T=[cubuk((0,0,0),(.5*math.cos(a),.5*math.sin(a),-ip_),.005,mt,8) for a in(.5,.5+2*PI/3,.5+4*PI/3)];grup(lambda t,y=y:Matrix.Translation(D(t,y)),tb,T,L)
-def araba(renk,boy=4.5): # sade sedan, +X'e bakar, tekerlek yerde
-    b=N('boya').bag(Base_Color=renk,Roughness=.28,Coat_Weight=1.,Coat_Roughness=.05,Metallic=.35);cam=duz('cam',(.012,.016,.02),.05);las=duz('lastik',(.012,.012,.013),.8);jan=metal((.5,.5,.52),.25);k=boy/4.5
-    def levha_(P,w,mt,bv):
-        P=np.array(P)*k;n=len(P);v=np.vstack([np.c_[P[:,0],np.full(n,-w),P[:,1]],np.c_[P[:,0],np.full(n,w),P[:,1]]]);me=bpy.data.meshes.new('a');me.from_pydata(v.tolist(),[],[list(range(n))[::-1],list(range(n,2*n))]+[[i,(i+1)%n,(i+1)%n+n,i+n] for i in range(n)]);me.materials.append(mt);me.validate();o=bpy.data.objects.new('a',me);bpy.context.scene.collection.objects.link(o);m=o.modifiers.new('b','BEVEL');m.width=bv;m.segments=4;m.limit_method='ANGLE'
-        for q in me.polygons:q.use_smooth=True
-        return o
-    O=[levha_([(-2.2,.32),(-2.25,.62),(-2.2,.92),(-1.5,.98),(1.0,.95),(1.95,.82),(2.22,.62),(2.2,.32)],.88*k,b,.09),levha_([(-1.55,.95),(-1.0,1.38),(.15,1.42),(.55,1.32),(1.15,.93)],.74*k,cam,.07),levha_([(-1.02,1.36),(-.9,1.43),(.12,1.46),(.38,1.38)],.70*k,b,.02)]
-    for x in(-1.35,1.38):
-        for y in(-.80,.80):O+=[cubuk((x*k,(y-.11)*k,.32*k),(x*k,(y+.11)*k,.32*k),.32*k,las,36),cubuk((x*k,(y-.12)*k,.32*k),(x*k,(y+.12)*k,.32*k),.19*k,jan,20)]
-        for y in(-.80,.80):
-            for e in(-1,1):O.append(ag('jan',[[x*k+r*math.cos(a)*k,(y+e*.121)*k,(.32+r*math.sin(a))*k] for r in(0,.31) for a in np.arange(24)*2*PI/24],[[j,(j+1)%24,(j+1)%24+24,j+24] for j in range(24)],[las])); O.append(ag('jan',[[x*k+r*math.cos(a)*k,(y+e*.123)*k,(.32+r*math.sin(a))*k] for r in(0,.19) for a in np.arange(24)*2*PI/24],[[j,(j+1)%24,(j+1)%24+24,j+24] for j in range(24)],[jan]))
-    far=parla('far',(1,.95,.85),3.);O+=[kutu((2.17*k,y*k,.66*k),(.05,.17,.055),far,.02) for y in(-.62,.62)];return O
+def araba(renk,boy=4.5,hiz=0.): # Khronos CarConcept (CC BY 4.0, model/KAYNAK.md), +X'e bakar, tekerlek yerde; hiz: m/sn, tekerlek döner
+    eski=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=os.path.abspath('../model/car_concept.glb'));Y=[o for o in bpy.data.objects if o not in eski];bpy.context.view_layer.update();k=boy/4.36;A=Matrix.Scale(k,4)@Matrix.Rotation(PI/2,4,'Z')@Matrix.Translation((0,.24,0));O=[]
+    for o in Y:
+        if o.type!='MESH':continue
+        ad=o.data.name if o.name.isdigit() else o.name;m=o.matrix_world.copy()
+        if ad.startswith('WheelFront') or o.data.name in('Mesh_89','Mesh_91') or ad in('License Plate','InteriorSteeringEmblem'):continue # ön tekerlek dönük, plakada logo var
+        t=ad.startswith('WheelRear') or o.data.name in('Mesh_93','Mesh_95')
+        for i,dy in enumerate((0.,-2.80) if t else (0.,)):
+            q=o if i==0 else o.copy()
+            if i:bpy.context.scene.collection.objects.link(q)
+            q.parent=None;w=A@Matrix.Translation((0,dy,0));c=m.translation.copy();fn=(lambda s,w=w,m=m,c=c:w@Matrix.Translation(c)@Matrix.Rotation(hiz*s/(.40*k),4,'X')@Matrix.Translation(-c)@m) if t and hiz and 'Pad' not in ad else None
+            if fn:har(q,fn)
+            else:q.matrix_world=w@m
+            O.append(q)
+    for mt in {m for o in O for m in o.data.materials}:
+        if mt.name.startswith('Paint 1'):
+            b=next(n for n in mt.node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs['Base Color'];[mt.node_tree.links.remove(l) for l in list(b.links)];b.default_value=(*renk,1)
+    e=[o for o in Y if o not in O];[bpy.data.objects.remove(o) for o in e];return O
+def goz(yuk=25.,don=0.,g=.12): # Blender'ın kendi gökyüzü: yükseklik ve yön derece
+    gok(None,renk=(0,0,0));n=N('',bpy.context.scene.world);s=n('TexSky');s.sun_elevation=math.radians(yuk);s.sun_rotation=math.radians(don);b=bpy.context.scene.world.node_tree.nodes['Background'];n.t.links.new(s.outputs[0],b.inputs[0]);b.inputs[1].default_value=g
 # --- kareye çizilen yazı ---
 BEJ=(255,244,222);TUR=(255,150,64);KIR=(255,82,62);MAV=(130,205,255);_F={}
 YZ=[] # fn(çizim, t, w, h)
