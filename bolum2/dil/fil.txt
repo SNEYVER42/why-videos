@@ -50,7 +50,7 @@ H|Stegosaurus|Kentrosaurus|bison
 82|At hindi mukhang bakas ng malaking hampas mula sa gilid ang butas.
 83|Mas mukha itong saksak, maikli at mabilis.
 84|Medyo sigurado si Bakker.
-85|Mahilig siya sa mga palabas tungkol sa pulis, at sinabi niya sa isang reporter na sapat ang ebidensiya nila para magsampa ng kaso.
+85|Mahilig siya sa mga palabas na pampulis, at sinabi niya sa reporter na sapat ang ebidensiya para magsampa ng kaso.
 87|Ngayon, ikaw ang Allosaurus.
 88|Gutom ka, at may bundok ng karne sa harap mo.
 89|Maliit ang ulo nito, at mukhang hindi mas mabilis sa iyo.

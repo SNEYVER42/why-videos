@@ -1,16 +1,17 @@
-# 1. videodan dikey Short: python3 yap.py <no> [film.mp4]; kesim listesi s<no>.py
+# Uzun videodan dikey Short (1–8 1. bölüm, 9 ve sonrası 2. bölüm): python3 yap.py <no> [film.mp4]; kesim listesi s<no>.py
 import json,re,subprocess as sp,sys,os,numpy as np
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-NO=sys.argv[1];F=sys.argv[2] if len(sys.argv)>2 and sys.argv[2][0]!='-' else '/home/claude/gonder/tam.mp4';SR=48000;MUZ=('m2',40)
+NO=sys.argv[1];B2=int(NO)>8;ON,KOK,SESM,ORT,KLIP=(.5,'../bolum2/','library_of_why_02_voice','ova','../bolum2/flow') if B2 else (3.6,'../','library_of_why_01_voice','bataklik','../flow');F=sys.argv[2] if len(sys.argv)>2 and sys.argv[2][0]!='-' else f'/home/claude/gonder/tam{2 if B2 else ""}.mp4';SR=48000;MUZ=('m2',40)
 exec(open(f's{NO}.py').read());BAS=[0]
 for a,b in P:BAS.append(BAS[-1]+b-a)
 assert abs(SURE-BAS[-1])<.03,BAS;SURE=round(BAS[-1]*24)/24
 W=[]
-for w,a,b in json.load(open('../ses/zaman.json')):
-    if w[0]=='-':W[-1]=(W[-1][0]+w,W[-1][1],b+3.6)  # tireli kelime altyazıda tek
-    else:W.append((w,a+3.6,b+3.6))
+for w,a,b in json.load(open(KOK+'ses/zaman.json')):
+    if w[0]=='-':W[-1]=(W[-1][0]+w,W[-1][1],b+ON)  # tireli kelime altyazıda tek
+    else:W.append((w,a+ON,b+ON))
 sn=lambda t:sum(float(x)*k for x,k in zip(t.replace(',','.').split(':'),(3600,60,1)))
-A=[(sn(a),sn(b),t.replace('\n',' ').strip()) for a,b,t in re.findall(r'^\d+\n(\S+) --> (\S+)\n(.*?)(?:\n\n|\Z)',open('../altyazi/en.srt').read(),re.S|re.M)]
+A=[(sn(a),sn(b),t.replace('\n',' ').strip()) for a,b,t in re.findall(r'^\d+\n(\S+) --> (\S+)\n(.*?)(?:\n\n|\Z)',open(('../bolum2/' if B2 else '../')+'altyazi/en.srt').read(),re.S|re.M)]
+A=[(a,b,re.sub('a hundred and forty(-seven)?',lambda m:'147' if m[1] else '140',t)) for a,b,t in A]  # zaman.json'da rakam
 ts=lambda x:f'0:{int(x//60):02}:{x%60:05.2f}';S=[]
 for i,(b,e) in enumerate(P):
     for a,z,t in A:
@@ -22,7 +23,7 @@ for i,(b,e) in enumerate(P):
         kw=[(q,x[1]) for q,x in zip(k,w) if x[2]>b+.02 and x[1]<e-.12]
         if not kw:continue
         if a<=b+.3:kw[0]=(kw[0][0].capitalize(),kw[0][1])  # parça yeni cümleyle başlar, cümleyle biter
-        if z>=e-.3:kw[-1]=(kw[-1][0].rstrip(',.')+'.',kw[-1][1])
+        if z>=e-.3:kw[-1]=(re.sub(r'[,.]*$','',kw[-1][0])+('' if kw[-1][0][-1]=='?' else '.'),kw[-1][1])
         g=[[]]
         for q in kw:
             if g[-1] and (len(g[-1])==3 or g[-1][-1][0][-1] in ',.' or sum(len(y[0]) for y in g[-1])>14):g.append([])
@@ -41,14 +42,16 @@ def ac(p,l,ss=0,d=None):
     L=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',sp.run(['ffmpeg','-hide_banner','-f','f32le','-ac','2','-ar',str(SR),'-i','-','-af','ebur128','-f','null','-'],input=x.tobytes(),capture_output=True).stderr.decode())[-1]);return x*10**((l-L)/20)
 def dongu(x,g=1.2): # son g sn'yi başa geçişle bindir
     x=np.tile(x,(int((N+g*SR)//len(x))+1,1));k=int(g*SR);r=np.linspace(0,1,k)[:,None];y=x[:N].copy();y[:k]=y[:k]*np.sqrt(r)+x[N:N+k]*np.sqrt(1-r);return y
-v=ac('../ses/library_of_why_01_voice.mp3',-16);v=np.concatenate([np.zeros((int(3.6*SR),2),np.float32),v]); # film saniyesi; (0,x) parçası = x sn sessizlik
+v=ac(f'{KOK}ses/{SESM}.mp3',-16);v=np.concatenate([np.zeros((int(ON*SR),2),np.float32),v]); # film saniyesi; (0,x) parçası = x sn sessizlik
 V=np.zeros((N,2),np.float32)
 for (a,b),o in zip(P,BAS):
     x=v[int(a*SR):int(b*SR)].copy();f=int(.012*SR);r=np.linspace(0,1,f)[:,None];x[:f]*=r;x[-f:]*=r[::-1];i=int(o*SR);n=min(len(x),N-i);V[i:i+n]+=x[:n]
-M=dongu(ac(f'../ses/muzik/{MUZ[0]}.mp3',-29,MUZ[1],45));E=dongu(ac('../ses/muzik/bataklik.mp3',-35))
-q=open('../film/kurgu.py').read();K={};exec('import os\n'+q[q.index('A=lambda'):q.index('YAZI=')],K);o=0
+M=dongu(ac(f'{KOK}ses/muzik/{MUZ[0]}.mp3',-29,MUZ[1],45));E=dongu(ac(f'{KOK}ses/muzik/{ORT}.mp3',-35))
+K={}
+if not B2:q=open('../film/kurgu.py').read();exec('import os\n'+q[q.index('A=lambda'):q.index('YAZI=')],K)
+o=0
 def kaynak(a): # 'klip28:2.65' -> klip dosyası, sayı -> film
-    if isinstance(a,str):k,t=a.split(':');return f'../flow/{k}.mp4',float(t)
+    if isinstance(a,str):k,t=a.split(':');return f'{KLIP}/{k}.mp4',float(t)
     return F,a
 for c in C:
     if c[1] in SES:

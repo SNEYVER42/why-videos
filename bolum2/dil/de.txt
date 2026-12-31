@@ -87,7 +87,7 @@ H|Stegosaurus|Stegosaurier\w*|Kentrosaurus|Bison
 137|Wenn du 3 Tonnen wiegst und Gratisessen am Boden liegt, warum eine Verletzung riskieren?
 139|Dann fragte man sie nach den verletzten Knochen, und dieser war einer davon.
 141|Sie sagten, klar, das könnte von einer missglückten Jagd stammen, aber sie glauben nicht, dass oft jemand einen Stegosaurus angriff.
-143|Wer da recht hat, kann ich dir anhand eines einzigen Knochens nicht sagen.
+143|Wer recht hat, kann ich dir aus einem einzigen Knochen nicht sagen.
 144|Aber wenn ein Stachel dieses Loch gemacht hat, dann lebte der Stegosaurus und stand auf den Beinen, und dieser Allosaurus war direkt neben ihm.
 146|Es ist auch nicht der einzige Knochen dieser Art.
 147|In Utah gibt es einen Steinbruch namens Cleveland-Lloyd, voller Allosaurus-Knochen.
