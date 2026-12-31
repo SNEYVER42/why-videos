@@ -135,7 +135,7 @@ def b20(): # boynuz kılıf dikenin üstüne büyür; koç boynuzu
 def b21(): # 140 milyon yıllık çizgi
     T=SURE['b21'];L=60.;gok(None,renk=(.05,.03,.025));n=N('yer');g=n.gur(.8,9.);ag('yer',[[-40,-40,0],[L+60,-40,0],[L+60,60,0],[-40,60,0]],[[0,1,2,3]],[n.bag(Base_Color=n.mix(n.ara(g,.3,.7),(.045,.032,.027),(.075,.05,.04)),Roughness=.8)]);k=parla('cz',(1,.5,.18),3.);kutu((L/2,-2.2,.01),(L/2,.03,.01),k,0)
     for i in range(16):kutu((i*L/14.7,-2.2,.01),(.02,.28 if i%5 else .5,.012),k,0)
-    ver('et_stego',kil('st',(.23,.21,.13))).matrix_world=M((-.6,0,0),(0,0,.0));a=ver('insan',kil('ad',(.35,.22,.15)));a.matrix_world=M((L,-.8,0),(0,0,PI));isik('SUN',(-3,-6,4),(0,0,0),2.2,(1,.75,.5),.03);isik('AREA',(-3,-5,4),(0,0,1),420,(1,.8,.6),2);isik('AREA',(L-3,-5,3),(L,-.8,1),200,(1,.8,.6),1.5);u=lambda t:yum(1.6,T-1.7,t);ms=lambda t:147*(1-u(t))
+    stego(stegomt()).matrix_world=M((-.6,0,0));a=ver('insan',kil('ad',(.35,.22,.15)));a.matrix_world=M((L,-.8,0),(0,0,PI));isik('SUN',(-3,-6,4),(0,0,0),2.2,(1,.75,.5),.03);isik('AREA',(-3,-5,4),(0,0,1),420,(1,.8,.6),2);isik('AREA',(L-3,-5,3),(L,-.8,1),200,(1,.8,.6),1.5);u=lambda t:yum(1.6,T-1.7,t);ms=lambda t:147*(1-u(t))
     yz('STEGOSAURUS',(-.4,0,3.35),.3,2.2,boy=54);yz(lambda t:f'{ms(t):.0f} MILLION YEARS AGO',(.5,.90),.5,T-1.45,boy=60,renk=TUR);yz('THAG',(L,-.8,2.15),T-1.6,boy=54)
     def f(t):q=u(t);x=lerp(-.4,L,q);d=lerp(9.5,4.6,yum(T-2.6,T-.2,t));h=lerp(1.6,1.25,yum(T-2.6,T-.2,t));return (x+1.2-1.6*q,-d,h+.5),(x,0,h-.25),35,5.6
     kamera(f)

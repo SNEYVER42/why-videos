@@ -1,5 +1,5 @@
 // YouTube Studio > video > Diller sayfasında 14 dilin altyazısını, başlığını ve açıklamasını ekler (31 Aralık 2026 arayüzü).
-// Sayfada çalıştır: eval(await (await fetch('https://raw.githubusercontent.com/SNEYVER42/why-videos/main/araclar/studio_dil.js')).text()); hepsi(4)
+// Sayfada iki ayrı çağrı: window.kod=await (await fetch('https://raw.githubusercontent.com/SNEYVER42/why-videos/main/araclar/studio_dil.js')).text()  sonra  (0,eval)(kod);hepsi(4)
 // Durum: olan, adim, bitti. Yarıda kalırsa yeniden çağır, biten dili atlar.
 (()=>{const w=window,RW='https://raw.githubusercontent.com/SNEYVER42/why-videos/main/shorts/';
 w.DL={tr:'Türkçe',es:'İspanyolca',pt:'Portekizce',de:'Almanca',fr:'Fransızca',it:'İtalyanca',ro:'Rumence',ar:'Arapça',hi:'Hintçe',id:'Endonezce',fil:'Filipince',vi:'Vietnamca',th:'Tayca',ko:'Korece'};
@@ -26,4 +26,5 @@ const dil=async(n,k)=>{adim=k+' altyazı';
  if(!L())await ac(k);const kb=[...L().querySelectorAll('#textbox')].filter(gor),m=J[n][k];yaz(kb[0],m.baslik);await uy(300);yaz(kb[1],m.aciklama);await uy(500);
  if(nm(kb[0].innerText)!=nm(m.baslik)||nm(kb[1].innerText)!=nm(m.aciklama)||!L().innerText.trim().startsWith(DL[k]))throw 'metin uymuyor';
  (await bek(()=>dgm(L(),'Güncelle'))).click();await bek(()=>!L(),60000);await bek(()=>/Yayınlandı/.test(satir(DL[k]).innerText),25000)};
-w.hepsi=async n=>{w.olan=[];w.bitti='';w.adim='';w.J=await (await fetch(RW+'diller3_8.json')).json();for(const k in DL)try{await dil(n,k);olan.push(k)}catch(e){bitti='HATA '+k+' '+adim+' '+e+' '+(P().at(-1)?.innerText||'').slice(0,150);return}bitti='BITTI'}})();
+w.hepsi1=async n=>{w.olan=[];w.bitti='';w.adim='';w.J=await (await fetch(RW+'diller3_8.json')).json();for(const k in DL)try{await dil(n,k);olan.push(k)}catch(e){bitti='HATA '+k+' '+adim+' '+e+' '+(P().at(-1)?.innerText||'').slice(0,150);return}bitti='BITTI'};
+w.hepsi=async n=>{for(let i=0;i<4;i++){await hepsi1(n);if(bitti=='BITTI')return;await uy(4000)}}})(); // sekme arkadayken pencere geç açılabiliyor, 4 kez dener
