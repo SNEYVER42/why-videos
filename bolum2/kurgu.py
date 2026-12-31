@@ -3,7 +3,7 @@ import json,os,sys,subprocess as sp,numpy as np
 from concurrent.futures import ProcessPoolExecutor
 FPS=24;W,H=2560,1440;ON=.5;SON=.8 # konuşmadan önceki ve sonraki saniye
 Z=json.load(open('zaman.json'));AD=list(Z);BIT=Z[AD[-1]][0]+Z[AD[-1]][1]
-AR={'f01':(.75,7.25),'f03':(1.35,2.65),'f04':(0,5.),'f08':(1.3,2.7),'f17':(.9,1.5),'f28':(1.2,4.8),'f35':(0,3.3),'f39':(0,4.5)} # Flow klibinin kullanılabilir yeri: başı, uzunluğu
+AR={'f01':(.75,7.25),'f03':(1.35,2.65),'f04':(0,5.),'f06':(.35,2.85),'f08':(1.3,2.7),'f17':(.9,1.5),'f28':(1.2,4.8),'f35':(0,3.3),'f39':(0,4.5)} # Flow klibinin kullanılabilir yeri: başı, uzunluğu
 KIRP={'f03':(1.3,.6,.8),'f10':(1.22,.6,0)} # yakınlık, merkez x, y
 RENK={'f27':"selectivecolor=greens=-.35 .25 .35 .12:yellows=-.1 .12 .0 .05"}
 # Gemini görselleri: çekimler (başlangıç sn, yakınlık baş, son, merkez baş, merkez son). Uzun kalan görsel iki ya da üç ayrı kadraja bölünür.
@@ -14,10 +14,10 @@ G={'g01':[(0,1.02,1.14,o,(.52,.62))],'g02':[(0,1.05,1.14,(.5,.45),(.62,.42))],'g
 'g09':[(0,1.05,1.22,o,(.42,.55))],'g10':[(0,1.18,1.06,(.42,.45),(.54,.5))],'g11':[(0,1.05,1.32,(.5,.5),(.62,.44))],'g12':[(0,1.05,1.3,o,(.49,.5))],
 'g13':[(0,1.03,1.3,o,(.60,.62))],'g16':[(0,1.03,1.10,o,o),(2.65,1.75,1.9,(.50,.80),(.50,.82))],
 'g17':[(0,1.02,1.12,o,(.5,.54)),(3.95,1.55,1.5,(.22,.5),(.32,.5)),(6.0,1.55,1.5,(.78,.5),(.68,.5))],'g18':[(0,1.05,1.3,o,(.5,.55))],'g19':[(0,1.02,1.12,o,(.5,.48))],
-'g20':[(0,1.05,1.12,o,(.45,.5)),(2.85,1.75,1.95,(.36,.5),(.345,.5))],'g21':[(0,1.2,1.35,(.5,.55),(.5,.6))],'g22':[(0,1.02,1.10,o,o),(4.35,1.7,1.85,(.49,.44),(.50,.45)),(7.3,1.45,1.38,(.30,.60),(.44,.58))],
+'g20':[(0,1.05,1.12,o,(.45,.5)),(2.85,1.75,1.95,(.36,.5),(.345,.5))],'g21':[(0,1.2,1.35,(.5,.55),(.5,.6))],'g22':[(0,1.02,1.10,o,o),(2.6,2.2,2.4,(.49,.45),(.51,.45)),(5.0,2.75,2.95,(.52,.385),(.55,.385)),(7.0,1.45,1.38,(.30,.60),(.44,.58))],
 'g23':[(0,1.05,1.15,o,(.5,.55))],'g24':[(0,1.02,1.10,o,o),(4.25,1.8,2.1,(.50,.54),(.505,.55))],'g25':[(0,1.05,1.25,o,(.5,.60))],'g26':[(0,1.05,1.4,o,(.58,.62))],'g27':[(0,1.05,1.18,(.45,.5),(.5,.52))],'g29':[(0,1.02,1.12,o,(.5,.55)),(3.4,1.6,1.8,(.36,.62),(.48,.64))]}
-YAZI=[('147 MILLION YEARS AGO','f01',.5,3.4),('ALBANY COUNTY, 1999','g01',.2,3.0),('BIG AL, 17 YEARS OLD','f25',.5,3.8),
-('HUNTER OR SCAVENGER?','g17',4.0,7.8),('A DIFFERENT ALLOSAURUS','f32',.4,3.4),('KENTROSAURUS, ABOUT 15 FEET','f35',2.6,5.3),('2014: ONE POSTER','g22',.4,4.2)]
+YAZI=[('147 MILLION YEARS AGO','f01',.5,3.4),('3 TONS','f02',2.6,4.6),('HOW MUCH COULD IT SURVIVE?','g13',1.0,3.4),('ALBANY COUNTY, 1999','g01',.2,3.0),('BIG AL, 17 YEARS OLD','f25',.5,3.8),
+('HUNTER OR SCAVENGER?','g17',4.0,7.8),('A DIFFERENT ALLOSAURUS','f32',.4,3.4),('KENTROSAURUS, ABOUT 15 FEET','f35',2.6,5.3),('2014: ONE POSTER','g22',.4,2.55)]
 def plan(): # sahne, ilk kare, son kare (hariç)
     P=[]
     for i,a in enumerate(AD):
@@ -39,6 +39,12 @@ def koy(x,Y,t): # soldan açılan yazı ve altındaki çizgi
     n=int((w-220)*ac)
     if n>2 and so>.02:q=x[y0+70:y0+74,x0+110:x0+110+n].astype(np.float32);x[y0+70:y0+74,x0+110:x0+110+n]=(q*(1-.9*so)+np.float32((60,150,255))*.9*so).astype(np.uint8)
     return x
+PAR=[(3.0,.572,.590),(3.5,.570,.583),(4.0,.548,.597),(4.5,.540,.583),(5.0,.540,.597),(5.5,.555,.597),(6.0,.561,.570),(6.5,.555,.597),(7.2,.555,.570)] # f01: yaranın kare içindeki yeri (sn, x, y)
+def parla(x,t): # yara yerinde kırmızı parlama
+    import cv2
+    k=min(1,max(0,(t-3.1)/.7));k*=.80+.20*np.cos((t-3.8)*4.2)
+    if k<=0:return x
+    T=[p[0] for p in PAR];cx,cy=np.interp(t,T,[p[1] for p in PAR])*W,np.interp(t,T,[p[2] for p in PAR])*H;r=330;a,b=int(cx)-r,int(cy)-r;Y,X=np.mgrid[b:b+2*r,a:a+2*r];q=(X-cx)**2+(Y-cy)**2;g=(.95*np.exp(-q/(2*52**2))+.55*np.exp(-q/(2*120**2)))*k;p=x[b:b+2*r,a:a+2*r].astype(np.float32);x=x.copy();x[b:b+2*r,a:a+2*r]=np.clip(255-(255-p)*(1-np.clip(g,0,1)[...,None]*np.float32((.07,.17,1.))),0,255).astype(np.uint8);return x
 def kaynak(a,n):
     import cv2
     if a[0]=='g':
@@ -64,6 +70,7 @@ def cek(i):
     f=sp.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-vf',v,'-c:v','libx264','-crf','18','-preset','medium','-maxrate','22M','-bufsize','44M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',f'cikti/{i:03d}.mp4'],stdin=sp.PIPE);K=[]
     for q,x in enumerate(kaynak(a,n)):
         t=q/FPS-(ON if i==0 else 0)
+        if a=='f01':x=parla(x,t+ON)
         if Y:x=koy(x,Y,t)
         f.stdin.write(x.tobytes())
         if q in(2,n//2,n-3):K.append(cv2.resize(x,(400,225),interpolation=cv2.INTER_AREA))

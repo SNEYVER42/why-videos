@@ -141,24 +141,25 @@ def terazi(sal,sol,sag,mt=None,g=1.25,ip_=.85,p=(0,0,0)): # sal(t): kol açısı
     cubuk(p,p+[0,0,1.8],(.045,.028),mt);torna([0,.36,.36,.10,.05],[0,0,.03,.07,.16],mt).location=p;o=cubuk((-g,0,0),(g,0,0),.022,mt);har(o,lambda t:Matrix.Translation(t0)@Matrix.Rotation(-sal(t),4,'Y'))
     for y,L in((-1,sol),(1,sag)):
         tb=torna(np.r_[0,np.linspace(.1,.52,9),.53,.51,0],np.r_[-.09,-.09+.09*np.linspace(0,1,9)**2.4,.012,.0,-.075],mt);tb.location=(0,0,-ip_);T=[cubuk((0,0,0),(.5*math.cos(a),.5*math.sin(a),-ip_),.005,mt,8) for a in(.5,.5+2*PI/3,.5+4*PI/3)];grup(lambda t,y=y:Matrix.Translation(D(t,y)),tb,T,L)
-def araba(renk,boy=4.5,hiz=0.): # Khronos CarConcept (CC BY 4.0, model/KAYNAK.md), +X'e bakar, tekerlek yerde; hiz: m/sn, tekerlek döner
-    eski=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=os.path.abspath('../model/car_concept.glb'));Y=[o for o in bpy.data.objects if o not in eski];bpy.context.view_layer.update();k=boy/4.36;A=Matrix.Scale(k,4)@Matrix.Rotation(PI/2,4,'Z')@Matrix.Translation((0,.24,0));O=[]
-    for o in Y:
-        if o.type!='MESH':continue
-        ad=o.data.name if o.name.isdigit() else o.name;m=o.matrix_world.copy()
-        if ad.startswith('WheelFront') or o.data.name in('Mesh_89','Mesh_91') or ad in('License Plate','InteriorSteeringEmblem'):continue # ön tekerlek dönük, plakada logo var
-        t=ad.startswith('WheelRear') or o.data.name in('Mesh_93','Mesh_95')
-        for i,dy in enumerate((0.,-2.80) if t else (0.,)):
-            q=o if i==0 else o.copy()
-            if i:bpy.context.scene.collection.objects.link(q)
-            q.parent=None;w=A@Matrix.Translation((0,dy,0));c=m.translation.copy();fn=(lambda s,w=w,m=m,c=c:w@Matrix.Translation(c)@Matrix.Rotation(hiz*s/(.40*k),4,'X')@Matrix.Translation(-c)@m) if t and hiz and 'Pad' not in ad else None
-            if fn:har(q,fn)
-            else:q.matrix_world=w@m
-            O.append(q)
-    for mt in {m for o in O for m in o.data.materials}:
-        if mt.name.startswith('Paint 1'):
-            b=next(n for n in mt.node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs['Base Color'];[mt.node_tree.links.remove(l) for l in list(b.links)];b.default_value=(*renk,1)
-    e=[o for o in Y if o not in O];[bpy.data.objects.remove(o) for o in e];return O
+def araba(renk,boy=4.5,hiz=0.): # sıradan aile arabası (OSRF prius_description, Apache 2.0, model/KAYNAK.md), +X'e bakar, tekerlek yerde; hiz: m/sn, tekerlek döner
+    D=os.path.abspath('../model/prius');k=boy/4.62;O=[]
+    def al(f):bpy.ops.object.select_all(action='DESELECT');bpy.ops.wm.obj_import(filepath=f'{D}/{f}.obj',forward_axis='Y',up_axis='Z',use_split_objects=True);return list(bpy.context.selected_objects)
+    dk=lambda n,f:n('TexImage',{'Vector':n('UVMap').outputs[0]},image=bpy.data.images.load(f'{D}/{f}.png',check_existing=True)).outputs[0]
+    n=N('boya');c=dk(n,'Hybrid');h=n('SeparateColor',{0:c},mode='HSV').outputs;b=n.mt('MULTIPLY',n.ara(h[1],.22,.08),n.ara(h[2],.05,.12));bo=n.bag(Base_Color=n.mix(b,c,n('VectorMath',{0:renk,3:n.ara(h[2],.1,.6,.62,1.)},operation='SCALE').outputs[0]),Roughness=n.mt('SUBTRACT',.45,n.mt('MULTIPLY',b,.17)),Coat_Weight=b,Coat_Roughness=.04,Metallic=n.mt('MULTIPLY',b,.25))
+    n=N('ickis');ic=n.bag(Base_Color=dk(n,'Hybrid_Interior'),Roughness=.7);cm=duz('cam',(.012,.016,.020),.04,Alpha=.80,Coat_Weight=1.);n=N('teker');c=dk(n,'Wheels3');te=n.bag(Base_Color=c,Roughness=.42,Metallic=n.mt('MULTIPLY',n.ara(n('SeparateColor',{0:c},mode='HSV').outputs[2],.3,.6),.7))
+    A=Matrix.Scale(k,4)@Matrix.Rotation(PI/2,4,'Z')
+    for o in al('hybrid_body'):
+        for m in o.material_slots:m.material={'H':bo,'W':cm}.get(m.name[0],ic) if 'Interior' not in m.name else ic
+        o.parent=None;o.matrix_world=A@Matrix.Scale(.01,4);O.append(o)
+    t0=al('wheel')[0];t0.material_slots[0].material=te
+    for i,(x,y) in enumerate(((.767,-1.41),(-.767,-1.41),(.793,1.45),(-.793,1.45))):
+        q=t0 if i==0 else t0.copy()
+        if i:bpy.context.scene.collection.objects.link(q)
+        fn=lambda s,x=x,y=y:A@M((x,y,.305),(hiz*s/(.305*k),0,PI if x<0 else 0),.01)
+        if hiz:har(q,fn)
+        else:q.matrix_world=fn(0)
+        O.append(q)
+    return O
 def goz(yuk=25.,don=0.,g=.12): # Blender'ın kendi gökyüzü: yükseklik ve yön derece
     gok(None,renk=(0,0,0));n=N('',bpy.context.scene.world);s=n('TexSky');s.sun_elevation=math.radians(yuk);s.sun_rotation=math.radians(don);b=bpy.context.scene.world.node_tree.nodes['Background'];n.t.links.new(s.outputs[0],b.inputs[0]);b.inputs[1].default_value=g
 # --- kareye çizilen yazı ---

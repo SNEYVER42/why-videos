@@ -29,7 +29,7 @@ def b01(): # yürüyen hayvanın derisi saydamlaşır, delik parlar
     kam([(1.6,-8.4,1.5),(1.0,-3.0,1.15)],[(.0,0,1.45),(.50,0,1.25)],[40,48],5.6,T)
 @sahne
 def b03(): # dikenler karanlıktan ışığa girer
-    T=SURE['b03'];stego(stegomt(),mas=lambda v:v[:,0]<-1.6);gok(None,renk=(.003,.004,.006));u=DKC+[-.25,-.2,.1];isikd(isik('AREA',u+[-1.2,-1.4,1.6],u,1,(1,.78,.52),.8),lambda t:95*ss(.4,2.6,t));isikd(isik('AREA',u+[-.6,1.9,.5],u,1,(.45,.65,1),.6),lambda t:110*ss(.0,1.2,t));isikd(isik('AREA',u+[.9,-1.2,-1.2],u,1,(1,.55,.3),.6),lambda t:26*ss(1.8,3.4,t))
+    T=SURE['b03'];stego(stegomt(),mas=lambda v:v[:,0]<-1.6);gok(None,renk=(.003,.004,.006));u=DKC+[-.25,-.2,.1];isikd(isik('AREA',u+[-1.2,-1.4,1.6],u,1,(1,.78,.52),.8),lambda t:95*ss(-.9,1.7,t));isikd(isik('AREA',u+[-.6,1.9,.5],u,1,(.45,.65,1),.6),lambda t:110*ss(-.8,.4,t));isikd(isik('AREA',u+[.9,-1.2,-1.2],u,1,(1,.55,.3),.6),lambda t:26*ss(1.8,3.4,t))
     kam([u+[-2.5,-.55,-.25],u+[-1.75,-.75,.05]],[u,u+[.05,0,.02]],48,3.2,T)
 @sahne
 def b04(): # dikenler yana, delik yukarı
@@ -39,9 +39,12 @@ def b04(): # dikenler yana, delik yukarı
     t1=an('b04','hole');O=ok(k+[0,0,-.42],k+[0,0,-.10],.013,yes)+ok(k+[0,0,.10],k+[0,0,.50],.013,yes);gor(O[:2],lambda t:t>t1);gor(O[2:],lambda t:t>t1+.35)
     yz('SIDEWAYS',c+[-.1,.25,.62],.6,boy=52,renk=TUR);yz('STRAIGHT UP',k+[0,-.0,.62],t1+.4,boy=52,renk=MAV)
     kam([c+[-4.3,-.95,.55],c+[-3.9,-.85,.40]],[c+[0,-.85,.05],c+[0,-.85,.07]],[42,42],8.,T)
+def tepeler(y=900.): # ufukta sisli iki sıra tepe
+    for k,(dy,yk,c,sd) in enumerate(((1.6,170.,(.105,.135,.175),4),(1.,80.,(.060,.058,.050),9))):
+        r=np.random.RandomState(sd);x=np.linspace(-3500,5500,900);h=sum(np.sin(x/w+r.rand()*6.3)*w**.8 for w in(620,310,170,83,41,19,8));h=yk*(.45+.55*(h-h.min())/np.ptp(h));n=len(x);Y=0*x+y*dy;ag('tepe',np.vstack([np.c_[x,Y,0*x-20],np.c_[x,Y+60,h]]),[[i,i+1,n+i+1,n+i] for i in range(n-1)],[duz('tepe'+str(k),c,1.,Specular_IOR_Level=0.)])
 @sahne
 def b05(): # iki araba ile iskelet aynı boyda
-    T=SURE['b05'];a=grup(M((-3.45,1.5,0)),araba((.35,.05,.035)));t1=an('b05','bumper');b=grup(lambda t:M((1.13+3.6*(1-yum(.1,t1+.35,t)),1.5,0)),araba((.04,.11,.20)));o=allo_(yer=(0,-1.5,0));n=N('beton');g=n.gur(2.5,8.);ag('yer',[[-2e3,-60,0],[2e3,-60,0],[2e3,4e3,0],[-2e3,4e3,0]],[[0,1,2,3]],[n.bag(Base_Color=n.mix(n.ara(g,.3,.7),(.075,.075,.075),(.115,.112,.105)),Roughness=.55)]);goz(28.,130.)
+    T=SURE['b05'];a=grup(M((-3.45,1.5,0)),araba((.21,.22,.24)));t1=an('b05','bumper');b=grup(lambda t:M((1.13+3.6*(1-yum(.1,t1+.35,t)),1.5,0)),araba((.030,.050,.095)));o=allo_(yer=(0,-1.5,0));n=N('beton');g=n.gur(2.5,8.);ag('yer',[[-2e3,-60,0],[2e3,-60,0],[2e3,4e3,0],[-2e3,4e3,0]],[[0,1,2,3]],[n.bag(Base_Color=n.mix(n.ara(g,.3,.7),(.075,.075,.075),(.115,.112,.105)),Roughness=.55)]);goz(28.,130.);tepeler()
     t2=an('b05','long');olc((-5.73,-2.6,.0),(3.28,-2.6,.0),'ABOUT 30 FEET',t2-.2,boy=56,yan=(0,58));kam([(-3.6,-13.2,2.4),(-.6,-12.4,1.9)],[(-1.2,0,1.05),(-1.15,0,1.0)],38,8.,T);KAM[0][0].clip_end=6e3
 @sahne
 def b06(): # depo rafı, yıllar akar, toz birikir
@@ -59,13 +62,26 @@ def _iv_kure(n,m):
 def kol_el(mk,me,**k):return ver('kol',mk,**k),ver('el',me,**k)
 @sahne
 def b08(): # kemiğin alt ucu ile ön kol
-    T=SURE['b08'];kemik_((0,0,0));t=ten();grup(M((.27,-.02,.24),(0,-PI/2,0)),grup(M((0,0,0),(PI/2,0,0)),*kol_el(t,t)));bej((-.05,0,.05),.62,.8,(.30,.33,.36));olc((.222,-.06,.06),(.318,-.06,.06),'',.5);olc((-.045,-.12,-.045),(-.045,-.12,.045),'',.75)
+    T=SURE['b08'];kemik_((0,0,0));grup(M((.27,-.02,.24),(0,-PI/2,0)),grup(M((0,0,0),(PI/2,0,0)),*rkol()));stu((-.05,0,.02),.5,1.1);isik('AREA',(-.1,-1.2,.3),(-.05,0,0),9,(1,.95,.9),.8);olc((.222,-.06,.06),(.318,-.06,.06),'',.5);olc((-.045,-.12,-.045),(-.045,-.12,.045),'',.75)
     yz('YOUR FOREARM',(.71,.90),.4,boy=46);yz('THE BONE',(.36,.90),.65,boy=46);kam([(-.10,-1.55,.12),(.05,-1.40,.07)],[(.03,0,.10),(.03,0,.08)],44,8.,T)
+def el_kemik(km): # el kemikleri, 'el' modelinin kendi ekseninde
+    O=[]
+    for i in range(5):
+        for j,(L,rr) in enumerate(((.05,.0042),(.030,.0036),(.019,.003))):
+            y=[-.030,-.0105,.0105,.031,-.06][i];x0=.04+[0,.056,.09][j]
+            if i==4:x0-=.015;y0=-.038-.012*j
+            else:y0=y*(.7+.12*j)
+            O.append(tup(np.array([[x0+u*L,y0+(-.010*u if i==4 else 0),0.] for u in np.linspace(0,1,8)]),rr*(1+.35*np.abs(np.linspace(-1,1,8))**3),km))
+    return O
+def rkol(): # röntgen kol: saydam deri, içinde kemikler → (kol parçaları, el parçaları)
+    t=hayalet('deri',(.35,.62,1.),.9,1.6,.05,.42);km=hayalet('kk',(.80,.92,1.),1.5,.9,.30,.55);K=[ver('kol',t)]
+    for a,b,y,r in((-.262,-.006,.014,.0085),(-.262,-.006,-.014,.0075),(-.60,-.285,0.,.013)):x=np.linspace(a,b,40);K.append(tup(np.c_[x,0*x+y,0*x],r*(1+.55*np.exp(-((x-a)/.022)**2)+.7*np.exp(-((x-b)/.022)**2)),km))
+    return K,[ver('el',t)]+el_kemik(km)
 def kesit_():return ver('kesit',fosil('ks',(.36,.23,.14),(.17,.10,.06),(.62,.48,.33),12.),(0,0,0),DEL)
 YA,YU=.030,.0135 # deliğin alt ve üst yarıçapı
 @sahne
 def b09(): # kesit: geniş giriş, dar çıkış
-    T=SURE['b09'];kesit_();stu((0,0,0),.40,1.25);isik('AREA',(0,-.9,.05),(0,0,0),5,(1,.95,.9),.7);h=(DU-DA)/2;t1,t2=an('b09','wide'),an('b09','narrower');olc((-YA,-.004,-h-.012),(YA,-.004,-h-.012),'WIDE',t1,boy=54,yan=(0,52));olc((-YU,-.004,h+.012),(YU,-.004,h+.012),'NARROW',t2,boy=54,yan=(0,-52),renk=MAV);kam([(.10,-.80,.16),(-.03,-.52,.02)],[(-.07,0,.03),(-.03,0,.01)],58,8.,T)
+    T=SURE['b09'];kesit_();stu((0,0,0),.40,1.25);isik('AREA',(0,-.9,.05),(0,0,0),5,(1,.95,.9),.7);h=(DU-DA)/2;t1,t2=an('b09','wide'),an('b09','narrower');olc((-YA,-.004,-h-.012),(YA,-.004,-h-.012),'WIDE',t1,boy=54,yan=(-190,40));olc((-YU,-.004,h+.012),(YU,-.004,h+.012),'NARROW',t2,boy=54,yan=(225,-6),renk=MAV);yp=parla('gec',(1,.30,.07),1.6);O=ok((0,-.004,0),(0,-.004,.150),.0034,yp);[har(o,lambda t:M((0,0,-h-.030),(0,0,0),(1,1,max(.01,yum(t1+.5,t2+.25,t))))) for o in O];gor(O,lambda t:t>t1+.5);kam([(.10,-.80,.16),(-.03,-.52,.02)],[(-.07,0,.03),(-.03,0,.01)],58,8.,T)
 @sahne
 def b10(): # deliğin alçı kalıbı: sivri koni
     T=SURE['b10'];kesit_();h=(DU-DA)/2;t1=an('b10','point');z=np.linspace(-h-.012,h+.02,40);r=np.interp(z,[-h-.012,h,h+.02],[YA*1.08,YU,.0015]);r[-6:]*=np.linspace(1,.9,6);k=torna(np.r_[0,r],np.r_[z[0],z],alci())
@@ -86,13 +102,7 @@ def b12(): # röntgen: kırık haftalar içinde kaynar
         for a,b,s in((-.262,-.132,-1),(-.130,-.006,1)):
             x=np.linspace(a,b,30);R=r*(1+.55*np.exp(-((x+.262)/.02)**2)+.8*np.exp(-((x+.006)/.022)**2));o=tup(np.c_[x-(-.131),0*x,0*x],R,km);har(o,lambda t,z=z,s=s:Matrix.Translation((-.131+s*.004*d(t),0,z))@Matrix.Rotation(s*.13*d(t),4,'Y'))
         n=hayalet('nasir'+str(z),(1,.86,.55),1.7,.8,.25,.55,ac=lambda t:yum(t0+.8,t0+1.8,t));o=ag('nasir',_iv_kure(28,18)*[.024,.0145,.0145],_KF,[n]);har(o,lambda t,z=z:M((-.131,0,z),(0,0,0),max(.01,yum(t0+.6,T-.6,t))))
-    r_=np.random.RandomState(1)
-    for i in range(5):
-        for j,(L,rr) in enumerate(((.05,.0042),(.030,.0036),(.019,.003))):
-            y=[-.030,-.0105,.0105,.031,-.06][i];x0=.04+[0,.056,.09][j]
-            if i==4:x0-=.015;y0=-.038-.012*j
-            else:y0=y*(.7+.12*j)
-            tup(np.array([[x0+.0+u*L,0.,y0+(-.010*u if i==4 else 0)] for u in np.linspace(0,1,8)]),rr*(1+.35*np.abs(np.linspace(-1,1,8))**3),km)
+    grup(M((0,0,0),(PI/2,0,0)),el_kemik(km))
     yz(lambda t:f'WEEK {1+int(np.clip((t-t0)/(t1-t0)*6,0,5))}',(.80,.16),.4,boy=76,renk=MAV);kam([(-.20,-.62,.02),(-.12,-.50,.0)],[(-.10,0,0),(-.11,0,0)],44,11.,T)
 @sahne
 def b13(): # büyüteç altında deliğin kenarı
@@ -119,7 +129,7 @@ def b15(): # diş, pençe, diken: uymayanlar söner
     kam([(-.35,-1.35,.80),(.36,-1.02,.62)],[(-.12,0,.0),(.40,0,.0)],42,5.6,T)
 @sahne
 def b18(): # diken ile insan kolu
-    T=SURE['b18'];m=fosil('dkn',(.33,.22,.13),(.13,.08,.045),(.55,.42,.28),14.);o=kivri(.90,.036,m,.16,k=32,x0=0);o.location=(-.47,0,.30);torna([0,.03,.055,.05,.0],[-.03,-.028,-.01,.02,.03],m,40).matrix_world=M((-.47,0,.30),(0,PI/2,0));t=ten();grup(M((.30,0,.0),(0,0,0)),grup(M((-.10,0,0),(PI/2,0,0)),*kol_el(t,t)));stu((0,0,.12),.95,1.1);isik('AREA',(0,-2,.2),(0,0,.12),20,(1,.95,.9),1.6)
+    T=SURE['b18'];m=fosil('dkn',(.33,.22,.13),(.13,.08,.045),(.55,.42,.28),14.);o=kivri(.90,.036,m,.16,k=32,x0=0);o.location=(-.47,0,.30);torna([0,.03,.055,.05,.0],[-.03,-.028,-.01,.02,.03],m,40).matrix_world=M((-.47,0,.30),(0,PI/2,0));grup(M((.30,0,.0),(0,0,0)),grup(M((-.10,0,0),(PI/2,0,0)),*rkol()));stu((0,0,.12),.95,1.1);isik('AREA',(0,-2,.2),(0,0,.12),20,(1,.95,.9),1.6)
     t1,t2=an('b18','three'),an('b18','wrist');olc((-.47,-.04,.46),(.42,-.04,.46),'CLOSE TO 3 FEET',t1,boy=54);olc((-.462,-.05,.262),(-.462,-.05,.338),'',t2,renk=MAV);olc((.20,-.05,-.03),(.20,-.05,.03),'',t2+.15,renk=MAV);yz('SAME THICKNESS',(.5,.90),t2+.3,boy=48,renk=MAV)
     kam([(-.35,-2.05,.30),(.02,-1.95,.18)],[(-.05,0,.16),(-.02,0,.14)],42,8.,T)
 @sahne
@@ -131,28 +141,30 @@ def b20(): # boynuz kılıf dikenin üstüne büyür; koç boynuzu
     T=SURE['b20'];m=fosil('dkn',(.40,.28,.17),(.16,.10,.06),(.64,.50,.35),14.);o=kivri(.72,.036,m,.14,k=32);n=boynuz();q=N('',n);x=q('SeparateXYZ',{0:q.obj()}).outputs[0];y=zd(q,lambda t:lerp(-.05,1.05,yum(.5,2.9,t)));a=q.ara(q.mt('SUBTRACT',y,q.mt('ADD',x,q.mt('MULTIPLY',q.gur(16.,5.),.06))),0,.012);cikis(q,q('MixShader',{0:a,1:q('BsdfTransparent').outputs[0],2:q.b.outputs[0]}).outputs[0]);w=kivri(.92,.047,n,.15,k=36,x0=0)
     grup(M((-.62,0,.30),(0,.0,.18)),o,w);t1=an('b20','ram');s=np.linspace(0,1,120);a=s*2*PI*1.35;R=lerp(.20,.085,s);b=tup(np.c_[np.cos(a)*R,-s*.20,np.sin(a)*R],(1-s*.93)*.058*(1+.05*np.sin(s*170)),boynuz(),24);har(b,lambda t:M((.46,.0,.02-.8*(1-yum(t1-.9,t1+.1,t))),(0,.3,.5)));stu((0,0,.1),.8,1.);isik('AREA',(.2,-1.6,.6),(.1,0,.1),14,(1,.94,.85),1.)
     yz('KERATIN',(.33,.09),an('b20','keratin'),boy=66,renk=TUR);yz("RAM'S HORN",(.82,.93),t1,boy=46);kam([(-.55,-1.75,.45),(.0,-1.65,.22)],[(-.18,0,.18),(-.02,0,.10)],42,5.6,T)
+def thag(p): # g08 çizimindeki mağara adamı, kesilmiş kâğıt gibi ayakta (veri/thag.png)
+    im=Image.open('veri/thag.png');b=2.05;g=b*im.width/im.height;n=N('thag');x=n('TexImage',{'Vector':n('UVMap').outputs[0]},image=bpy.data.images.load(os.path.abspath('veri/thag.png'),check_existing=True)).outputs;n.bag(Base_Color=x[0],Roughness=.8,Alpha=x[1],Emission_Color=x[0],Emission_Strength=.35);return ag('thag',[[-g/2,0,0],[g/2,0,0],[g/2,0,b],[-g/2,0,b]],[[0,1,2,3]],[n.m],uv=[[0,0],[1,0],[1,1],[0,1]],yer=p)
 @sahne
 def b21(): # 140 milyon yıllık çizgi
     T=SURE['b21'];L=60.;gok(None,renk=(.05,.03,.025));n=N('yer');g=n.gur(.8,9.);ag('yer',[[-40,-40,0],[L+60,-40,0],[L+60,60,0],[-40,60,0]],[[0,1,2,3]],[n.bag(Base_Color=n.mix(n.ara(g,.3,.7),(.045,.032,.027),(.075,.05,.04)),Roughness=.8)]);k=parla('cz',(1,.5,.18),3.);kutu((L/2,-2.2,.01),(L/2,.03,.01),k,0)
     for i in range(16):kutu((i*L/14.7,-2.2,.01),(.02,.28 if i%5 else .5,.012),k,0)
-    stego(stegomt()).matrix_world=M((-.6,0,0));a=ver('insan',kil('ad',(.35,.22,.15)));a.matrix_world=M((L,-.8,0),(0,0,PI));isik('SUN',(-3,-6,4),(0,0,0),2.2,(1,.75,.5),.03);isik('AREA',(-3,-5,4),(0,0,1),420,(1,.8,.6),2);isik('AREA',(L-3,-5,3),(L,-.8,1),200,(1,.8,.6),1.5);u=lambda t:yum(1.6,T-1.7,t);ms=lambda t:147*(1-u(t))
-    yz('STEGOSAURUS',(-.4,0,3.35),.3,2.2,boy=54);yz(lambda t:f'{ms(t):.0f} MILLION YEARS AGO',(.5,.065),.5,T-1.45,boy=60,renk=TUR);yz('THAG',(L,-.8,2.15),T-1.6,boy=54)
-    def f(t):q=u(t);x=lerp(-.4,L,q);d=lerp(9.5,4.6,yum(T-2.6,T-.2,t));h=lerp(1.6,1.25,yum(T-2.6,T-.2,t));return (x+1.2-1.6*q,-d,h+.5),(x,0,h-.25),35,5.6
+    stego(stegomt()).matrix_world=M((-.6,0,0));thag((L,-.8,0));isik('SUN',(-3,-6,4),(0,0,0),2.2,(1,.75,.5),.03);isik('AREA',(-3,-5,4),(0,0,1),420,(1,.8,.6),2);isik('AREA',(L-3,-5,3),(L,-.8,1),200,(1,.8,.6),1.5);u=lambda t:yum(1.1,T-2.7,t);ms=lambda t:147*(1-u(t))
+    yz('STEGOSAURUS',(-.4,0,3.35),.3,2.2,boy=54);yz(lambda t:f'{ms(t):.0f} MILLION YEARS AGO',(.5,.065),.5,T-2.45,boy=60,renk=TUR);yz('THAG',(L,-.8,2.30),T-2.5,boy=54)
+    def f(t):q=u(t);x=lerp(-.4,L,q);d=lerp(9.5,5.6,yum(T-3.4,T-1.2,t));h=lerp(1.6,1.52,yum(T-3.4,T-1.2,t));return (x+1.2-1.6*q,-d,h+.5),(x,0,h-.25),35,5.6
     kamera(f)
 @sahne
 def b22(): # kol ile kuyruk aynı şey
-    T=SURE['b22'];s=stego(stegomt(),mas=lambda v:v[:,0]<-.75);s.matrix_world=M((.85,0,-1.22));t=ten();k=2.5;grup(M((-.35,0,-.12),(0,0,PI),k),grup(M((0,0,0),(PI/2,0,0)),*kol_el(t,t)));bej((-1,0,0),2.6,.42,(.17,.20,.24));kutu((-1,2.4,0),(9,.03,6),kil('duvar',(.16,.20,.23),.95),0)
+    T=SURE['b22'];s=stego(stegomt(),mas=lambda v:v[:,0]<-.75);s.matrix_world=M((.85,0,-1.22));k=2.5;grup(M((-.35,0,-.12),(0,0,PI),k),grup(M((0,0,0),(PI/2,0,0)),*rkol()));stu((-1,0,.5),2.4,1.);isik('AREA',(-1.2,-5,1.6),(-1,0,.7),170,(1,.95,.9),2.2);mavi(1.2)
     t1,t2,t3=an('b22','arm',2),an('b22','fingers',2),an('b22','spikes');yz('ARM',(.55,-.1,-.12),t1,boy=50,kay=(60,130));yz('TAIL',(-.55,-.1,.75),t1+.35,boy=50,kay=(60,-130),renk=TUR);yz('FINGERS',(-.75,-.1,-.12),t2,boy=50,kay=(-40,120));yz('SPIKES',(-2.35,-.4,1.0),t3,boy=50,kay=(-30,130),renk=TUR)
     kam([(-1.45,-5.2,.75),(-1.05,-4.7,.55)],[(-1.17,0,.40),(-1.0,0,.40)],42,8.,T)
 def masali(poz,z=.17): # masa ve altındaki kol; poz(t): bilek açısı
     a=ahsap();kutu((.12,0,z),(.42,.36,.018),a,.006);[kutu((x,y,z-.42),(.022,.022,.40),a,.004) for x in(-.27,.51) for y in(-.32,.32)]
 @sahne
 def b23(): # masa belirir, kol altına girer, parmaklar yana bakar
-    T=SURE['b23'];t1,t2=an('b23','table'),an('b23','under');a=ahsap();P=[kutu((.12,0,.17),(.42,.36,.018),a,.006)]+[kutu((x,y,-.25),(.022,.022,.40),a,.004) for x in(-.27,.51) for y in(-.32,.32)];grup(lambda t:M((0,0,1.1*(1-yum(t1-.5,t1+.25,t)))),P);t=ten();t3=an('b23','get');x=lambda s:-.62+.50*yum(t3-.5,t3+1.1,s);grup(lambda s:M((x(s),-.02,-.02)),*kol_el(t,t));bej((0,0,0),1.25,.75,(.27,.30,.33));kutu((0,1.9,0),(5,.03,3),kil('duvar',(.30,.33,.35),.9),0);r=parla('ok',(1,.3,.07),1.5);t4=an('b23','sideways');O=ok((.13,-.02,-.02),(.36,-.02,-.02),.007,r);gor(O,lambda s:s>t4);yz('SIDEWAYS',(.40,-.02,-.10),t4+.1,boy=50,renk=TUR);b=parla('ok2',(.2,.6,1),1.5);t5=t2;O=ok((.0,-.30,-.20),(.0,-.30,.12),.007,b);gor(O,lambda s:t5<s<t4-.3);yz('HIT IT FROM HERE',(.0,-.30,-.27),t5+.1,t4-.4,boy=46,renk=MAV)
+    T=SURE['b23'];t1,t2=an('b23','table'),an('b23','under');a=ahsap();P=[kutu((.12,0,.17),(.42,.36,.018),a,.006)]+[kutu((x,y,-.25),(.022,.022,.40),a,.004) for x in(-.27,.51) for y in(-.32,.32)];grup(lambda t:M((0,0,1.1*(1-yum(t1-.5,t1+.25,t)))),P);t3=an('b23','get');x=lambda s:-.62+.50*yum(t3-.5,t3+1.1,s);grup(lambda s:M((x(s),-.02,-.02)),*rkol());bej((0,0,0),1.25,.8,(.02,.03,.045));mavi(1.4);r=parla('ok',(1,.3,.07),1.5);t4=an('b23','sideways');O=ok((.13,-.02,-.02),(.36,-.02,-.02),.007,r);gor(O,lambda s:s>t4);yz('SIDEWAYS',(.40,-.02,-.10),t4+.1,boy=50,renk=TUR);b=parla('ok2',(.2,.6,1),1.5);t5=t2;O=ok((.0,-.30,-.20),(.0,-.30,.12),.007,b);gor(O,lambda s:t5<s<t4-.3);yz('HIT IT FROM HERE',(.0,-.30,-.27),t5+.1,t4-.4,boy=46,renk=MAV)
     kam([(-.75,-1.95,.42),(-.15,-1.75,-.10)],[(-.02,0,.05),(.04,0,.02)],42,5.6,T)
 @sahne
 def b24(): # bilek döner, parmaklar yukarı
-    T=SURE['b24'];t1=an('b24','turn');a=ahsap();kutu((.05,0,.215),(.42,.36,.018),a,.006);[kutu((x,y,-.2),(.022,.022,.40),a,.004) for x in(-.33,.43) for y in(-.32,.32)];t=ten();u=lambda s:yum(t1-.35,t1+.55,s);ver('kol',t,(0,0,0));e=ver('el',t);har(e,lambda s:Matrix.Rotation(-1.38*u(s),4,'Y'));bej((0,0,0),.9,.8,(.27,.30,.33));kutu((0,1.7,0),(5,.03,3),kil('duvar',(.30,.33,.35),.9),0);b=parla('ok2',(1,.3,.07),1.5);O=ok((.13,-.05,.0),(.13,-.05,.17),.0055,b);gor(O,lambda s:s>t1+.5);kam([(.30,-1.05,-.12),(.20,-.88,-.08)],[(.0,0,.05),(.02,0,.06)],46,5.6,T)
+    T=SURE['b24'];t1=an('b24','turn');a=ahsap();kutu((.05,0,.215),(.42,.36,.018),a,.006);[kutu((x,y,-.2),(.022,.022,.40),a,.004) for x in(-.33,.43) for y in(-.32,.32)];u=lambda s:yum(t1-.35,t1+.55,s);_,e=rkol();grup(lambda s:Matrix.Rotation(-1.38*u(s),4,'Y'),e);bej((0,0,0),.9,.85,(.02,.03,.045));mavi(1.4);b=parla('ok2',(1,.3,.07),1.5);O=ok((.13,-.05,.0),(.13,-.05,.17),.0055,b);gor(O,lambda s:s>t1+.5);kam([(.30,-1.05,-.12),(.20,-.88,-.08)],[(.0,0,.05),(.02,0,.06)],46,5.6,T)
 @sahne
 def b25(): # uca doğru sertleşen kuyruk, sırık gibi savrulur
     T=SURE['b25'];n=30;t1=an('b25','stiffer');m=fosil('om',(.36,.27,.17),(.14,.09,.055),(.58,.47,.33),8.)
@@ -365,8 +377,10 @@ def b50(): # dar koninin içinde kalan kuyruk
     T=SURE['b50'];mavi(1.1);poz=lambda t:(np.full(NK,.30*math.sin(2.8*t)/NK),np.full(NK,.07*math.cos(2.3*t)/NK),np.zeros(NK));telkuyruk(poz);izgarali(0,8);c=KK[0]+[.1,0,0];n=hayalet('kn',(1,.10,.05),1.4,1.6,.05,.5);k=32;a=np.arange(k)*2*PI/k;L=3.3;o=ag('koni',np.vstack([[c],np.c_[np.full(k,c[0]-L),c[1]+np.cos(a)*L*.30,c[2]+.12+np.sin(a)*L*.14]]),[[0,1+i,1+(i+1)%k] for i in range(k)],[n]);har(o,lambda t:Matrix.Translation(Vector(c))@Matrix.Diagonal((max(.01,yum(.3,1.3,t)),1,1,1))@Matrix.Translation(-Vector(c)));tup(np.vstack([np.c_[np.full(k+1,c[0]-L),c[1]+np.cos(np.r_[a,0])*L*.30,c[2]+.12+np.sin(np.r_[a,0])*L*.14]]),.010,parla('kc',(1,.12,.05),1.5),8);yz('SIDE TO SIDE: A LITTLE',(.5,.09),an('b50','little')-.2,boy=54,renk=KIR);yz('UP AND DOWN: A FEW DEGREES',(.5,.91),an('b50','degrees')-.5,boy=54,renk=KIR);kam([(-6.8,-2.6,3.1),(-5.4,-4.4,2.6)],[(-1.9,0,1.9),(-2.,0,1.95)],38,11.,T)
 @sahne
 def b51(): # dar açıyla karnın altına yetişemez
-    T=SURE['b51'];mavi(1.1);poz=lambda t:(np.full(NK,.05*math.sin(2*t)/NK),np.full(NK,-.10*yum(.3,1.6,t)/NK),np.zeros(NK));telkuyruk(poz);m=Matrix.Translation((-3.75,-.2,0))@Matrix.Rotation(PI/2+.1,4,'Z');a=ver('et_allo',hayalet('ag',(1,.62,.35),.8,1.9,.03,.45));a.matrix_world=m;izgarali(0,8);d=np.array(m@Vector(H));g=lambda t:buk(DIK[:1],*poz(t))[0];halka2(tuple(d),46,.5,renk=KIR)
-    b=parla('ok2',(1,.12,.05),1.5);O=ok(d-[0,0,.75],d-[0,0,.08],.014,b);gor(O,lambda t:t>1.4);yz('HAS TO COME FROM HERE',tuple(d-[0,0,.80]),1.6,boy=46,kay=(-40,90),renk=KIR);kam([(-3.2,-8.0,1.9),(-2.6,-6.4,1.35)],[(-2.7,0,1.5),(-2.8,0,1.35)],38,11.,T)
+    T=SURE['b51'];mavi(1.1);poz=lambda t:(np.full(NK,.05*math.sin(2*t)/NK),np.full(NK,-.10*yum(.3,1.6,t)/NK),np.zeros(NK));telkuyruk(poz);m=Matrix.Translation((-3.75,-.2,0))@Matrix.Rotation(PI/2+.1,4,'Z');A_=[ver('et_allo',hayalet('ae',(.40,.66,1.),.8,2.,.02,.42)),ver('allo',hayalet('ai',(.7,.85,1.),.7,1.4,.03,.28))]
+    for o in A_:o.matrix_world=m
+    izgarali(0,8);d=np.array(m@Vector(H));g=lambda t:buk(DIK[:1],*poz(t))[0];halka2(tuple(d),46,.5,renk=KIR)
+    b=parla('ok2',(1,.12,.05),1.5);O=ok(d-[0,0,.75],d-[0,0,.08],.014,b);gor(O,lambda t:t>1.4);yz('HAS TO COME FROM HERE',tuple(d-[0,0,.80]),1.6,boy=46,kay=(-40,90),renk=KIR);kam([(-6.6,8.2,2.2),(-5.8,7.4,1.6)],[(-2.7,0,1.45),(-2.8,0,1.35)],38,11.,T)
 def kentmt():return hayalet('kn',(.45,.90,1.),1.1,1.3,.10,.6),hayalet('kd',(1,.40,.08),.95,1.2,.35,.6)
 duzk=lambda a=0.,b=0.,n=25:(np.full(n,a/n),np.full(n,b/n))
 @sahne
@@ -401,7 +415,7 @@ def b57(): # otoyolda araba ile diken yan yana, diken öne geçer
     T=SURE['b57'];t1=an('b57','faster');n=N('asf');p=n.dun();g=n.gur(30.,6.,p);kz=n('CombineXYZ',{0:zd(n,lambda t:27*t)}).outputs[0];q=n('VectorMath',{0:p,1:kz},operation='ADD').outputs[0];s=n('SeparateXYZ',{0:q});y=s.outputs[1];x=n.mt('FRACT',n.mt('MULTIPLY',s.outputs[0],1/9.));ser=n.mt('MULTIPLY',n.mt('LESS_THAN',n.mt('ABSOLUTE',n.mt('SUBTRACT',y,.0)),.07),n.mt('LESS_THAN',x,.38));ken=n.mt('LESS_THAN',n.mt('ABSOLUTE',n.mt('SUBTRACT',n.mt('ABSOLUTE',y),3.7)),.07);c=n.mix(n.mt('MAXIMUM',ser,ken),n.mix(n.ara(n.gur(9.,6.,q),.3,.7),(.020,.021,.024),(.036,.037,.040)),(.55,.52,.45));n.bag(Base_Color=c,Roughness=.6);ag('yol',[[-90,-5,0],[2e3,-5,0],[2e3,5,0],[-90,5,0]],[[0,1,2,3]],[n.m])
     m=N('kir');q2=m('VectorMath',{0:m.dun(),1:m('CombineXYZ',{0:zd(m,lambda t:27*t)}).outputs[0]},operation='ADD').outputs[0];g=m.gur(.6,8.,q2);ag('kir',[[-2e3,-150,-.04],[4e3,-150,-.04],[4e3,4e3,-.04],[-2e3,4e3,-.04]],[[0,1,2,3]],[m.bag(Base_Color=m.mix(m.ara(g,.35,.65),(.10,.065,.04),(.18,.13,.075)),Roughness=.9)]);b=metal((.42,.43,.45),.35)
     for i in range(40):o=kutu((0,4.6,.42),(.05,.05,.42),b,0);har(o,lambda t,i=i:M(((i*4-27*t)%160-60,4.6,.42)))
-    kutu((40,4.55,.70),(110,.025,.10),b,.01);grup(lambda t:M((.10*math.sin(t*1.3),1.85,.004*math.sin(t*23))),araba((.30,.045,.03),hiz=27.));d=grup(lambda t:M((lerp(-1.4,-.6,yum(0,t1,t))+4.6*yum(t1,T-.6,t),-2.1,1.0),(.0,.02*math.sin(3*t),0)),kivri(2.3,.115,fosil('dky',(.34,.25,.15),(.16,.11,.065),(.50,.40,.27),9.),.10,k=30,x0=-1.1));goz(14.,215.);yz('CAR',(-.2,1.85,1.85),.6,t1+1.2,boy=46);yz('SPIKE',lambda t:(lerp(-1.4,-.6,yum(0,t1,t))+4.6*yum(t1,T-.6,t),-2.1,1.38),.9,T-1.2,boy=46,renk=TUR)
+    kutu((40,4.55,.70),(110,.025,.10),b,.01);grup(lambda t:M((.10*math.sin(t*1.3),1.85,.004*math.sin(t*23))),araba((.21,.22,.24),hiz=27.));d=grup(lambda t:M((lerp(-1.4,-.6,yum(0,t1,t))+4.6*yum(t1,T-.6,t),-2.1,1.0),(.0,.02*math.sin(3*t),0)),kivri(2.3,.115,fosil('dky',(.34,.25,.15),(.16,.11,.065),(.50,.40,.27),9.),.10,k=30,x0=-1.1));goz(14.,215.);tepeler();yz('CAR',(-.2,1.85,1.85),.6,t1+1.2,boy=46);yz('SPIKE',lambda t:(lerp(-1.4,-.6,yum(0,t1,t))+4.6*yum(t1,T-.6,t),-2.1,1.38),.9,T-1.2,boy=46,renk=TUR)
     def f(t):u=yum(0,T,t);return (lerp(-5.2,-3.4,u),lerp(-7.0,-6.0,u),lerp(2.1,1.7,u)),(lerp(.0,2.2,yum(t1,T,t)),0,.7),35,8.
     kamera(f);KAM[0][0].clip_end=6e3
 @sahne
@@ -437,7 +451,7 @@ def b62(): # ekranda dönen model: denenmedi
     t1=an('b62','test',yedek=1.5);yz('NOT TESTED YET',(0,-.05,.36),min(t1,T-1.5),boy=66,renk=KIR);kam([(-.65,-1.95,.95),(-.15,-1.65,.72)],[(0,0,.52),(0,0,.58)],42,4.,T)
 @sahne
 def b63(): # kesin bilinenler
-    T=SURE['b63'];k=ver('kemik',fosil(),None,DEL);t1,t2,t3=an('b63','hole'),an('b63','below'),an('b63','never',yedek=T-1.3);a=lambda t:-.55+.9*yum(-.5,T+.5,t);har(k,lambda t:Matrix.Rotation(a(t),4,'Z'));stu((0,0,.05),.55,1.15);isik('AREA',(-.3,-.9,-.5),(0,0,-.03),4,(1,.88,.72),.4);yz('A HOLE',(0,0,-.04),t1,boy=52,kay=(400,-10));yz('FROM BELOW',(0,-.0,-.06),t2,boy=52,kay=(400,190),renk=TUR);yz('NEVER HEALED',lambda t:tuple(Matrix.Rotation(a(t),3,'Z')@Vector((-.06,-.02,.05))),t3,boy=52,kay=(-430,-150),renk=KIR);kam([(.10,-1.10,-.32),(.02,-1.0,-.24)],[(-.04,0,.02),(-.04,0,.02)],46,8.,T)
+    T=SURE['b63'];k=ver('kemik',fosil(),None,DEL);t1,t2,t3=an('b63','hole'),an('b63','below'),an('b63','never',yedek=T-1.3);a=lambda t:-.10+.28*yum(-.5,T+.5,t);har(k,lambda t:Matrix.Rotation(a(t),4,'Z'));stu((0,0,.05),.55,1.15);isik('AREA',(-.3,-.9,-.5),(0,0,-.03),4,(1,.88,.72),.4);yz('A HOLE',(0,0,-.04),t1,boy=52,kay=(400,-10));yz('FROM BELOW',(0,-.0,-.06),t2,boy=52,kay=(400,190),renk=TUR);yz('NEVER HEALED',lambda t:tuple(Matrix.Rotation(a(t),3,'Z')@Vector((-.06,-.02,.05))),t3,boy=52,kay=(-430,-150),renk=KIR);kam([(.30,-.66,-.74),(.24,-.60,-.66)],[(-.04,0,.0),(-.04,0,.0)],46,8.,T)
 @sahne
 def b64(): # 1. ihtimal: kuyruk daha çok kıvrılır
     T=SURE['b64'];mavi();d=ikili('kivrik',lambda t:yum(.4,T-1.2,t));izgarali();yz('THE TAIL TWISTS MORE',(.5,.93),an('b64','tail'),boy=56,renk=TUR);kam([d+[-1.6,6.0,2.2],d+[-.7,4.3,.6]],[d+[.7,.1,.2],d+[.45,0,.05]],36,11.,T)
@@ -451,7 +465,7 @@ def b66(): # 3. ihtimal: üstüne çıkmış
 def b67(): # iki taslak: benim tahminim
     T=SURE['b67'];mavi(.8);t1=an('b67','guessing',yedek=1.3)
     for tur,x in(('yan',-2.6),('ust',2.2)):
-        q=ikili(tur,lambda t:1.,M((x+1.0,0,.1),(0,0,.0),.52),.75);b=parla('cr',(.35,.55,.75),1.5);[kutu((x+s*2.05,.0,1.05),(.012,.012,1.55),b,0) for s in(-1,1)];[kutu((x,.0,1.05+s*1.55),(2.05,.012,.012),b,0) for s in(-1,1)]
+        q=ikili(tur,lambda t:1.,M((x+(1.28 if tur=='yan' else .80),0,.28),(0,0,.0),.33),.75);b=parla('cr',(.35,.55,.75),1.5);[kutu((x+s*2.05,.0,1.05),(.012,.012,1.55),b,0) for s in(-1,1)];[kutu((x,.0,1.05+s*1.55),(2.05,.012,.012),b,0) for s in(-1,1)]
     def f(d,t,w,h):
         k=_al(t,t1,99);o=w/1920
         if k<=0:return
@@ -471,3 +485,13 @@ def b70(): # iki iz birbirine doğru, ortada durur
 @sahne
 def b71(): # kapanış: soru üstte, iki iskelet karşı karşıya; alt yarı YouTube bitiş ekranı için boş
     T=SURE['b71'];o=allo_(yer=(-4.3,0,0));s_=stego(stegomt());s_.matrix_world=M((4.1,0,0),(0,0,PI));ag('yer',[[-60,-60,0],[60,-60,0],[60,60,0],[-60,60,0]],[[0,1,2,3]],[duz('mat',(.030,.027,.024),1.,Specular_IOR_Level=0.)]);stu((0,0,1.2),4.2,1.1);yz('WHO HIT FIRST?',(.5,.085),.5,boy=96,renk=TUR);kam([(-.5,-15.,1.9),(.2,-13.8,1.8)],[(0,0,.12),(0,0,.12)],34,11.,T)
+@sahne
+def b72(): # kemikleri bulunamayan hayvan: boş müze kaidesi
+    T=SURE['b72'];gok(None,renk=(.006,.007,.010));n=N('zmn');g=n.gur(2.,7.);ag('yer',[[-20,-20,0],[20,-20,0],[20,20,0],[-20,20,0]],[[0,1,2,3]],[n.bag(Base_Color=n.mix(n.ara(g,.3,.7),(.030,.026,.024),(.050,.043,.038)),Roughness=n.ara(g,.3,.7,.22,.38))]);kutu((0,3.4,2),(12,.05,4),kil('duvar',(.09,.075,.07),.9),0)
+    k=kil('kaide',(.10,.10,.105),.55);kutu((0,0,.22),(2.5,.85,.22),k,.02);kutu((0,0,.46),(2.42,.77,.025),kil('kum',(.42,.33,.23),.95),.01);me=metal((.30,.30,.32),.35)
+    for x,h in((-1.25,1.55),(1.05,1.35)): # iskeleti taşıyan boş ayaklar
+        cubuk((x,0,.48),(x,0,h),.024,me);torna([0,.12,.12,.03],[.485,.485,.505,.52],me).location=(x,0,0);a=np.linspace(PI*1.08,PI*1.92,24);tup(np.c_[0*a+x,.20*np.cos(a),h+.20+.20*np.sin(a)],.018,me)
+    cubuk((-1.9,0,1.62),(1.7,0,1.40),.014,me)
+    pr=metal((.62,.46,.22),.32);kutu((0,-.90,.24),(.78,.02,.155),pr,.008);mu=parla('mur',(1,.90,.70),1.1);yz3('STEGOSAURUS',(0,-.925,.285),.155,mu);yz3('NO BONES FOUND',(0,-.925,.155),.082,mu)
+    for x,e in((-1.3,260),(1.3,260)):isik('SPOT',(x,-1.8,4.6),(x*.7,0,.6),e,(1,.82,.58),.12,spot_size=.75,spot_blend=.6)
+    isik('AREA',(0,-3.2,1.2),(0,-.9,.25),16,(1,.92,.8),.6);isik('AREA',(-3,2.6,2.6),(0,0,.8),60,(.45,.65,1),1.5);tortu(160,((-2.4,-1.6,.6),(2.4,1.,3.)),parla('tz',(1,.85,.65),.5),r=(.001,.003));kam([(-1.1,-5.3,1.30),(-.2,-4.0,.95)],[(0,0,.85),(0,0,.66)],38,5.6,T)
