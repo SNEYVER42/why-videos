@@ -1,0 +1,20 @@
+name: dil2
+on: {push: {branches: [main], paths: ['bolum2/ses/dil_adres.txt', 'bolum2/ses/oturt.py']}}
+permissions: {contents: write}
+jobs:
+  dil:
+    runs-on: ubuntu-latest
+    strategy: {matrix: {d: [es, pt]}, fail-fast: false}
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: '${{ github.token }}', D: '${{ matrix.d }}'}
+        run: |
+          set -eo pipefail; [ "$(grep -c "^$D" bolum2/ses/dil_adres.txt)" = 4 ] || { echo "$D: 4 parça hazır değil"; exit 0; }
+          sudo apt-get install -yq ffmpeg >/dev/null; pip install -q faster-whisper numpy opencv-python-headless pillow
+          cd bolum2/ses; while read -r a u; do case "$a" in $D*) [ -f $a.mp3 ] || curl -sSfL --retry 3 -o $a.mp3 "$u";; esac; done < dil_adres.txt
+          python oturt.py $D
+          DIL=$D python karistir.py | tail -12
+          gh release upload bolum-2 library_of_why_02_mix_$D.mp3 --clobber
+          git config user.name dil; git config user.email noreply@anthropic.com
+          git add $D?.mp3 ${D}_voice.mp3 ${D}_zaman.json ${D}_rapor.txt library_of_why_02_mix_$D.mp3; git commit -qm "2. bölüm dublaj $D"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 5; done

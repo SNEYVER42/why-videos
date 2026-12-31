@@ -1,0 +1,143 @@
+T|Bu Allosaurus'un Kemiğini Ne Deldi?
+D|Wyoming'de bulunan bir Allosaurus'un kalçasında bir delik var. Bir şey alttan girmiş. Çevrede o biçimde dikeni olan tek hayvan Stegosaurus'tu, ama onun kuyruk dikenleri yana bakıyor.
+H|Stegosaurus|Kentrosaurus|bizon\w*
+1|Yaklaşık 147 milyon yıl önce, bugünkü Wyoming'de bir Allosaurus topallıyor.
+3|Kalçasının en altındaki kemikte bir delik var.
+4|Bir şey alttan girip üstten çıkmış, sonra da yara iltihaplanmış.
+6|Onu oradan vurmak için 3 tonluk bir etçilin altına girmen gerekir.
+7|Deliğe uyan tek şey, bir Stegosaurus'un kuyruğundaki diken.
+9|Ama o dikenler yanlara ve arkaya bakıyor, bu delik ise dümdüz alttan açılmış.
+11|Peki o kuyruk oraya nasıl girdi?
+12|İskelet 1999'da Wyoming'in Albany ilçesinde topraktan çıktı.
+13|Yetişkin bir Allosaurus, yani orada en sık karşına çıkacak büyük etçil.
+15|Tampon tampona park etmiş iki araba düşün: boyu aşağı yukarı o kadardı, ağırlığı da öyle.
+17|Buluntunun bir bilim toplantısında anlatılması 15 yıl sürdü, hâlâ da tam bir makalesi yok.
+20|Yani birazdan duyacaklarının çoğu, kemiği inceleyen ekibin görüşü.
+22|Delik, kalçanın yere doğru bakan parçasında, tam en alt ucunda.
+24|Kemik orada aşağı yukarı ön kolun kalınlığında.
+25|Şeyin girdiği taraf yuvarlak ve geniş, çıktığı taraf daha dar.
+27|Bir havucu ucundan kile batırırsan buna çok benzeyen bir delik elde edersin.
+29|Demek ki bunu yapan şeyin bir ucu vardı ve dibine doğru kalınlaşıyordu.
+31|Deliğin yanında beyzbol topu büyüklüğünde bir oyuk var, iltihap orada kemiği yemiş.
+33|Ekibin başındaki Robert Bakker, böyle yaraların rodeolarda hâlâ görüldüğünü söylüyor: boğa, boynuzunu bir kovboya ya da ata geçirdiğinde.
+36|Kolun hiç kırıldıysa bilirsin, kemik birkaç haftada kaynamaya başlar.
+38|Burada bunun hiçbir izi yok.
+39|Araştırmacılar buna bakıp hayvanın bir hafta ile bir ay arasında öldüğünü hesapladı.
+41|Bakker'a göre o süreyi yarasından irin akarak, topallayarak geçirdi.
+43|O kayalarda dişler de bulunur, pençeler de.
+44|Ama o kalınlıkta, o biçimde ve kemiği boydan boya delebilecek bir şey aradıklarında geriye yalnız stegosaur dikeni kaldı.
+47|Aynı kaya katmanından dikenleri ölçüp delikle karşılaştırdılar, boyu da biçimi de tuttu.
+49|Çocukken oyuncak dinozorların olduysa aralarında mutlaka bir Stegosaurus vardı, hani sırtında plakalar olan.
+51|Kafası küçücüktü, kuyruğunun ucunda da 4 diken vardı.
+52|Her biri 90 santime yakındı, dibi de bileğin kadar kalındı.
+54|Hayvanın tamamı aşağı yukarı bu Allosaurus kadar ağırdı.
+55|Dikenlerin üstü keratinle kaplıydı, koçun boynuzuyla ya da senin tırnaklarınla aynı madde.
+57|Bilim insanlarının kuyruğun o ucuna verdiği bir ad var.
+58|Adı thagomizer, bir karikatürden geliyor.
+59|Gary Larson, öbür mağara adamlarına ders anlatan bir mağara adamı çizmiş; adını artık aralarında olmayan Thag Simmons'tan aldığını söylüyor.
+62|Paleontologların o kadar hoşuna gitmiş ki kullanmaya başlamışlar.
+63|Gerçekte Thag'e bir şey olmazdı, çünkü o kuyruğu 140 milyon yıldan fazla farkla kaçırdı.
+65|Kolunu yana doğru uzat, parmakların senden uzağa baksın.
+67|Kolun kuyruk, parmakların da dikenler.
+68|Şimdi önünde bir masa olduğunu ve ona alttan vurman gerektiğini düşün.
+70|Kolun masanın altına girer ama parmakların hâlâ yana bakar, o yüzden bileğini çevirmen gerekir.
+72|Stegosaurus'un da böyle bir şey yapması gerekirdi.
+73|Çoğu dinozor yapamazdı, çünkü kuyrukları uca doğru sertleşirdi; daha çok sopa sallamaya benzerdi.
+75|Bakker, Houston'daki doğa bilimleri müzesinde çalışıyor.
+76|Stegosaur kuyruklarına baktığında ucuna kadar oynayabilen eklemler gördü, ona maymun kuyruğunu hatırlattı.
+78|Kuyruğun dibinde de kocaman kaslar vardı, güç oradan gelirdi.
+80|Bakker'a göre Stegosaurus kuyruğunu Allosaurus'un altına soktu, ucunu çevirdi ve yukarı sapladı.
+82|Delik de yandan gelen büyük bir savurmanın izine benzemiyor.
+83|Daha çok bir bıçak darbesine benziyor, kısa ve hızlı.
+84|Bakker kendinden epey emin.
+85|Polisiye dizileri seviyor, bir gazeteciye ellerinde dava açmaya yetecek kanıt olduğunu söylemiş.
+87|Şimdi Allosaurus sensin.
+88|Açsın, önünde de koca bir et yığını duruyor.
+89|Kafası küçük, senden hızlı da görünmüyor.
+90|Gözün sırtındaki plakalarda, çünkü oradaki en büyük şey onlar.
+92|Boynuna doğru etrafından dolanmaya başlıyorsun.
+93|Bunun için çok yaklaşman gerekiyor, bir an kuyruğu gözden kaçırıyorsun.
+95|Geldiğini görmüyorsun.
+96|Alttan bir şey çarpıyor, ondan sonra arka bacağın bir daha eskisi gibi olmuyor.
+98|Yürüyüp gidiyorsun.
+99|Stegosaurus hâlâ arkanda duruyor, sen de geri dönmüyorsun.
+101|Belki ilk gün o kadar da kötü değil.
+102|Ama iltihap kemikten bacak kaslarına, belki de karnına doğru ilerliyor.
+104|Birkaç gün sonra hiçbir şeyin peşinden koşamıyorsun, bir süre sonra suya inen yol bile uzun geliyor.
+106|Ama o yaranın hikâyesini sana başka türlü de anlatabilirdim.
+107|Aç değildin, avlanmıyordun da.
+108|Sadece oradan geçiyordun, çalıların arkasında bir Stegosaurus vardı ve fazla yaklaştığına karar verdi.
+110|İkisini de ben uydurdum.
+111|O gün kimin kime yaklaştığını kemik söyleyemez.
+112|Ama bir etçilin topallayışını hâlâ görebileceğin bir yer var.
+113|Utah'ta, Moab yakınında; çıplak kayanın üstünde 7 ayak izi.
+115|Her birinde 3 parmak var, 150 milyon yıldan da eskiler.
+117|Bir taraftaki adımlar öbüründen kısa, yani muhtemelen bir bacağını kolluyordu.
+119|Yine de saatte 7 kilometre kadar gidiyordu, geç kaldığında senin yürüdüğün hız.
+121|Allosaurus olabilir ama ayak izinde isim yazmıyor, olabilecek 2 hayvan daha var.
+123|Wyoming'den, adı olan bir Allosaurus daha var: Big Al.
+125|Big Al 17 yaşındaydı, büyümesini tamamlayamadan öldü.
+126|Bir şekilde yaralı ya da hasta 19 kemiğini saydılar.
+127|Kaburgaları kırılmıştı, sağ ayağının orta parmağı iltihaptan şişmişti ve her adımda o parmağa basıyordu.
+129|Yani bir Allosaurus epey kötü yaralanıp bir süre daha yaşayabiliyordu.
+130|Bu yaşayamadı.
+131|Bu delik daha eski bir tartışmaya da karıştı: Allosaurus gerçekten avlanıyor muydu, yoksa çoğunlukla ölü hayvanları mı yiyordu?
+134|2021'de Portland'dan 2 araştırmacı, çoğunlukla ikincisi olduğunu savundu.
+135|O ovalarda dev otçullar yaşıyordu, biri kendiliğinden ölünce geriye tonlarca et kalıyordu.
+137|3 ton çekiyorsan ve yerde bedava yemek varsa niye yaralanmayı göze alasın?
+139|Sonra onlara yaralı kemikler soruldu, bu da onlardan biriydi.
+141|Evet, ters giden bir avdan olabilir dediler ama Stegosaurus'a sık saldırıldığını sanmıyorlar.
+143|Tek bir kemiğe bakıp kimin haklı olduğunu söyleyemem.
+144|Ama bu deliği bir diken açtıysa o Stegosaurus sağdı ve ayaktaydı, bu Allosaurus da dibindeydi.
+146|Böyle tek kemik de bu değil.
+147|Utah'ta Cleveland-Lloyd adlı bir taş ocağı var, içi Allosaurus kemiği dolu.
+149|2005'te bir ekip, oradan çıkan ve 4 santime yakın bir parçası eksik olan bir kuyruk kemiğini yayımladı.
+151|Üstünde diş izi yok, ezilmiş de değil.
+152|Büyük ve sivri bir şey boydan boya geçmiş gibi; boşluğa bir stegosaur dikeni çizdiklerinde tam oturdu.
+154|Bu başka bir Allosaurus'tu ve yaşadı, çünkü kemiğin kenarları iyileşmeye başlamıştı.
+156|Aynı ocakta bir Stegosaurus'un boyun plakası da vardı; kenarından U biçiminde bir parça kopmuş, Allosaurus'un ağzının önü oraya tam oturuyor.
+160|Ama ısırık derin değil, Portland'daki ikili bunun Stegosaurus öldükten sonra olduğunu düşünüyor.
+162|Ekip 51 dikene de baktı.
+163|Aşağı yukarı her 10 dikenden birinin, yani 5 kadarının ucu kırıktı ve kırıklar iyileşmişti.
+165|O dikenler çok sert bir şeye çarpmıştı, hayvanlar da yaşamaya devam etmişti.
+167|Hesaplarına göre diken belli açılarla girerse sıkışıp kırılabiliyor.
+169|Yani vuran da yaralanabiliyordu.
+170|Demek ki bir diken kemiği delebiliyor.
+171|Anlaşamadıkları şey, kuyruğun dikeni oraya götürüp götüremeyeceği.
+172|O dikenleri inceleyenlerden biri, birkaç yıl önce bir Stegosaurus kuyruğunun hesabını yapmıştı.
+174|Kemiği delecek kadar sert vurabildiğini buldu.
+175|Ama onun hesabında kuyruk yanlara az, yukarı aşağı ise yalnız birkaç derece oynuyordu.
+177|Böyle bir kuyrukla birinin altına girip yukarı saplamak gerçekten zor.
+179|Sonra Berlin'den Heinrich Mallison şansını denedi.
+180|Stegosaurus'un Afrika'da daha küçük bir akrabası vardı, Kentrosaurus; boyu 4,5 metre kadardı. Mallison onun kuyruğunu bilgisayarda yeniden kurdu.
+182|Önceki hesapların kuyruğu fazla sert, kasları da fazla küçük aldığını düşünüyordu.
+184|Onun modelinde kuyruk, hayvanın arkasındaki yarım dairenin tamamını tarayabiliyor.
+186|Orta şiddette bir savurma kaburga kırmaya yetiyor.
+187|En sert savurmada uç, saatte 145 kilometreye yaklaşıyor.
+189|Yani otoyoldaki bir arabadan hızlı gelen bir diken; o hızla kafatası kadar sağlam bir şeyi bile ezebilir.
+191|Ama bu bir Kentrosaurus kuyruğu, üstelik o yandan gelen darbelere bakıyordu.
+193|Dümdüz alttan gelen bir dikeni deneyen bir çalışma aradım, bulamadım.
+195|Wyoming'deki kemiğe dönelim.
+196|2014'te bir jeoloji toplantısında posterle gösterildi; bildiklerimizin çoğu o posterin özetinden ve Bakker'ın gazetecilere anlattıklarından geliyor.
+200|Portland'daki ikili bundan rahatsız.
+201|Özette örnek numarası yok, kemiğin hangi koleksiyonda olduğu da yazmıyor.
+203|Yani başka bir ekip aynı deliğe bakmak istese nereye gideceğini bilemez.
+205|Fosil yaralanmalarında uzman biri bunun bir kavgadan kaldığından hiç kuşku duymuyor ama o da yıllar önce kemiğe Bakker'la birlikte bakmıştı.
+208|Steve Brusatte ekipte değildi ve çok daha az emin.
+209|Bu kuyruğun her yöne dövüşmek için yapıldığı fikri ona fazla tahmin gibi geliyor, önce birinin bunu modelleyip denemesini istiyor.
+213|Yani kemikte bir delik var, alttan açılmış ve hiç iyileşmemiş.
+215|Bana da en iyi açıklama stegosaur dikeni gibi geliyor.
+216|Oraya nasıl girdiğine gelince, belki kuyruk sandığımızdan fazla bükülebiliyordu.
+218|Belki de gerekmedi, çünkü Allosaurus düşmüştü ya da öbürünün üstüne çıkmıştı.
+220|Son ikisi yalnızca benim tahminim.
+221|Bir çalışmadan almadım.
+222|O Allosaurus topallayarak uzaklaşırken, geldiği yönde bir yerde başka bir hayvan daha vardı.
+224|Onun kemikleri elimizde yok, kurtulup kurtulmadığını kimse bilmiyor.
+225|Ama Denver'daki müzede başka bir Stegosaurus var.
+226|Dikenlerinden biri dibine yakın kırılmış, kırık iltihaplanmış, belki de onu öldüren bu oldu.
+228|Onu inceleyenlerden biri, dikenin kalanının saldıran hayvanın içinde kalmış olabileceğini söylüyor.
+230|Yani o kuyruğu kullanmak bazılarının canına da mal olmuş olabilir.
+231|Kimin başlattığını da bilmiyoruz.
+232|Herkes Allosaurus der, çünkü et yiyen o.
+233|Ama bugün bir bizona fazla yaklaşırsan aç mısın diye bakmaz.
+235|Belki de o gün ilk vuran otçuldu.
