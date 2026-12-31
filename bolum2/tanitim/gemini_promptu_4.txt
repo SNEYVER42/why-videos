@@ -1,0 +1,62 @@
+Sen YouTube'da belgesel kanalları büyüten bir yapımcı ve kurgu denetçisisin. Sana yayınlanmamış İngilizce bir belgeselin tamamını veriyorum: 3 video parçası ve 2 kapak adayı. Üç parça tek bir filmdir, sırayla izle: Parca_1, Parca_2, Parca_3. Toplam süre 10 dakika 38 saniye.
+
+DURUM: Kanal çok yeni ve küçük. İlk uzun videosu neredeyse hiç izlenmedi. Bu video kanalın en önemli denemesi. Bu yüzden bana övgü değil, izlenmeyi düşürecek her şeyi söyle.
+
+KONU: Wyoming'de bulunan bir Allosaurus'un kasık kemiğinde aşağıdan yukarı açılmış bir delik var. Deliğe uyan tek şey Stegosaurus'un kuyruk dikeni, ama o dikenler yana bakar. Film bunun nasıl olabileceğini araştırıyor. Hedef izleyici: Amerika'daki yetişkinler.
+
+BAŞLIK: What Stabbed a 3-Ton Predator From Underneath?
+
+AÇIKLAMANIN İLK SATIRLARI: There's a hole in the hip of an Allosaurus from Wyoming. Something went in from underneath. The only thing around with a spike that shape was a Stegosaurus, and its tail spikes point sideways.
+
+BÖLÜMLER: 0:00 A limping Allosaurus / 0:32 The hole / 1:52 One suspect left / 3:01 Your arm can't do this / 4:06 Now you're the Allosaurus / 5:12 Big Al / 5:38 Hunter or scavenger? / 6:25 Two more bones / 7:31 Could the tail get there? / 8:43 How sure can we be? / 9:47 The other animal
+
+KURALLAR
+- Sağ üstteki küçük saat yalnız senin için eklendi, filmin gerçek dakikasını gösterir. Zaman yazarken hep bu saati kullan. Saati ve parçaların bittiği yerdeki kesilmeyi hata sayma.
+- Görüntü kalitesi bilerek düşürüldü, çözünürlüğü puanlama.
+- Her eleştiriye dakika yaz. Emin olmadığın şeyi uydurma, "emin değilim" yaz.
+- İzlenme sayısı ya da yüzde tahmini yapma, bunu bilemezsin.
+- "Daha heyecanlı olsun" gibi genel öneri verme. Ne yapılacağını tek tek yaz.
+- İddialar kanıttan daha kesin söylenmesin. Abartılı ya da yalan başlık önerme.
+
+1. KAPAKLAR (kapak_A, kapak_B)
+Her birini telefonda küçücük göründüğünü düşünerek incele. Bir saniyede ne anlaşılıyor? Yazı okunuyor mu? Hayvanlar doğru mu? (Stegosaurus'un kuyruğunda tam 4 diken olmalı, tek tek say.) Başlıkla aynı şeyi mi söylüyor, yoksa onu tamamlıyor mu? Hangisi daha çok tıklanır? En iyisini daha iyi yapacak tam değişikliği yaz. İkisi de zayıfsa yeni bir kapak fikri tarif et: ne görünecek, nerede duracak, üstünde en çok 3 kelimelik hangi yazı olacak.
+
+2. BAŞLIK
+Merak uyandırıyor mu, dinozor meraklısı olmayan biri tıklar mı? 5 başka İngilizce başlık yaz. Her birinin yanına hangi kapakla gideceğini ekle. Şu ankiyle karşılaştır ve tek bir kazanan seç.
+
+3. İLK 60 SANİYE
+Saniye saniye git: 0-5, 5-15, 15-30, 30-60. Her aralıkta izleyici ne görüyor, ne duyuyor, aklında hangi soru var, neden kapatabilir? Açılış, kapağın ve başlığın verdiği sözü tutuyor mu? Daha güçlü bir açılış filmin içinde zaten varsa dakikasını söyle.
+
+4. BÜTÜN FİLM, BÖLÜM BÖLÜM
+11 bölümün her biri için: izleyiciyi tutan şey, sıkıldığı an, atılabilecek cümle ya da sahne. İzleyicinin kapatma ihtimalinin en yüksek olduğu 5 anı sırala. Aynı bilgi ya da benzer görüntü tekrar ediyorsa iki dakikayı da yaz.
+
+5. GÖRÜNTÜ
+Bacak, parmak, diş, göz, kuyruk ve diken hataları. Hayvanın sahneden sahneye değişmesi. İç içe geçme, erime, kayma, havada durma. Anlatıcı bir şey söylerken ekranda başka şey görünen yerler. Ucuz ya da yapay duran sahneler.
+
+6. SES
+Anlatım bir insan gibi mi? Yanlış okunan kelime, yanlış vurgu, fazla hızlı ya da düz yer var mı? Müzik ve efektler konuşmayı bastırıyor mu? Sessizlik işe yarayacak bir yer var mı?
+
+7. DİL VE BİLGİ
+Amerikalıya doğal gelmeyen ya da yapay zekâ yazmış gibi duran cümleleri aynen yaz, yanına düzeltmesini koy. Yanlış ya da kanıttan kesin söylenen bilgi varsa göster.
+
+8. SON
+Son 60 saniye tatmin ediyor mu? İzleyiciye yorum yazdıracak ve ikinci videoyu açtıracak bir şey var mı?
+
+9. YENİ DEĞİŞEN YERLER (her biri için tek kelimeyle TAMAM ya da SORUN, sorunsa sebebini yaz)
+- 0:00 Allosaurus'un topalladığı açıkça anlaşılıyor mu?
+- 0:30 Stegosaurus'un kuyruğunda tam 4 diken var mı?
+- 0:43 ve 8:26 arabalar gerçek duruyor mu?
+- 3:02 kol ile kuyruk karşılaştırması anlaşılıyor mu?
+- 5:08 ile 5:18 arası: kemikten Big Al'a geçiş doğal mı, konuşma kesik duruyor mu?
+- 6:33 kemik dolu taş ocağı gerçek duruyor mu?
+- 5:07 ve 8:41 müzik kısa süre susuyor. Espri işe yarıyor mu, yoksa ses bozulmuş gibi mi duruyor?
+- 10:29 kapanıştaki "WHO HIT FIRST?" ekranı yorum yazdırır mı? (Alt yarısı YouTube bitiş ekranı kutuları için bilerek boş.)
+
+CEVAP DÜZENİ
+A) Puanlar (10 üzerinden, birer cümle sebeple): kapak, başlık, ilk 30 saniye, akış, görüntü, ses, son, genel.
+B) Yayını engelleyen hatalar: dakika, ne var, nasıl düzelir. Yoksa "yok" yaz.
+C) İzlenmeyi en çok artıracak 10 değişiklik, en önemliden başlayarak. Her biri için: dakika, sorun, yapılacak iş ve türü (KOLAY: kesme, yazı, ses seviyesi / ZOR: yeni sahne ya da yeni seslendirme).
+D) Kazanan kapak + kazanan başlık.
+E) En iyi 3 an, dakikasıyla.
+F) Yukarıdaki 9 başlığın ayrıntıları.
+G) Son karar: YAYINLA ya da ÖNCE DÜZELT, tek cümle sebebiyle.
