@@ -1,0 +1,28 @@
+1 es benzerlik 0.95 | cuarenta y seis -> 46; trece -> 13; cien -> 100; solo -> son
+1 pt benzerlik 0.96 | quarenta e seis -> 46; treze -> 13; cem -> 100
+2 es benzerlik 0.97 | sesenta -> 60; purussaurus -> purusaurus; siete -> 7
+2 pt benzerlik 0.98 | um -> 1; sessenta -> 60; sete -> 7
+3 es benzerlik 1.00 | 
+3 pt benzerlik 0.97 | olhe -> olha; a que -> aqui
+4 es benzerlik 0.97 | tres -> 3; purussaurus -> purusaurus; cuatro -> 4
+4 pt benzerlik 0.96 | tres -> 3; quatro -> 4; purussaurus -> o purosaurus; quatro -> 4
+5 es benzerlik 0.96 | tres -> 3; dentro -> adentro; diez -> 10; siete -> 7
+5 pt benzerlik 0.96 | tres -> 3; para -> pra; dez -> 10; sete -> 7
+6 es benzerlik 0.99 | cuarenta -> 40
+6 pt benzerlik 0.99 | quarenta -> 40
+7 es benzerlik 0.99 | cuatro -> 4
+7 pt benzerlik 0.98 | para -> pra; quatro -> 4
+8 es benzerlik 0.96 | nueve -> 9; diez -> 10; siete -> 7
+8 pt benzerlik 0.96 | nove -> 9; dez -> 10; sete -> 7
+9 es benzerlik 0.94 | ciento cuarenta y siete -> 147; allosaurus cojea -> alosaurus cogea; tres -> 3
+9 pt benzerlik 0.94 | cento e quarenta e sete -> 147; allosaurus -> malossauros; tres -> 3; stegosaurus -> stegossauros
+10 es benzerlik 0.97 | bakker -> bacher; bakker -> bacher; allosaurus -> alosaurus
+10 pt benzerlik 0.96 | stegosaurus -> stegossauro; bakker -> bacher; bakker -> bacher; stegosaurus -> stegossauro; allosaurus -> halossauro
+11 es benzerlik 0.98 | ciento cuarenta -> 140
+11 pt benzerlik 0.96 | cartum -> cartoon; cento e quarenta -> 140
+12 es benzerlik 0.99 | allosaurus -> halosaurus
+12 pt benzerlik 0.98 | allosaurus -> alossaurus; um stegosaurus -> uns tegossauros
+13 es benzerlik 0.95 | diecisiete -> 17; diecinueve -> 19; allosaurus -> alosaurus
+13 pt benzerlik 0.95 | dezessete -> 17; dezenove -> 19; allosaurus -> alossauros
+14 es benzerlik 0.99 | allosaurus -> halosaurus
+14 pt benzerlik 0.98 | allosaurus -> alossaurus; bisao -> misao
