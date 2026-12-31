@@ -66,7 +66,7 @@ b=SR//20;r=np.sqrt((V[:N//b*b,0].reshape(-1,b)**2).mean(1));g=np.zeros_like(r);u
 for i,y in enumerate(r):u+=(float(y>.012)-u)*(.35 if y>.012 else .05);g[i]=u
 g=np.interp(np.arange(N),np.arange(len(g))*b+b/2,g).astype(np.float32)[:,None]
 Y=(V+M*10**(-4*g/20)+E*10**(-2*g/20)).astype(np.float32)
-sp.run(['ffmpeg','-y','-v','error','-f','f32le','-ac','2','-ar',str(SR),'-i','-','-af','volume=1.5dB,alimiter=limit=0.82:level=disabled',*(['-b:a','256k',f'ses/{NO}_{DIL}.mp3'] if DIL else [f'/tmp/k/{NO}.wav'])],input=Y.tobytes(),check=True)
+sp.run(['ffmpeg','-y','-v','error','-f','f32le','-ac','2','-ar',str(SR),'-i','-','-af','volume=1.5dB,alimiter=limit=0.82:level=disabled',*(['-c:a','aac','-b:a','192k',f'ses/{NO}_{DIL}.m4a'] if DIL else [f'/tmp/k/{NO}.wav'])],input=Y.tobytes(),check=True)
 if DIL:sys.exit()
 f=[];o=0
 for n,(e,a,x0,x1,z0,z1,yc,h,*ek) in enumerate(C):
