@@ -68,3 +68,54 @@ The teeth matched, but the marks were too small. The gaps between them gave the 
 The animals are a reconstruction made with AI and 3D. 3D model credits are under the full video.
 Study: Pujos & Salas-Gismondi, Biology Letters, 2020
 
+
+
+# 2. bölümden 6 Short (9–14) — kullanıcı onayı bekliyor, günü yok
+
+## Short 9
+Başlık: How Did a Stegosaurus Hit It From Below?
+Açıklama:
+An Allosaurus from Wyoming has a hole in its hip, and it was made from straight below. Stegosaurus tail spikes point sideways. The full story is on the channel.
+
+The animals are a reconstruction made with AI and 3D. 3D model credits are under the full video.
+Study: Bakker et al., GSA, 2014
+
+## Short 10
+Başlık: Try This With Your Arm
+Açıklama:
+Your arm is the tail and your fingers are the spikes. Now hit a table from underneath. The full story is on the channel.
+
+The animals are a reconstruction made with AI and 3D. 3D model credits are under the full video.
+Study: Bakker et al., GSA, 2014
+
+## Short 11
+Başlık: This Tail Got Its Name From a Cartoon
+Açıklama:
+Scientists call the spiked end of the tail a thagomizer. The word comes from a Gary Larson cartoon. The full story is on the channel.
+
+The animals are a reconstruction made with AI and 3D. 3D model credits are under the full video.
+Study: Smithsonian Magazine, Watch Out for That Thagomizer!
+
+## Short 12
+Başlık: Now You're the Allosaurus
+Açıklama:
+You see the plates. You lose track of the tail. The bone keeps the wound, but not the story. The full story is on the channel.
+
+The animals are a reconstruction made with AI and 3D. 3D model credits are under the full video.
+Study: Bakker et al., GSA, 2014
+
+## Short 13
+Başlık: This Allosaurus Had 19 Injured Bones
+Açıklama:
+Big Al was seventeen. He walked on an infected toe with every step. The full story is on the channel.
+
+The animals are a reconstruction made with AI and 3D. 3D model credits are under the full video.
+Study: Hanna, Journal of Vertebrate Paleontology, 2002
+
+## Short 14
+Başlık: This Stegosaurus Broke Its Own Spike
+Açıklama:
+The rest of it may have stayed inside whatever attacked it. And we don't know who started the fight. The full story is on the channel.
+
+The animals are a reconstruction made with AI and 3D. 3D model credits are under the full video.
+Study: McWhinney et al., 2001

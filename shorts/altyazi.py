@@ -13,7 +13,7 @@ for D in sorted([*KISA,*TAM]):
         p=bol(C[i],n);L=sum(map(len,p));x=a
         for q in p:
             y=x+(b-a)*len(q)/L;r=bol(q,len(q)-1) if len(q)>n//2+3 else [q];K.append((x,y,' \n'.join(r) if len(r)==2 else q));x=y
-    RX=re.compile(rf'(?P<a2>Purussaurus|पुरुसॉरस|เพอร์รัสซอรัส|푸루사우루스|بوروسوروس)|(?P<a3>{H})|(?P<a4>\d+(?:[.,]\d+)?)',re.I)
+    RX=re.compile(rf'(?P<a2>{globals().get('A2') or 'Purussaurus|पुरुसॉरस|เพอร์รัสซอรัส|푸루사우루스|بوروسوروس'})|(?P<a3>{H})|(?P<a4>\d+(?:[.,]\d+)?)',re.I)
     def par(t):
         o=[];p=0
         for m in RX.finditer(t):o+=[(1,t[p:m.start()]),(int(m.lastgroup[1]),m[0])];p=m.end()
