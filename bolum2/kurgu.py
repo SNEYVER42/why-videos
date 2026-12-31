@@ -3,7 +3,7 @@ import json,os,sys,subprocess as sp,numpy as np
 from concurrent.futures import ProcessPoolExecutor
 FPS=24;W,H=2560,1440;ON=.5;SON=.8 # konuşmadan önceki ve sonraki saniye
 Z=json.load(open('zaman.json'));AD=list(Z);BIT=Z[AD[-1]][0]+Z[AD[-1]][1]
-AR={'f04':(0,5.),'f08':(1.3,2.7),'f17':(.9,1.5),'f28':(1.2,4.8),'f35':(0,3.3)} # Flow klibinin kullanılabilir yeri: başı, uzunluğu
+AR={'f04':(0,5.),'f08':(1.3,2.7),'f17':(.9,1.5),'f28':(1.2,4.8),'f35':(0,3.3),'f39':(0,4.5)} # Flow klibinin kullanılabilir yeri: başı, uzunluğu
 KIRP={'f10':(1.22,.6,0)} # yakınlık, merkez x, y
 RENK={'f27':"selectivecolor=greens=-.35 .25 .35 .12:yellows=-.1 .12 .0 .05"}
 # Gemini görselleri: çekimler (başlangıç sn, yakınlık baş, son, merkez baş, merkez son). Uzun kalan görsel iki ya da üç ayrı kadraja bölünür.
