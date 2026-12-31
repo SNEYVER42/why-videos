@@ -1,62 +1,61 @@
-Sen YouTube'da belgesel kanalları büyüten bir yapımcı ve kurgu denetçisisin. Sana yayınlanmamış İngilizce bir belgeselin tamamını veriyorum: 3 video parçası ve 2 kapak adayı. Üç parça tek bir filmdir, sırayla izle: Parca_1, Parca_2, Parca_3. Toplam süre 10 dakika 38 saniye.
+Sen YouTube'da belgesel yayınlayan bir yapımcı ve kurgu denetçisisin. Sana yayınlanmamış İngilizce bir belgesel veriyorum: 3 video parçası ve 2 kapak adayı. Parçalar tek bir filmdir, sırayla izle: Parca_1, Parca_2, Parca_3. Toplam 10 dakika 38 saniye. Videoları gerçekten izleyip dinle, metinden tahmin etme.
 
-DURUM: Kanal çok yeni ve küçük. İlk uzun videosu neredeyse hiç izlenmedi. Bu video kanalın en önemli denemesi. Bu yüzden bana övgü değil, izlenmeyi düşürecek her şeyi söyle.
+Kanal yeni ve küçük. İlk uzun videosu neredeyse hiç izlenmedi. Övgü istemiyorum. İzleyiciyi kaçıracak yerleri ve kurallarımıza uymayan yerleri göster.
 
-KONU: Wyoming'de bulunan bir Allosaurus'un kasık kemiğinde aşağıdan yukarı açılmış bir delik var. Deliğe uyan tek şey Stegosaurus'un kuyruk dikeni, ama o dikenler yana bakar. Film bunun nasıl olabileceğini araştırıyor. Hedef izleyici: Amerika'daki yetişkinler.
+KONU: Wyoming'de bulunan bir Allosaurus'un kasık kemiğinde alttan yukarı açılmış bir delik var. Deliğe uyan tek şey Stegosaurus'un kuyruk dikeni, ama o dikenler yana bakıyor. Film bunun nasıl olabileceğini araştırıyor. İzleyici: Amerika'daki yetişkinler.
 
 BAŞLIK: What Stabbed a 3-Ton Predator From Underneath?
-
-AÇIKLAMANIN İLK SATIRLARI: There's a hole in the hip of an Allosaurus from Wyoming. Something went in from underneath. The only thing around with a spike that shape was a Stegosaurus, and its tail spikes point sideways.
-
 BÖLÜMLER: 0:00 A limping Allosaurus / 0:32 The hole / 1:52 One suspect left / 3:01 Your arm can't do this / 4:06 Now you're the Allosaurus / 5:12 Big Al / 5:38 Hunter or scavenger? / 6:25 Two more bones / 7:31 Could the tail get there? / 8:43 How sure can we be? / 9:47 The other animal
 
-KURALLAR
-- Sağ üstteki küçük saat yalnız senin için eklendi, filmin gerçek dakikasını gösterir. Zaman yazarken hep bu saati kullan. Saati ve parçaların bittiği yerdeki kesilmeyi hata sayma.
+KANALIN KURALLARI (filmi bunlara göre denetle)
+Açılış ve akış
+1. İlk kare kapağa, ilk cümle başlığa karşılık gelir. Verilen söz hemen gösterilir.
+2. İlk 30 saniyede konu, tehlike ve merak kurulur. Olay en geç 20. saniyede başlar.
+3. 3. dakika civarında şaşırtan bir sahne olur. Her 2-4 dakikada yeni bir gelişme gelir.
+4. Bir soru kapanırken yenisi açılır. Ana cevap filmin son beşte birine kalır.
+5. Sonda tek, kısa bir soru vardır. Veda uzamaz, bitiş nettir.
+6. Gizem ve soruşturma havası baştan sona sürer. Kafa yoran ders bilgisi girmez. Espri azdır ve yerindedir.
+Dil
+7. Bir Amerikalı arkadaşına anlatıyormuş gibi konuşur. Yapay zekâ kokan kalıp, süslü sıfat, süs için üçlü sıralama, ders veren cümle ve bölüm sonu özeti yoktur.
+8. Cümle tek nefeste okunur. Arka arkaya aynı boyda cümleler dizilmez.
+9. Olay gerçektir. Kanıtın söylediğinden kesin konuşulmaz.
+Görüntü
+10. Gerçekçi belgesel gibi durur. Çocukça ya da yapay sahne, titreme, ışınlanma, erime ve iç içe geçme yoktur.
+11. Hayvanlar doğru çizilir ve sahneden sahneye değişmez. Stegosaurus'un kuyruğunda tam 4 diken vardır: ikisi sağda, ikisi solda. Tek istisna 10:10 civarındaki kırık dikenli hayvandır, orada kırık olan da sayılır.
+12. Aynı sahne iki kez kullanılmaz. Hareketsiz bir resim aynı kadrajda 4 saniyeden uzun kalmaz.
+13. Söylenen sayı ekranda yazıyla desteklenir. Yazı kısadır ve gereksiz yerde yoktur.
+Ses
+14. Anlatım her zaman öndedir. Müzik ve efekt hafiftir, cızırtı yoktur.
+Kapak ve başlık
+15. Kapak telefonda bir saniyede anlaşılır, üstünde en çok 4-5 kelime olur. Başlık yaklaşık 50 karakterdir.
+16. Kapağın ve başlığın verdiği söz filmde tutulur. Abartı ve yalan yoktur.
+
+NASIL ÇALIŞACAKSIN
+- Sağ üstteki küçük saat filmin gerçek dakikasıdır, yalnız senin için eklendi. Bütün zamanları ona göre yaz. Saati ve parça sonlarındaki kesilmeyi hata sayma.
 - Görüntü kalitesi bilerek düşürüldü, çözünürlüğü puanlama.
-- Her eleştiriye dakika yaz. Emin olmadığın şeyi uydurma, "emin değilim" yaz.
-- İzlenme sayısı ya da yüzde tahmini yapma, bunu bilemezsin.
-- "Daha heyecanlı olsun" gibi genel öneri verme. Ne yapılacağını tek tek yaz.
-- İddialar kanıttan daha kesin söylenmesin. Abartılı ya da yalan başlık önerme.
+- Görmediğin ya da duymadığın şeyi yazma. Kararsızsan "emin değilim" de. İzlenme tahmini yapma.
+- "Daha heyecanlı olsun" gibi genel öneri verme, yapılacak işi yaz.
+- Film 9 dakikanın altına inmemeli. Kesme önerilerinin toplamını buna göre tut.
+- Ses üç dilde hazır. Yeni seslendirmeyi yalnız gerçek bir hata varsa iste; önce kesme, yazı, müzik ve görüntüyle çöz.
 
-1. KAPAKLAR (kapak_A, kapak_B)
-Her birini telefonda küçücük göründüğünü düşünerek incele. Bir saniyede ne anlaşılıyor? Yazı okunuyor mu? Hayvanlar doğru mu? (Stegosaurus'un kuyruğunda tam 4 diken olmalı, tek tek say.) Başlıkla aynı şeyi mi söylüyor, yoksa onu tamamlıyor mu? Hangisi daha çok tıklanır? En iyisini daha iyi yapacak tam değişikliği yaz. İkisi de zayıfsa yeni bir kapak fikri tarif et: ne görünecek, nerede duracak, üstünde en çok 3 kelimelik hangi yazı olacak.
+BU GECE DEĞİŞEN YERLER (her birine TAMAM ya da SORUN yaz, sorunsa tek cümle sebep)
+a. 0:00 Allosaurus'un topalladığı anlaşılıyor mu?
+b. 0:30 Kuyrukta tam 4 diken var mı? Tek tek say.
+c. 0:43 ve 8:26 Arabalar gerçek duruyor mu?
+d. 3:02 Kol ile kuyruk karşılaştırması anlaşılıyor mu?
+e. 5:08-5:18 Kemikten Big Al'a geçiş doğal mı, konuşma kesik duruyor mu?
+f. 5:07 ve 8:41 Müzik kısa süre susuyor. Espriye yarıyor mu, ses bozulmuş gibi mi?
+g. 6:33 Kemik dolu taş ocağı gerçek duruyor mu?
+h. 10:29 "WHO HIT FIRST?" ekranı yorum yazdırır mı? Alt yarısı YouTube kutuları için bilerek boş.
 
-2. BAŞLIK
-Merak uyandırıyor mu, dinozor meraklısı olmayan biri tıklar mı? 5 başka İngilizce başlık yaz. Her birinin yanına hangi kapakla gideceğini ekle. Şu ankiyle karşılaştır ve tek bir kazanan seç.
-
-3. İLK 60 SANİYE
-Saniye saniye git: 0-5, 5-15, 15-30, 30-60. Her aralıkta izleyici ne görüyor, ne duyuyor, aklında hangi soru var, neden kapatabilir? Açılış, kapağın ve başlığın verdiği sözü tutuyor mu? Daha güçlü bir açılış filmin içinde zaten varsa dakikasını söyle.
-
-4. BÜTÜN FİLM, BÖLÜM BÖLÜM
-11 bölümün her biri için: izleyiciyi tutan şey, sıkıldığı an, atılabilecek cümle ya da sahne. İzleyicinin kapatma ihtimalinin en yüksek olduğu 5 anı sırala. Aynı bilgi ya da benzer görüntü tekrar ediyorsa iki dakikayı da yaz.
-
-5. GÖRÜNTÜ
-Bacak, parmak, diş, göz, kuyruk ve diken hataları. Hayvanın sahneden sahneye değişmesi. İç içe geçme, erime, kayma, havada durma. Anlatıcı bir şey söylerken ekranda başka şey görünen yerler. Ucuz ya da yapay duran sahneler.
-
-6. SES
-Anlatım bir insan gibi mi? Yanlış okunan kelime, yanlış vurgu, fazla hızlı ya da düz yer var mı? Müzik ve efektler konuşmayı bastırıyor mu? Sessizlik işe yarayacak bir yer var mı?
-
-7. DİL VE BİLGİ
-Amerikalıya doğal gelmeyen ya da yapay zekâ yazmış gibi duran cümleleri aynen yaz, yanına düzeltmesini koy. Yanlış ya da kanıttan kesin söylenen bilgi varsa göster.
-
-8. SON
-Son 60 saniye tatmin ediyor mu? İzleyiciye yorum yazdıracak ve ikinci videoyu açtıracak bir şey var mı?
-
-9. YENİ DEĞİŞEN YERLER (her biri için tek kelimeyle TAMAM ya da SORUN, sorunsa sebebini yaz)
-- 0:00 Allosaurus'un topalladığı açıkça anlaşılıyor mu?
-- 0:30 Stegosaurus'un kuyruğunda tam 4 diken var mı?
-- 0:43 ve 8:26 arabalar gerçek duruyor mu?
-- 3:02 kol ile kuyruk karşılaştırması anlaşılıyor mu?
-- 5:08 ile 5:18 arası: kemikten Big Al'a geçiş doğal mı, konuşma kesik duruyor mu?
-- 6:33 kemik dolu taş ocağı gerçek duruyor mu?
-- 5:07 ve 8:41 müzik kısa süre susuyor. Espri işe yarıyor mu, yoksa ses bozulmuş gibi mi duruyor?
-- 10:29 kapanıştaki "WHO HIT FIRST?" ekranı yorum yazdırır mı? (Alt yarısı YouTube bitiş ekranı kutuları için bilerek boş.)
-
-CEVAP DÜZENİ
-A) Puanlar (10 üzerinden, birer cümle sebeple): kapak, başlık, ilk 30 saniye, akış, görüntü, ses, son, genel.
-B) Yayını engelleyen hatalar: dakika, ne var, nasıl düzelir. Yoksa "yok" yaz.
-C) İzlenmeyi en çok artıracak 10 değişiklik, en önemliden başlayarak. Her biri için: dakika, sorun, yapılacak iş ve türü (KOLAY: kesme, yazı, ses seviyesi / ZOR: yeni sahne ya da yeni seslendirme).
-D) Kazanan kapak + kazanan başlık.
-E) En iyi 3 an, dakikasıyla.
-F) Yukarıdaki 9 başlığın ayrıntıları.
-G) Son karar: YAYINLA ya da ÖNCE DÜZELT, tek cümle sebebiyle.
+CEVABIN (Türkçe, kısa, giriş ve övgü yok)
+A) PUANLAR (10 üzerinden, yanına tek cümle sebep): kapak, başlık, ilk 30 saniye, akış, görüntü, ses, dil, son, genel.
+B) DEĞİŞEN YERLER: a'dan h'ye TAMAM / SORUN.
+C) KURAL İHLALLERİ: kural numarası, dakika, ne var, nasıl düzelir. İhlal yoksa "yok".
+D) YAYINI ENGELLEYEN HATA: dakika ve çözümü. Yoksa "yok".
+E) KAPATMA ANLARI: izleyicinin en çok çıkacağı 5 an, dakikası ve sebebiyle.
+F) YAPILACAKLAR: en önemliden başlayarak en çok 8 iş. Her birinde dakika, sorun, yapılacak iş ve KOLAY (kesme, yazı, ses seviyesi) ya da ZOR (yeni sahne, yeni seslendirme).
+G) CÜMLELER: Amerikalıya doğal gelmeyen ya da yanlış okunan İngilizce cümleyi aynen yaz, yanına düzeltilmişini koy. En çok 8.
+H) KAPAK: kapak_A mı, kapak_B mi? Telefonda bir saniyede ne anlaşılıyor? Kazananı iyileştirecek tek değişiklik ne?
+I) BAŞLIK: şimdikini tut ya da değiştir. En çok 3 seçenek yaz, tek kazanan seç.
+J) SON KARAR: YAYINLA ya da ÖNCE DÜZELT, tek cümle sebebiyle.
