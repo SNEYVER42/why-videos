@@ -272,9 +272,9 @@ def b37(): # kaburgalardan şişmiş ayak parmağına
 def b38(): # yaralı kemik fotoğrafları art arda düşer
     T=SURE['b38'];a=ahsap((.12,.07,.04),(.05,.028,.015));kutu((0,0,-.03),(2.,1.4,.03),a,0);gok(None,renk=(.012,.012,.014));isik('AREA',(-.8,.9,1.5),(0,0,0),34,(1,.86,.66),.5);isik('AREA',(1.2,-1.2,1.),(0,0,0),7,(.6,.75,1),1.)
     kes=lambda f,b,ad:(lambda im:im.crop([int(im.width*b[0]),int(im.height*b[1]),int(im.width*b[2]),int(im.height*b[3])]).resize((900,600)).save(f'bl/doku/{ad}.png'))(Image.open(f).convert('RGB'));os.makedirs('bl/doku',exist_ok=True)
-    for i,(f,b,x,y,r) in enumerate((('../kare/g24.jpg',(.02,.12,.36,.72),-.52,.16,.22),('../kare/g17.jpg',(.28,.38,.76,.86),.50,.20,-.20),('../kare/g24.jpg',(.34,.05,.68,.65),-.30,-.22,-.12),('../kare/kemik.jpg',(.0,.0,1.,1.),.36,-.20,.15),('../kare/g13.jpg',(0,0,.8,.8),.02,.0,-.04))):
+    for i,(f,b,x,y,r) in enumerate((('../kare/g24.jpg',(.12,.46,.36,.745),-.52,.16,.22),('../kare/g17.jpg',(.35,.385,.65,.74),.50,.20,-.20),('../kare/g24.jpg',(.40,.38,.62,.64),-.30,-.22,-.12),('../kare/g28.jpg',(.12,.04,.90,.964),.36,-.20,.15),('../kare/g13.jpg',(.32,.218,.98,1.),.02,.0,-.04))):
         kes(f,b,f'ft{i}');c=[resim(f'bl/doku/ft{i}.png',.52,.12,yer=(0,-.003,0)),kutu((0,0,0),(.285,.0022,.20),duz('kg',(.80,.78,.72),.6),.001)];t0=.15+i*.55;grup(lambda t,x=x,y=y,r=r,t0=t0,i=i:Matrix.Translation((x,y,.005+i*.006+.9*(1-yum(t0,t0+.42,t))))@Matrix.Rotation(r+.5*(1-yum(t0,t0+.42,t)),4,'Z')@Matrix.Rotation(-PI/2+.35*(1-yum(t0,t0+.42,t)),4,'X'),c)
-    halka2((.03,.03,.04),150,T-1.2);kam([(.1,-1.15,1.75),(.02,-.55,1.35)],[(0,0,0),(.01,.0,0)],40,8.,T)
+    halka2((.02,-.03,.04),150,T-1.2);kam([(.1,-1.15,1.75),(.02,-.55,1.35)],[(0,0,0),(.01,.0,0)],40,8.,T)
 @sahne
 def b39(): # HUNT mı CARCASS mı
     T=SURE['b39'];m=kil('ta',(.30,.11,.06));m2=kil('tb',(.12,.18,.20));P=[]
