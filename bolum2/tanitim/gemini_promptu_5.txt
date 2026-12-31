@@ -1,0 +1,65 @@
+Sen YouTube'da belgesel yayınlayan bir yapımcı ve kurgu denetçisisin. Sana yayınlanmamış İngilizce bir belgesel veriyorum: 3 video parçası ve 3 kapak. Parçalar tek bir filmdir, sırayla izle: Parca_1, Parca_2, Parca_3. Toplam 10 dakika 38 saniye. Videoları gerçekten izleyip dinle, metinden tahmin etme.
+
+Kanal yeni ve küçük. İlk uzun videosu neredeyse hiç izlenmedi. Övgü istemiyorum. İzleyiciyi kaçıracak yerleri ve kurallarımıza uymayan yerleri göster.
+
+KONU: Wyoming'de bulunan bir Allosaurus'un kasık kemiğinde alttan yukarı açılmış bir delik var. Deliğe uyan tek şey Stegosaurus'un kuyruk dikeni, ama o dikenler yana bakıyor. Film bunun nasıl olabileceğini araştırıyor. İzleyici: Amerika'daki yetişkinler.
+
+BAŞLIK: What Stabbed a 3-Ton Predator From Underneath?
+BÖLÜMLER: 0:00 A limping Allosaurus / 0:32 The hole / 1:52 One suspect left / 3:01 Your arm can't do this / 4:06 Now you're the Allosaurus / 5:12 Big Al / 5:38 Hunter or scavenger? / 6:25 Two more bones / 7:31 Could the tail get there? / 8:43 How sure can we be? / 9:47 The other animal
+
+KANALIN KURALLARI (filmi bunlara göre denetle)
+Açılış ve akış
+1. İlk kare kapağa, ilk cümle başlığa karşılık gelir. Verilen söz hemen gösterilir.
+2. İlk 30 saniyede konu, tehlike ve merak kurulur. Olay en geç 20. saniyede başlar.
+3. 3. dakika civarında şaşırtan bir sahne olur. Her 2-4 dakikada yeni bir gelişme gelir.
+4. Bir soru kapanırken yenisi açılır. Ana cevap filmin son beşte birine kalır.
+5. Sonda tek, kısa bir soru vardır. Veda uzamaz, bitiş nettir.
+6. Gizem ve soruşturma havası baştan sona sürer. Kafa yoran ders bilgisi girmez. Espri azdır ve yerindedir.
+Dil
+7. Bir Amerikalı arkadaşına anlatıyormuş gibi konuşur. Yapay zekâ kokan kalıp, süslü sıfat, süs için üçlü sıralama, ders veren cümle ve bölüm sonu özeti yoktur.
+8. Cümle tek nefeste okunur. Arka arkaya aynı boyda cümleler dizilmez.
+9. Olay gerçektir. Kanıtın söylediğinden kesin konuşulmaz.
+Görüntü
+10. Gerçekçi belgesel gibi durur. Çocukça ya da yapay sahne, titreme, ışınlanma, erime ve iç içe geçme yoktur.
+11. Hayvanlar doğru çizilir ve sahneden sahneye değişmez. Stegosaurus'un kuyruğunda tam 4 diken vardır: ikisi sağda, ikisi solda. Tek istisna 10:10 civarındaki kırık dikenli hayvandır, orada kırık olan da sayılır.
+12. Aynı sahne iki kez kullanılmaz. Hareketsiz bir resim aynı kadrajda 4 saniyeden uzun kalmaz.
+13. Söylenen sayı ekranda yazıyla desteklenir. Yazı kısadır ve gereksiz yerde yoktur.
+Ses
+14. Anlatım her zaman öndedir. Müzik ve efekt hafiftir, cızırtı yoktur.
+Kapak ve başlık
+15. Kapak telefonda bir saniyede anlaşılır, üstünde en çok 4-5 kelime olur. Başlık yaklaşık 50 karakterdir.
+16. Kapağın ve başlığın verdiği söz filmde tutulur. Abartı ve yalan yoktur.
+
+NASIL ÇALIŞACAKSIN
+- Sağ üstteki küçük saat filmin gerçek dakikasıdır, yalnız senin için eklendi. Bütün zamanları ona göre yaz. Saati ve parça sonlarındaki kesilmeyi hata sayma.
+- Görüntü kalitesi bilerek düşürüldü, çözünürlüğü puanlama.
+- Görmediğin ya da duymadığın şeyi yazma. Kararsızsan "emin değilim" de. İzlenme tahmini yapma.
+- "Daha heyecanlı olsun" gibi genel öneri verme, yapılacak işi yaz.
+- Film 9 dakikanın altına inmemeli. Kesme önerilerinin toplamını buna göre tut.
+- Ses üç dilde hazır. Yeni seslendirmeyi yalnız gerçek bir hata varsa iste; önce kesme, yazı, müzik ve görüntüyle çöz.
+
+SON TURDA DEĞİŞEN YERLER (her birine TAMAM ya da SORUN yaz, sorunsa tek cümle sebep)
+a. 0:03-0:07 Yürüyen Allosaurus'un yara yerinde kırmızı parlama var. Başlıktaki yara hemen anlaşılıyor mu, yapay mı duruyor?
+b. 0:18 "3 TONS" yazısı yerinde mi?
+c. 0:43 ve 8:26 Arabalar sıradan binek araçla değişti. Gerçek duruyor mu?
+d. 1:04, 2:21, 3:02-3:20 İnsan kolu artık röntgen görüntüsü. Karşılaştırma anlaşılıyor mu, filmin diline uyuyor mu?
+e. 1:09-1:12 Kesitteki ok deliğin alttan girip üstten çıktığını gösteriyor mu?
+f. 2:55-3:01 Zaman çizgisinin sonunda çizilmiş mağara adamı var. Yakışıyor mu?
+g. 4:34-4:40 Soldaki Stegosaurus'un rengi öbür sahnelerle aynı mı?
+h. 5:09-5:12 "HOW MUCH COULD IT SURVIVE?" yazısı Big Al'a geçişi bağlıyor mu?
+i. 7:53-7:56 Röntgen Allosaurus net mi, dar açılı kuyruğun alta yetişemediği anlaşılıyor mu?
+j. 8:45-8:53 Posterdeki yakın plan kesmeleri tempoyu kurtarıyor mu?
+k. 9:26-9:29 "A HOLE" denince kemikteki delik açıkça görünüyor mu?
+l. 9:52-9:55 Boş müze kaidesi "kemikleri yok" cümlesini anlatıyor mu?
+
+CEVABIN (Türkçe, kısa, giriş ve övgü yok)
+A) PUANLAR (10 üzerinden, yanına tek cümle sebep): kapak, başlık, ilk 30 saniye, akış, görüntü, ses, dil, son, genel. 8 = "bu haliyle yayınlanır" demektir. 8'in altında verdiğin her puan için onu 8'e çıkaracak en küçük işi dakikasıyla yaz. Puanı hatır için yükseltme.
+B) DEĞİŞEN YERLER: a'dan l'ye TAMAM / SORUN.
+C) KURAL İHLALLERİ: kural numarası, dakika, ne var, nasıl düzelir. İhlal yoksa "yok".
+D) YAYINI ENGELLEYEN HATA: dakika ve çözümü. Yoksa "yok".
+E) KAPATMA ANLARI: izleyicinin en çok çıkacağı 5 an, dakikası ve sebebiyle.
+F) YAPILACAKLAR: en önemliden başlayarak en çok 8 iş. Her birinde dakika, sorun, yapılacak iş ve KOLAY (kesme, yazı, ses seviyesi) ya da ZOR (yeni sahne, yeni seslendirme).
+G) CÜMLELER: Amerikalıya doğal gelmeyen ya da yanlış okunan İngilizce cümleyi aynen yaz, yanına düzeltilmişini koy. En çok 8.
+H) KAPAKLAR: Üç kapağın üçünü de değerlendir, hiçbirini atlama. kapak_A, kapak_B ve kapak_C YouTube'da birbirine karşı denenecek (A/B testi). Her biri için: telefonda bir saniyede ne anlaşılıyor, puanı kaç, teste girsin mi, onu iyileştirecek tek değişiklik ne? Üçünü sırala. Birbirine fazla benzeyen ya da teste girmeyecek kadar zayıf olan varsa söyle.
+I) BAŞLIK: şimdikini tut ya da değiştir. En çok 3 seçenek yaz, tek kazanan seç.
+J) SON KARAR: YAYINLA ya da ÖNCE DÜZELT, tek cümle sebebiyle.
