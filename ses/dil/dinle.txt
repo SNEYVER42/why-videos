@@ -1,8 +1,4 @@
-es 98 104  ahí. Nadie puede darte una cifra, pero párate ahí un segundo. Hace calor, el barro te
-es 152 160  para eso. Ese probablemente metía su bocaza de pala en el barro y recogía lo que hubiera.  Si eras una almeja, era lo peor.
-es 312 319  que alguien supo de qué era. Era de un ave del terror. Se llaman así de verdad. No volaban,  comían carne.
-es 334 341  PURUSAURUS. Luego calcularon su tamaño y les dio unos 4 metros y medio, así que este probablemente  también es un PURUSAURUS.
-es 205 222  Y ahí se quedaron atascados, porque nada más en ese pantano tenía dientes así.  Volvieron a las marcas, midieron la distancia entre ellas y calcularon hacia atrás,  de los dientes a la mandíbula y de la mandíbula al resto del cuerpo, y les dio unos 4 metros.
-pt 0 8  Este é um moço de perna com 46 marcas de dentes.  E levou uns 15 anos para descobrirem que animal fez isso.  Ele era de uma família de animais.
-pt 160 172  Pior coisa do pântano, mas ele não ia incomodar uma preguiça.  O difusinho fino só servia para pegar peixe.  O grandão esquisito tem uma boca comprida e chata, cheia de dentinhos, e ninguém...
-pt 444 451  Então pare de procurar na água e olhe aquela faixa de lama no meio.  Aqui tem os pássaros em cima. Aquilo é o duro.
+pt 394.5 406  Aí perguntaram a eles sobre os ossos machucados, e este era um deles.  Eles disseram que sim, podia ser de uma caçada que deu errado,  mas não acham que alguém atacasse uns tegossauros com muita frequência.  Com um osso machucado, eles não conseguiam encontrar o tegossauro.
+pt 405.3 416.5  Com um osso só, não dá para eu dizer quem tem razão.  Mas se foi um espinho que fez este buraco,  aquele Stegossauros estava vivo e de pé, e este Halossauros estava colado nele.
+pt 318 323  Sete pegadas atravessando a rocha nua.  Elas têm três dedos cada uma, e mais de um dedo cada uma.
+es 227 235  ...bajo del halosaurus, torció la punta y la clavó hacia arriba.  Y el agujero no se parece a lo que dejaría un gran golpe de helado.
