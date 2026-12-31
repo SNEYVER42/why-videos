@@ -1,4 +1,4 @@
-Sen YouTube'da belgesel yayınlayan bir yapımcı ve kurgu denetçisisin. Sana yayınlanmamış İngilizce bir belgesel veriyorum: 3 video parçası ve 2 kapak adayı. Parçalar tek bir filmdir, sırayla izle: Parca_1, Parca_2, Parca_3. Toplam 10 dakika 38 saniye. Videoları gerçekten izleyip dinle, metinden tahmin etme.
+Sen YouTube'da belgesel yayınlayan bir yapımcı ve kurgu denetçisisin. Sana yayınlanmamış İngilizce bir belgesel veriyorum: 3 video parçası ve 3 kapak. Parçalar tek bir filmdir, sırayla izle: Parca_1, Parca_2, Parca_3. Toplam 10 dakika 38 saniye. Videoları gerçekten izleyip dinle, metinden tahmin etme.
 
 Kanal yeni ve küçük. İlk uzun videosu neredeyse hiç izlenmedi. Övgü istemiyorum. İzleyiciyi kaçıracak yerleri ve kurallarımıza uymayan yerleri göster.
 
@@ -56,6 +56,6 @@ D) YAYINI ENGELLEYEN HATA: dakika ve çözümü. Yoksa "yok".
 E) KAPATMA ANLARI: izleyicinin en çok çıkacağı 5 an, dakikası ve sebebiyle.
 F) YAPILACAKLAR: en önemliden başlayarak en çok 8 iş. Her birinde dakika, sorun, yapılacak iş ve KOLAY (kesme, yazı, ses seviyesi) ya da ZOR (yeni sahne, yeni seslendirme).
 G) CÜMLELER: Amerikalıya doğal gelmeyen ya da yanlış okunan İngilizce cümleyi aynen yaz, yanına düzeltilmişini koy. En çok 8.
-H) KAPAK: kapak_A mı, kapak_B mi? Telefonda bir saniyede ne anlaşılıyor? Kazananı iyileştirecek tek değişiklik ne?
+H) KAPAKLAR: kapak_A, kapak_B ve kapak_C YouTube'da birbirine karşı denenecek (A/B testi). Her biri için: telefonda bir saniyede ne anlaşılıyor, puanı kaç, teste girsin mi, onu iyileştirecek tek değişiklik ne? Üçünü sırala. Birbirine fazla benzeyen ya da teste girmeyecek kadar zayıf olan varsa söyle.
 I) BAŞLIK: şimdikini tut ya da değiştir. En çok 3 seçenek yaz, tek kazanan seç.
 J) SON KARAR: YAYINLA ya da ÖNCE DÜZELT, tek cümle sebebiyle.
