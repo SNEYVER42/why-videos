@@ -3,10 +3,10 @@ import json,os,sys,subprocess as sp,numpy as np
 from concurrent.futures import ProcessPoolExecutor
 FPS=24;W,H=2560,1440;ON=.5;SON=.8 # konuşmadan önceki ve sonraki saniye
 Z=json.load(open('zaman.json'));AD=list(Z);BIT=Z[AD[-1]][0]+Z[AD[-1]][1]
-AR={'f01':(.75,7.25),'f03':(1.35,2.65),'f04':(0,5.),'f29':(.75,5.2),'f26':(0,5.9),'f06':(.35,2.85),'f08':(1.3,2.7),'f17':(.9,1.5),'f28':(1.2,4.8),'f35':(0,3.3),'f39':(0,4.5)} # Flow klibinin kullanılabilir yeri: başı, uzunluğu
-CEK={'f05':[(0,3.2),(4.95,1.95,1.6,.06,0)],'f31':[(0,3.4),(3.4,2.15,1.65,.2,.25)],'f34':[(0,1.25),(2.65,2.35,1.5,1.,.45)]} # aynı klipten art arda çekimler: baş, uzunluk, yakınlık, merkez x, y. Aradaki bozuk kareler (bükülen kuyruk) atlanır.
+AR={'f01':(3.85,4.15),'f11':(0,2.5),'f16':(0,1.05),'f03':(1.35,2.65),'f04':(0,5.),'f29':(.75,5.2),'f26':(0,5.9),'f06':(.35,2.85),'f08':(1.3,2.7),'f17':(.2,1.6),'f28':(1.2,4.8),'f35':(0,3.3),'f39':(0,4.5)} # Flow klibinin kullanılabilir yeri: başı, uzunluğu
+CEK={'f14':[(0,2.7),(3.3,2.8,1.7,0,.30)],'f05':[(0,3.2),(4.95,1.95,1.6,.06,0)],'f31':[(0,3.4),(3.4,2.15,1.65,.2,.25)],'f34':[(0,1.25),(2.65,2.35,1.5,1.,.45)]} # aynı klipten art arda çekimler: baş, uzunluk, yakınlık, merkez x, y. Aradaki bozuk kareler (bükülen kuyruk) atlanır.
 SESB={'f34':1.04} # bu klibin sesi şu saniyeden başlar ki çarpma görüntüyle birlikte duyulsun
-KIRP={'f03':(1.3,.6,.8),'f10':(1.55,.155,0),'f12':(1.28,0,.5)} # yakınlık, merkez x, y
+KIRP={'f03':(1.3,.6,.8),'f10':(1.55,.155,0),'f12':(1.28,0,.5),'f16':(1.45,.95,.6)} # yakınlık, merkez x, y
 RENK={'f27':"selectivecolor=greens=-.35 .25 .35 .12:yellows=-.1 .12 .0 .05"}
 # Gemini görselleri: çekimler (başlangıç sn, yakınlık baş, son, merkez baş, merkez son). Uzun kalan görsel iki ya da üç ayrı kadraja bölünür.
 o=(.5,.5)
@@ -18,8 +18,8 @@ G={'g01':[(0,1.02,1.14,o,(.52,.62))],'g02':[(0,1.05,1.14,(.5,.45),(.62,.42))],'g
 'g17':[(0,1.02,1.12,o,(.5,.54)),(3.95,1.55,1.5,(.22,.5),(.32,.5)),(6.0,1.55,1.5,(.78,.5),(.68,.5))],'g18':[(0,1.05,1.3,o,(.5,.55))],'g19':[(0,1.02,1.12,o,(.5,.48))],
 'g20':[(0,1.05,1.12,o,(.45,.5)),(2.85,1.75,1.95,(.36,.5),(.345,.5))],'g21':[(0,1.2,1.35,(.5,.55),(.5,.6))],'g22':[(0,1.02,1.10,o,o),(2.6,1.06,1.13,(.48,.5),(.5,.5),'poster'),(5.0,1.9,2.05,(.40,.45),(.43,.46),'poster'),(7.0,2.15,2.3,(.55,.50),(.56,.53),'poster')],
 'g23':[(0,1.05,1.15,o,(.5,.55))],'g24':[(0,1.02,1.10,o,o),(4.25,1.8,2.1,(.50,.54),(.505,.55))],'g25':[(0,1.05,1.25,o,(.5,.60))],'g26':[(0,1.05,1.4,o,(.58,.62))],'g27':[(0,1.05,1.18,(.45,.5),(.5,.52))],'g29':[(0,1.02,1.12,o,(.5,.55)),(3.4,1.6,1.8,(.36,.62),(.48,.64))]}
-YAZI=[('147 MILLION YEARS AGO','f01',.5,3.4),('3 TONS','f02',2.6,4.6),('ALBANY COUNTY, 1999','g01',.2,3.0),('BIG AL, 17 YEARS OLD','f25',.5,3.8),
-('2005','g29',.1,2.9),('HUNTER OR SCAVENGER?','g17',4.0,7.8),('SO HOW DID IT HIT FROM BELOW?','f31',5.0,7.9),('A DIFFERENT ALLOSAURUS','f32',.4,3.4),('KENTROSAURUS, ABOUT 15 FEET','f35',2.6,5.3),('2014: ONE POSTER','g22',.4,2.55)]
+YAZI=[('147 MILLION YEARS AGO','b74',.5,2.5),('3 TONS','f02',2.6,4.6),('ALBANY COUNTY, 1999','g01',.2,3.0),('BIG AL, 17 YEARS OLD','f25',.5,3.8),
+('2005','g29',.1,2.9),('HUNTER OR SCAVENGER?','g17',4.0,7.8),('CAN THE TAIL GET IT THERE?','g19',.3,3.5),('VERSION 1','f10',.05,1.9),('VERSION 2','b31',2.2,5.1),('A DIFFERENT ALLOSAURUS','f32',.4,3.4),('KENTROSAURUS, ABOUT 15 FEET','f35',2.6,5.3),('2014: ONE POSTER','g22',.4,2.55)]
 def plan(): # sahne, ilk kare, son kare (hariç)
     P=[]
     for i,a in enumerate(AD):
@@ -79,7 +79,7 @@ def cek(i):
     f=sp.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-vf',v,'-c:v','libx264','-crf','18','-preset','medium','-maxrate','22M','-bufsize','44M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',f'cikti/{i:03d}.mp4'],stdin=sp.PIPE);K=[]
     for q,x in enumerate(kaynak(a,n)):
         t=q/FPS-(ON if i==0 else 0)
-        if a=='f01':x=parla(x,t+ON)
+        if a=='f01':x=parla(x,t+3.1) # PAR saatleri filmin başından; f01 3,1. saniyede girer
         if Y:x=koy(x,Y,t)
         f.stdin.write(x.tobytes())
         if q in(2,n//2,n-3):K.append(cv2.resize(x,(400,225),interpolation=cv2.INTER_AREA))

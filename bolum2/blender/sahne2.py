@@ -66,13 +66,11 @@ def b08(): # kemiğin alt ucu ile ön kol
     T=SURE['b08'];kemik_((0,0,0));grup(M((.27,-.02,.24),(0,-PI/2,0)),grup(M((0,0,0),(PI/2,0,0)),*rkol()));stu((-.05,0,.02),.5,1.1);isik('AREA',(-.1,-1.2,.3),(-.05,0,0),9,(1,.95,.9),.8);olc((.222,-.06,.06),(.318,-.06,.06),'',.5);olc((-.045,-.12,-.045),(-.045,-.12,.045),'',.75)
     yz('YOUR FOREARM',(.71,.90),.4,boy=46);yz('THE BONE',(.36,.90),.65,boy=46);kam([(-.10,-1.55,.12),(.05,-1.40,.07)],[(.03,0,.10),(.03,0,.08)],44,8.,T)
 def el_kemik(km): # el kemikleri, 'el' modelinin kendi ekseninde
-    O=[]
-    for i in range(5):
-        for j,(L,rr) in enumerate(((.05,.0042),(.030,.0036),(.019,.003))):
-            y=[-.030,-.0105,.0105,.031,-.06][i];x0=.04+[0,.056,.09][j]
-            if i==4:x0-=.015;y0=-.038-.012*j
-            else:y0=y*(.7+.12*j)
-            O.append(tup(np.array([[x0+u*L,y0+(-.010*u if i==4 else 0),0.] for u in np.linspace(0,1,8)]),rr*(1+.35*np.abs(np.linspace(-1,1,8))**3),km))
+    O=[];b=lambda P,rr:tup(P,rr*(1+.35*np.abs(np.linspace(-1,1,8))**3),km);u=np.linspace(0,1,8)[:,None]
+    for y in(-.030,-.0105,.0105,.031):
+        for j,(L,rr) in enumerate(((.05,.0042),(.030,.0036),(.019,.003))):O.append(b(np.array([.04+[0,.056,.09][j],y*(.7+.12*j),0.])+u*[L,0,0],rr))
+    A,B=np.array([.02,-.034,0.]),np.array([.085,-.078,-.012]) # başparmak derisinin ekseni (hazirla2.py kol())
+    for a,c,rr in((.10,.50,.0042),(.56,.79,.0036),(.84,1.03,.003)):O.append(b(A+(B-A)*(a+u*(c-a)),rr))
     return O
 def rkol(): # röntgen kol: saydam deri, içinde kemikler → (kol parçaları, el parçaları)
     t=hayalet('deri',(.35,.62,1.),.9,1.6,.05,.42);km=hayalet('kk',(.80,.92,1.),1.5,.9,.30,.55);K=[ver('kol',t)]
@@ -163,7 +161,7 @@ def b23(): # masa belirir, kol altına girer, parmaklar yana bakar
     kam([(-.75,-1.95,.42),(-.15,-1.75,-.10)],[(-.02,0,.05),(.04,0,.02)],42,5.6,T)
 @sahne
 def b24(): # bilek döner, parmaklar yukarı
-    T=SURE['b24'];t1=an('b24','turn');a=ahsap();kutu((.05,0,.215),(.42,.36,.018),a,.006);[kutu((x,y,-.2),(.022,.022,.40),a,.004) for x in(-.33,.43) for y in(-.32,.32)];u=lambda s:yum(t1-.35,t1+.55,s);_,e=rkol();grup(lambda s:Matrix.Rotation(-1.38*u(s),4,'Y'),e);bej((0,0,0),.9,.85,(.02,.03,.045));mavi(1.4);b=parla('ok2',(1,.3,.07),1.5);O=ok((.13,-.05,.0),(.13,-.05,.17),.0055,b);gor(O,lambda s:s>t1+.5);kam([(.30,-1.05,-.12),(.20,-.88,-.08)],[(.0,0,.05),(.02,0,.06)],46,5.6,T)
+    T=SURE['b24'];t1=an('b24','turn');a=ahsap();kutu((.05,0,.215),(.42,.36,.018),a,.006);[kutu((x,y,-.2),(.022,.022,.40),a,.004) for x in(-.33,.43) for y in(-.32,.32)];u=lambda s:yum(t1-.35,t1+.55,s);_,e=rkol();grup(lambda s:Matrix.Rotation(-1.20*u(s),4,'Y'),e);bej((0,0,0),.9,.85,(.02,.03,.045));mavi(1.4);b=parla('ok2',(1,.3,.07),1.5);O=ok((.13,-.05,.0),(.13,-.05,.17),.0055,b);gor(O,lambda s:s>t1+.5);kam([(.30,-1.05,-.12),(.20,-.88,-.08)],[(.0,0,.05),(.02,0,.06)],46,5.6,T)
 @sahne
 def b25(): # uca doğru sertleşen kuyruk, sırık gibi savrulur
     T=SURE['b25'];n=30;t1=an('b25','stiffer');m=fosil('om',(.36,.27,.17),(.14,.09,.055),(.58,.47,.33),8.)
@@ -416,11 +414,27 @@ def b57(): # gerçek otoyol klibinde araba; diken kendi şeridinde hızla sollay
     grup(lambda t:M((X(t),-4.7,.34),(0,0,.03)),kivri(1.75,.10,fosil('dky',(.34,.25,.15),(.16,.11,.065),(.50,.40,.27),9.),.10,k=30,x0=-.87));kl=video('../yeni/araba_t.mp4')
     ALT.append(lambda im,t:Image.alpha_composite(kl(t,im.size).convert('RGBA'),im).convert('RGB'));yz('CAR',(.36,.225),.3,boy=50);yz('SPIKE',lambda t:(X(t)+.05,-4.7,.66),t1-.1,t1+1.25,boy=54,renk=TUR);kamera(lambda t:((0,-10.3,1.5),(0,0,.92),50,64.))
 @sahne
-def b73(): # ağır çekim: diken Allosaurus kafatasına çarpar, kemik parçaları saçılır
-    T=SURE['b73'];t1=an('b73','crush');c=np.array([2.82,.20,2.28]);o=kesik('allo',muze(),lambda v:(v[:,0]>2.64)|(v[:,0]>2.57)&(v[:,2]<2.19));ge=lambda t:.075*yum(t1,t1+.5,t);har(o,lambda t:Matrix.Translation((-ge(t),0,0)));uc=lambda t:3.235-ge(t)*.6+.95*(1-float(np.clip(t/t1,0,1))**2.2)-.05*yum(t1,t1+.12,t)
+def b73(): # ağır çekim: diken Allosaurus kafatasını burnundan kırar
+    T=SURE['b73'];t1=an('b73','crush');c=np.array([2.82,.20,2.28]);P=np.array([3.20,.36,2.262]);d=np.load('veri/allo.npz');v,f=d['v'].astype(float),d['f'];s=(v[:,0]>2.64)|(v[:,0]>2.57)&(v[:,2]<2.19);f=f[s[f].all(1)];m=v[f].mean(1);r=np.random.RandomState(4)
+    ust=m[:,2]>2.185;yk=m[ust&(np.linalg.norm(m-P,axis=1)<.40)];S=yk[r.choice(len(yk),46,replace=False)];D=((m[:,None]-S[None])**2).sum(-1);k=D.argmin(1)+1;k[~ust|(np.linalg.norm(m-P,axis=1)+.05*np.sin(m@[61.,47.,53.])>.34)]=0 # 0: sağlam kalan; 1..46: kopan parçalar
+    w,i=np.unique(np.c_[np.repeat(k,3),f.ravel()],axis=0,return_inverse=True);i=i.reshape(-1);V=v[w[:,1]];K=w[:,0];M_=np.array([V[K==q].mean(0) if (K==q).any() else P for q in range(47)]);n=M_-P;uz=np.linalg.norm(n,axis=1);n/=uz[:,None]+1e-6
+    hz=(n*[.55,.55,.75]+r.normal(0,.10,(47,3))+[-.10,-.05,.10])*np.clip(1.15-uz*2.,.25,1.)[:,None]*.62;eks=r.normal(0,1,(47,3));eks/=np.linalg.norm(eks,axis=1)[:,None];don_=r.uniform(.3,1.3,47);gec=uz*.55;hz[0]=0;don_[0]=0
+    o=ag('kafa',V,i.reshape(-1,3),[muze()]);a=o.data.attributes.new('renk','FLOAT_COLOR','POINT');a.data.foreach_set('color',np.c_[(d['c'][w[:,1]]/255.)**2.2,np.ones(len(V))].astype(np.float32).ravel())
+    def g(t):
+        q=V.copy();q[:,0]-=.085*yum(t1,t1+.6,t);s_=np.maximum(0.,t-t1-gec);y=(1-np.exp(-.75*s_))/.75
+        for j in range(1,47):
+            z=K==j
+            if y[j]>0:R=np.array(Matrix.Rotation(don_[j]*y[j],3,Vector(eks[j])));q[z]=(q[z]-M_[j])@R.T+M_[j]+hz[j]*y[j]
+        return q
+    dyn(o,g);uc=lambda t:3.235+.95*(1-float(np.clip(t/t1,0,1))**2.2)-.36*(1-math.exp(-1.5*max(0.,t-t1)))
     grup(lambda t:Matrix.Translation((uc(t),.36,2.262))@Matrix.Rotation(PI,4,'Z')@Matrix.Translation((-1.02,0,0)),kivri(1.02,.075,fosil('dky',(.40,.29,.17),(.18,.12,.07),(.58,.46,.31),9.),.05,k=36));stu(c,1.05,1.1)
-    r=np.random.RandomState(4);p0=np.array([3.20,.36,2.262])+r.normal(0,.025,(170,3));w=np.c_[r.uniform(-.1,.5,170),r.normal(0,.28,170),r.normal(.10,.28,170)];kv=r.normal(0,1,(170,4,3))*(r.uniform(.035,.09,170)**2)[:,None,None];kf=(np.array([[0,1,2],[0,3,1],[1,3,2],[2,3,0]])[None]+np.arange(170)[:,None,None]*4).reshape(-1,3);g=lambda t:((p0+w*max(0.,t-t1)*math.exp(-.35*max(0.,t-t1)))[:,None]+kv).reshape(-1,3);p=dyn(ag('krk',g(0),kf,[fosil('krk',(.62,.50,.34),(.40,.30,.19),(.74,.62,.45),20.)]),g);gor(p,lambda t:t>=t1)
-    yz('ENOUGH TO CRUSH A SKULL',(.5,.90),an('b73','solid')-.1,boy=54,renk=KIR);kam([c+[.50,-2.05,.10],c+[.42,-1.75,.06]],[c+[.30,0,-.01],c+[.24,0,-.01]],42,5.6,T)
+    p0=P+r.normal(0,.03,(170,3));h=np.c_[r.uniform(-.25,.45,170),r.normal(0,.28,170),r.normal(.10,.28,170)];kv=r.normal(0,1,(170,4,3))*(r.uniform(.03,.075,170)**2)[:,None,None];kf=(np.array([[0,1,2],[0,3,1],[1,3,2],[2,3,0]])[None]+np.arange(170)[:,None,None]*4).reshape(-1,3);g2=lambda t:((p0+h*max(0.,t-t1)*math.exp(-.35*max(0.,t-t1)))[:,None]+kv).reshape(-1,3);p=dyn(ag('krk',g2(0),kf,[fosil('krk',(.62,.50,.34),(.40,.30,.19),(.74,.62,.45),20.)]),g2);gor(p,lambda t:t>=t1)
+    yz('ENOUGH TO CRUSH A SKULL',(.5,.90),an('b73','solid')-.1,boy=54,renk=KIR);kam([c+[.50,-2.05,.10],c+[.40,-1.75,.06]],[c+[.30,0,-.01],c+[.18,0,-.01]],42,5.6,T)
+@sahne
+def b74(): # açılış: kapak A'nın hareketli hali; yerden bakış, diken alttan girer
+    T=SURE['b74'];mavi(.5);t1=1.15;lk=(DEL,lambda t:.10+.36*yum(t1-.05,t1+.45,t));ver('allo',hayalet('ai',(.80,.90,1.),1.6,1.,.14,.5,leke=lk));ver('et_allo',hayalet('ae',(.35,.62,1.),1.,2.,.02,.5,leke=lk))
+    z=lambda t:-.95*(1-float(np.clip(t/t1,0,1))**2.4)+.03*yum(t1,t1+.1,t);grup(lambda t:Matrix.Translation(Vector(DEL)+Vector((0,0,z(t))))@Matrix.Rotation(-PI/2,4,'Y')@Matrix.Translation((-1.02,0,0)),kivri(1.02,.085,fosil('dk',(.70,.52,.32),(.38,.26,.15),(.86,.72,.52),12.),.06,k=36))
+    isik('AREA',(.2,-1.6,.5),tuple(DEL-[0,0,.5]),70,(1,.82,.6),.6);isik('AREA',(2.,1.,.6),tuple(DEL-[0,0,.5]),60,(.5,.7,1),.6);kam([(1.62,-1.42,.12),(1.40,-1.20,.12)],[(.68,0,1.04),(.65,0,1.02)],25,16.,T)
 @sahne
 def b58(): # iki farklı kuyruk, boy farkı
     T=SURE['b58'];mavi(1.3);t1=an('b58','kentrosaurus');Kentro(*kentmt(),lambda t:duzk(.18*math.sin(1.6*t),-.05),L=1.9,kok=(1.05,-.9,.75));s=stego(hayalet('st',(.75,.95,.55),1.,1.3,.06,.5),lambda t:(np.full(NK,.12*math.sin(1.4*t+1)/NK),np.zeros(NK),np.zeros(NK)),mas=lambda v:v[:,0]<-.70);s.location=(1.75,.9,-.55);izgarali(0,8);yz('KENTROSAURUS',(.1,-.9,.42),t1,boy=48,renk=MAV);yz('STEGOSAURUS',(.1,.9,2.62),t1+.45,boy=48,renk=(190,240,140));kam([(-1.7,-5.8,2.5),(-.6,-5.4,2.1)],[(-.0,0,1.25),(.0,0,1.25)],40,11.,T)
