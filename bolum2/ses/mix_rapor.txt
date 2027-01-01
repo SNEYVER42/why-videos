@@ -35,7 +35,7 @@ klip sesi kapalı f24 0.42 0.02
 ../flow/f26.mp4 7.0 sn -26.3 LUFS
 klip sesi kapalı f27 0.02 0.26
 ../flow/f28.mp4 6.0 sn -40.6 LUFS
-../flow/f29.mp4 7.0 sn -18.0 LUFS
+../flow/f29.mp4 6.0 sn -28.6 LUFS
 ../flow/f30.mp4 4.0 sn -26.7 LUFS
 klip sesi kapalı f31 0.52 0.01
 ../flow/f32.mp4 6.0 sn -27.7 LUFS
