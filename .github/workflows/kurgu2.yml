@@ -16,8 +16,8 @@ jobs:
           set -o pipefail; which ffmpeg || (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null); pip install -q numpy pillow opencv-python-headless
           while read -r a u; do [ -s ses/muzik/$a.mp3 ] || curl -sSfL --retry 3 -o ses/muzik/$a.mp3 "$u"; done < ses/muzik/adres.txt
           [ -f ses/klip_etiket.json ] || (pip install -q tensorflow-cpu tensorflow-hub "setuptools<81"; cd ses; python etiket.py 2>/dev/null | tee etiket_rapor.txt)
-          python ses/karistir.py | tee ses/mix_rapor.txt; mkdir -p blender/cikti; gh release download bolum-2-blender -D blender/cikti -p '*.mp4'
+          python ses/karistir.py | tee ses/mix_rapor.txt; for d in es pt; do DIL=$d python ses/karistir.py | tail -3; done; mkdir -p blender/cikti; gh release download bolum-2-blender -D blender/cikti -p '*.mp4'
           python kurgu.py | tee kurgu_rapor.txt
           gh release view bolum-2 >/dev/null 2>&1 || gh release create bolum-2 -t "Bölüm 2" -n "What Put a Hole in This Allosaurus?"
           gh release upload bolum-2 cikti/library_of_why_02.mp4 cikti/onizleme_02.mp4 --clobber
-          mkdir -p kurgu_tablo; cp cikti/tablo_*.jpg kurgu_tablo/; git config user.name bot; git config user.email bot@users.noreply.github.com; git add ses/muzik kurgu_tablo kurgu_rapor.txt ses/*.json ses/*rapor.txt ses/library_of_why_02_mix.mp3; git commit -qm "2. bölüm kurgusu: tablo ve rapor"; for i in 1 2 3 4; do git pull -q --rebase --autostash && git push -q && break; sleep 5; done
+          mkdir -p kurgu_tablo; cp cikti/tablo_*.jpg kurgu_tablo/; git config user.name bot; git config user.email bot@users.noreply.github.com; git add ses/muzik kurgu_tablo kurgu_rapor.txt ses/*.json ses/*rapor.txt ses/library_of_why_02_mix.mp3 ses/library_of_why_02_mix_es.mp3 ses/library_of_why_02_mix_pt.mp3; git commit -qm "2. bölüm kurgusu: tablo ve rapor"; for i in 1 2 3 4; do git pull -q --rebase --autostash && git push -q && break; sleep 5; done
