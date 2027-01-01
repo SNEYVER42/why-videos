@@ -410,11 +410,17 @@ def ibre(cx,cy,r,mx,fn,t0=.2): # hız göstergesi
 def b56(): # en sert savuruş: 90 mil
     T=SURE['b56'];mavi(1.2);t1=an('b56','90');w=lambda t:1.45*math.cos(PI*2*np.clip(t/T,0,1)**1.7*1.5);Kentro(*kentmt(),lambda t:(np.linspace(1.7,.3,25)*w(t)/25,np.zeros(25)),kok=(.9,0,1.1));izgarali(0,8);ibre(.80,.32,190,100,lambda t:89*yum(.3,t1+.15,t));kam([(-4.4,-2.2,2.6),(-3.9,-2.9,2.0)],[(-.5,-.35,1.05),(-.5,-.40,1.05)],34,8.,T)
 @sahne
-def b57(): # gerçek otoyol klibinde araba; diken yanından geçip öne çıkar
-    T=SURE['b57'];t1=an('b57','faster');seffaf();gok(None,renk=(.30,.31,.34));isik('SUN',(-7,-3,3.2),(0,0,0),3.6,(1,.80,.56),.03);X=lambda t:lerp(-3.3,-1.15,yum(.2,t1-.3,t))+2.3*yum(t1-.1,T-1.2,t)
+def b57(): # gerçek otoyol klibinde araba; diken kendi şeridinde hızla sollayıp çıkar
+    T=SURE['b57'];t1=an('b57','faster');seffaf();bpy.context.scene.render.motion_blur_shutter=1.;gok(None,renk=(.30,.31,.34));isik('SUN',(-7,-3,3.2),(0,0,0),3.6,(1,.80,.56),.03);X=lambda t:-3.9+8.4*max(0.,(t-t1+.25)/1.35)**1.25
     g=ag('golge',[[-20,-9,0],[20,-9,0],[20,9,0],[-20,9,0]],[[0,1,2,3]],[duz('g',(.1,.1,.1),1.)]);g.is_shadow_catcher=True
-    grup(lambda t:M((X(t),-4.1,.50+.012*math.sin(t*5)),(.0,.02*math.sin(3*t),.10)),kivri(1.75,.10,fosil('dky',(.34,.25,.15),(.16,.11,.065),(.50,.40,.27),9.),.10,k=30,x0=-.87));kl=video('../yeni/araba_t.mp4')
-    ALT.append(lambda im,t:Image.alpha_composite(kl(t,im.size).convert('RGBA'),im).convert('RGB'));yz('CAR',(.36,.225),.5,boy=50);yz('SPIKE',lambda t:(X(t)+.05,-4.1,.24),.9,boy=50,renk=TUR);kamera(lambda t:((0,-10.3,1.5),(0,0,.92),50,64.))
+    grup(lambda t:M((X(t),-4.7,.34),(0,0,.03)),kivri(1.75,.10,fosil('dky',(.34,.25,.15),(.16,.11,.065),(.50,.40,.27),9.),.10,k=30,x0=-.87));kl=video('../yeni/araba_t.mp4')
+    ALT.append(lambda im,t:Image.alpha_composite(kl(t,im.size).convert('RGBA'),im).convert('RGB'));yz('CAR',(.36,.225),.3,boy=50);yz('SPIKE',lambda t:(X(t)+.05,-4.7,.66),t1-.1,t1+1.25,boy=54,renk=TUR);kamera(lambda t:((0,-10.3,1.5),(0,0,.92),50,64.))
+@sahne
+def b73(): # ağır çekim: diken Allosaurus kafatasına çarpar, kemik parçaları saçılır
+    T=SURE['b73'];t1=an('b73','crush');c=np.array([2.82,.20,2.28]);o=kesik('allo',muze(),lambda v:(v[:,0]>2.64)|(v[:,0]>2.57)&(v[:,2]<2.19));ge=lambda t:.075*yum(t1,t1+.5,t);har(o,lambda t:Matrix.Translation((-ge(t),0,0)));uc=lambda t:3.235-ge(t)*.6+.95*(1-float(np.clip(t/t1,0,1))**2.2)-.05*yum(t1,t1+.12,t)
+    grup(lambda t:Matrix.Translation((uc(t),.36,2.262))@Matrix.Rotation(PI,4,'Z')@Matrix.Translation((-1.02,0,0)),kivri(1.02,.075,fosil('dky',(.40,.29,.17),(.18,.12,.07),(.58,.46,.31),9.),.05,k=36));stu(c,1.05,1.1)
+    r=np.random.RandomState(4);p0=np.array([3.20,.36,2.262])+r.normal(0,.025,(170,3));w=np.c_[r.uniform(-.1,.5,170),r.normal(0,.28,170),r.normal(.10,.28,170)];kv=r.normal(0,1,(170,4,3))*(r.uniform(.035,.09,170)**2)[:,None,None];kf=(np.array([[0,1,2],[0,3,1],[1,3,2],[2,3,0]])[None]+np.arange(170)[:,None,None]*4).reshape(-1,3);g=lambda t:((p0+w*max(0.,t-t1)*math.exp(-.35*max(0.,t-t1)))[:,None]+kv).reshape(-1,3);p=dyn(ag('krk',g(0),kf,[fosil('krk',(.62,.50,.34),(.40,.30,.19),(.74,.62,.45),20.)]),g);gor(p,lambda t:t>=t1)
+    yz('ENOUGH TO CRUSH A SKULL',(.5,.90),an('b73','solid')-.1,boy=54,renk=KIR);kam([c+[.50,-2.05,.10],c+[.42,-1.75,.06]],[c+[.30,0,-.01],c+[.24,0,-.01]],42,5.6,T)
 @sahne
 def b58(): # iki farklı kuyruk, boy farkı
     T=SURE['b58'];mavi(1.3);t1=an('b58','kentrosaurus');Kentro(*kentmt(),lambda t:duzk(.18*math.sin(1.6*t),-.05),L=1.9,kok=(1.05,-.9,.75));s=stego(hayalet('st',(.75,.95,.55),1.,1.3,.06,.5),lambda t:(np.full(NK,.12*math.sin(1.4*t+1)/NK),np.zeros(NK),np.zeros(NK)),mas=lambda v:v[:,0]<-.70);s.location=(1.75,.9,-.55);izgarali(0,8);yz('KENTROSAURUS',(.1,-.9,.42),t1,boy=48,renk=MAV);yz('STEGOSAURUS',(.1,.9,2.62),t1+.45,boy=48,renk=(190,240,140));kam([(-1.7,-5.8,2.5),(-.6,-5.4,2.1)],[(-.0,0,1.25),(.0,0,1.25)],40,11.,T)
@@ -451,7 +457,7 @@ def b63(): # kesin bilinenler
     T=SURE['b63'];k=ver('kemik',fosil(),None,DEL);t1,t2,t3=an('b63','hole'),an('b63','below'),an('b63','never',yedek=T-1.3);a=lambda t:-.10+.28*yum(-.5,T+.5,t);har(k,lambda t:Matrix.Rotation(a(t),4,'Z'));stu((0,0,.05),.55,1.15);isik('AREA',(-.3,-.9,-.5),(0,0,-.03),4,(1,.88,.72),.4);yz('A HOLE',(0,0,-.04),t1,boy=52,kay=(400,-10));yz('FROM BELOW',(0,-.0,-.06),t2,boy=52,kay=(400,190),renk=TUR);yz('NEVER HEALED',lambda t:tuple(Matrix.Rotation(a(t),3,'Z')@Vector((-.06,-.02,.05))),t3,boy=52,kay=(-430,-150),renk=KIR);kam([(.30,-.66,-.74),(.24,-.60,-.66)],[(-.04,0,.0),(-.04,0,.0)],46,8.,T)
 @sahne
 def b64(): # 1. ihtimal: kuyruk daha çok kıvrılır
-    T=SURE['b64'];mavi();d=ikili('kivrik',lambda t:yum(.4,T-1.2,t));izgarali();yz('THE TAIL TWISTS MORE',(.5,.93),an('b64','tail'),boy=56,renk=TUR);kam([d+[-1.6,6.0,2.2],d+[-.7,4.3,.6]],[d+[.7,.1,.2],d+[.45,0,.05]],36,11.,T)
+    T=SURE['b64'];mavi();d=ikili('kivrik',lambda t:yum(.4,T-1.2,t));izgarali();yz('THE TAIL TWISTS MORE',(.5,.93),an('b64','tail'),boy=56,renk=TUR);kam([d+[2.9,-4.9,-.62],d+[1.5,-3.5,-.74]],[d+[.55,0,.25],d+[.25,0,.08]],32,11.,T) # yerden, öbür yandan: b28'e benzemesin
 @sahne
 def b65(): # 2. ihtimal: Allosaurus yere düşmüş
     T=SURE['b65'];mavi();d=ikili('yan',lambda t:yum(.2,T-1.3,t));izgarali();yz('IT HAD FALLEN OVER',(.5,.93),an('b65','fallen')-.2,boy=56,renk=TUR);kam([d+[-1.2,-6.6,4.4],d+[-.4,-5.4,3.4]],[d+[.8,-.2,.3],d+[.7,-.2,.3]],36,11.,T)
