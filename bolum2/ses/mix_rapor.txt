@@ -23,7 +23,7 @@ klip sesi kapalı f13 0.57 0.01
 ../flow/f14.mp4 7.0 sn -24.6 LUFS
 ../flow/f15.mp4 4.0 sn -24.2 LUFS
 ../flow/f16.mp4 4.0 sn -16.1 LUFS
-../flow/f17.mp4 4.0 sn -21.8 LUFS
+../flow/f17.mp4 2.8 sn -15.4 LUFS
 ../flow/f18.mp4 4.0 sn -17.9 LUFS
 ../flow/f19.mp4 6.0 sn -25.6 LUFS
 ../flow/f20.mp4 4.0 sn -29.5 LUFS
@@ -48,7 +48,7 @@ klip sesi kapalı f38 1 1
 ../flow/f40.mp4 4.0 sn -25.0 LUFS
 tepe 1.1427946090698242
 library_of_why_02_mix.mp3 635.0 sn -15.3 LUFS
-b01 konuşma -21.5 müzik -41.5 ortam -45.5 dB
+b01 konuşma -21.5 müzik -41.5 ortam -45.6 dB
 b09 konuşma -19.3 müzik -41.9 ortam -45.8 dB
 g08 konuşma -19.9 müzik -39.7 ortam -46.3 dB
 b22 konuşma -19.4 müzik -38.7 ortam -46.2 dB
