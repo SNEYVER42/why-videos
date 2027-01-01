@@ -23,5 +23,5 @@ HOW IT WAS MADE
 The scenes are 3D models and AI-generated images and clips. The narrator is an AI voice. The animals and the attack are reconstructions, not real footage.
 
 3D MODELS AND MAPS
-Stegosaurus skeleton: Artec 3D, CC BY 4.0, changed. Allosaurus skeleton: Osaka Museum of Natural History, CC BY 4.0, changed. Both on sketchfab.com. Stegosaurus tail spike: Smithsonian, CC0. Car: Open Robotics, Apache 2.0, changed. Maps: NASA Blue Marble, Terrain Tiles, Natural Earth.
+Stegosaurus skeleton: Artec 3D, CC BY 4.0, changed. Allosaurus skeleton: Osaka Museum of Natural History, CC BY 4.0, changed. Both on sketchfab.com. Stegosaurus tail spike: Smithsonian, CC0. Maps: NASA Blue Marble, Terrain Tiles, Natural Earth.
 License: https://creativecommons.org/licenses/by/4.0/

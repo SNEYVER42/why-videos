@@ -1,6 +1,6 @@
 # 2. bölümün sesi: konuşma + 3 müzik + ortam + Flow kliplerinin kendi sesi (YAMNet: konuşma ya da müzik duyulan klip kapalı). ses/klip_etiket.json iş akışında üretilir.
 import subprocess as sp,re,os,sys,json,numpy as np
-os.chdir(os.path.dirname(os.path.abspath(__file__)));sys.argv=sys.argv[:1];sys.path.insert(0,os.path.abspath('..'));os.chdir('..');from kurgu import ON,SON,BIT,Z,AR;os.chdir('ses')
+os.chdir(os.path.dirname(os.path.abspath(__file__)));sys.argv=sys.argv[:1];sys.path.insert(0,os.path.abspath('..'));os.chdir('..');from kurgu import ON,SON,BIT,Z,AR,SESB;os.chdir('ses')
 D=os.environ.get('DIL','en');CIK='library_of_why_02_mix'+('' if D=='en' else '_'+D)+'.mp3';SR=48000;TOP=BIT+ON+SON;N=int(TOP*SR);t=np.arange(N)/SR-ON
 def ac(p,hedef=None,enc=99):
     x=np.frombuffer(sp.run(['ffmpeg','-v','error','-i',p,'-vn','-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2);y=np.tile(x,(max(1,int(np.ceil(3.2*SR/len(x)))),1));L=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',sp.run(['ffmpeg','-hide_banner','-f','f32le','-ac','2','-ar',str(SR),'-i','-','-af','ebur128','-f','null','-'],input=y.tobytes(),capture_output=True).stderr.decode())[-1]);print(p,round(len(x)/SR,1),'sn',L,'LUFS',flush=True);return x if hedef is None else x*10**(min(enc,hedef-L)/20)
@@ -21,7 +21,7 @@ for a,(b,d) in Z.items():
     if a[0]=='f':
         E+=ova*m;k,mu=ET.get(a,(1,1))
         if k>.25 or mu>.25 or a=='f38':print('klip sesi kapalı',a,k,mu);continue
-        x=ac(f'../flow/{a}.mp4',{'f16':-25,'f17':-27,'f34':-26,'f26':-29}.get(a,-32),14);o=int(AR.get(a,(0,))[0]*SR);x=x[o:o+int((d+.3)*SR)];r=np.clip(np.minimum(np.arange(len(x)),len(x)-np.arange(len(x)))/(.3*SR),0,1).astype(np.float32)[:,None];E+=koy(x*r,b)
+        x=ac(f'../flow/{a}.mp4',{'f16':-25,'f17':-27,'f34':-26,'f26':-29}.get(a,-32),14);o=int(SESB.get(a,AR.get(a,(0,))[0])*SR);x=x[o:o+int((d+.3)*SR)];r=np.clip(np.minimum(np.arange(len(x)),len(x)-np.arange(len(x)))/(.3*SR),0,1).astype(np.float32)[:,None];E+=koy(x*r,b)
     else:E+=depo*m
     if a[0]=='h':E+=koy(gecis,b-.35)
 for a,g in(('b08',.3),('b15',.4),('b38',.5),('b41',.3),('b68',.4)):E+=koy(kemik,Z[a][0]+g)

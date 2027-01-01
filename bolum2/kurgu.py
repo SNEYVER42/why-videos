@@ -3,7 +3,9 @@ import json,os,sys,subprocess as sp,numpy as np
 from concurrent.futures import ProcessPoolExecutor
 FPS=24;W,H=2560,1440;ON=.5;SON=.8 # konuşmadan önceki ve sonraki saniye
 Z=json.load(open('zaman.json'));AD=list(Z);BIT=Z[AD[-1]][0]+Z[AD[-1]][1]
-AR={'f01':(.75,7.25),'f03':(1.35,2.65),'f04':(0,5.),'f06':(.35,2.85),'f08':(1.3,2.7),'f17':(.9,1.5),'f28':(1.2,4.8),'f35':(0,3.3),'f39':(0,4.5)} # Flow klibinin kullanılabilir yeri: başı, uzunluğu
+AR={'f01':(.75,7.25),'f03':(1.35,2.65),'f04':(0,5.),'f05':(0,6.8),'f26':(0,5.9),'f06':(.35,2.85),'f08':(1.3,2.7),'f17':(.9,1.5),'f28':(1.2,4.8),'f35':(0,3.3),'f39':(0,4.5)} # Flow klibinin kullanılabilir yeri: başı, uzunluğu
+CEK={'f31':[(0,3.4),(3.4,2.15,1.65,.2,.25)],'f34':[(0,1.25),(2.65,2.35,1.5,1.,.45)]} # aynı klipten art arda çekimler: baş, uzunluk, yakınlık, merkez x, y. Aradaki bozuk kareler (bükülen kuyruk) atlanır.
+SESB={'f34':1.04} # bu klibin sesi şu saniyeden başlar ki çarpma görüntüyle birlikte duyulsun
 KIRP={'f03':(1.3,.6,.8),'f10':(1.22,.6,0)} # yakınlık, merkez x, y
 RENK={'f27':"selectivecolor=greens=-.35 .25 .35 .12:yellows=-.1 .12 .0 .05"}
 # Gemini görselleri: çekimler (başlangıç sn, yakınlık baş, son, merkez baş, merkez son). Uzun kalan görsel iki ya da üç ayrı kadraja bölünür.
@@ -14,10 +16,10 @@ G={'g01':[(0,1.02,1.14,o,(.52,.62))],'g02':[(0,1.05,1.14,(.5,.45),(.62,.42))],'g
 'g09':[(0,1.05,1.22,o,(.42,.55))],'g10':[(0,1.18,1.06,(.42,.45),(.54,.5))],'g11':[(0,1.05,1.32,(.5,.5),(.62,.44))],'g12':[(0,1.05,1.3,o,(.49,.5))],
 'g13':[(0,1.03,1.3,o,(.60,.62))],'g16':[(0,1.03,1.10,o,o),(2.65,1.75,1.9,(.50,.80),(.50,.82))],
 'g17':[(0,1.02,1.12,o,(.5,.54)),(3.95,1.55,1.5,(.22,.5),(.32,.5)),(6.0,1.55,1.5,(.78,.5),(.68,.5))],'g18':[(0,1.05,1.3,o,(.5,.55))],'g19':[(0,1.02,1.12,o,(.5,.48))],
-'g20':[(0,1.05,1.12,o,(.45,.5)),(2.85,1.75,1.95,(.36,.5),(.345,.5))],'g21':[(0,1.2,1.35,(.5,.55),(.5,.6))],'g22':[(0,1.02,1.10,o,o),(2.6,2.2,2.4,(.49,.45),(.51,.45)),(5.0,2.75,2.95,(.52,.385),(.55,.385)),(7.0,1.45,1.38,(.30,.60),(.44,.58))],
+'g20':[(0,1.05,1.12,o,(.45,.5)),(2.85,1.75,1.95,(.36,.5),(.345,.5))],'g21':[(0,1.2,1.35,(.5,.55),(.5,.6))],'g22':[(0,1.02,1.10,o,o),(2.6,1.06,1.13,(.48,.5),(.5,.5),'poster'),(5.0,1.9,2.05,(.40,.45),(.43,.46),'poster'),(7.0,2.15,2.3,(.55,.50),(.56,.53),'poster')],
 'g23':[(0,1.05,1.15,o,(.5,.55))],'g24':[(0,1.02,1.10,o,o),(4.25,1.8,2.1,(.50,.54),(.505,.55))],'g25':[(0,1.05,1.25,o,(.5,.60))],'g26':[(0,1.05,1.4,o,(.58,.62))],'g27':[(0,1.05,1.18,(.45,.5),(.5,.52))],'g29':[(0,1.02,1.12,o,(.5,.55)),(3.4,1.6,1.8,(.36,.62),(.48,.64))]}
-YAZI=[('147 MILLION YEARS AGO','f01',.5,3.4),('3 TONS','f02',2.6,4.6),('HOW MUCH COULD IT SURVIVE?','g13',1.0,3.4),('ALBANY COUNTY, 1999','g01',.2,3.0),('BIG AL, 17 YEARS OLD','f25',.5,3.8),
-('HUNTER OR SCAVENGER?','g17',4.0,7.8),('A DIFFERENT ALLOSAURUS','f32',.4,3.4),('KENTROSAURUS, ABOUT 15 FEET','f35',2.6,5.3),('2014: ONE POSTER','g22',.4,2.55)]
+YAZI=[('147 MILLION YEARS AGO','f01',.5,3.4),('3 TONS','f02',2.6,4.6),('ALBANY COUNTY, 1999','g01',.2,3.0),('BIG AL, 17 YEARS OLD','f25',.5,3.8),
+('2005','g29',.1,2.9),('HUNTER OR SCAVENGER?','g17',4.0,7.8),('A DIFFERENT ALLOSAURUS','f32',.4,3.4),('KENTROSAURUS, ABOUT 15 FEET','f35',2.6,5.3),('2014: ONE POSTER','g22',.4,2.55)]
 def plan(): # sahne, ilk kare, son kare (hariç)
     P=[]
     for i,a in enumerate(AD):
@@ -44,24 +46,31 @@ def parla(x,t): # yara yerinde kırmızı parlama
     import cv2
     k=min(1,max(0,(t-3.1)/.7));k*=.80+.20*np.cos((t-3.8)*4.2)
     if k<=0:return x
-    T=[p[0] for p in PAR];cx,cy=np.interp(t,T,[p[1] for p in PAR])*W,np.interp(t,T,[p[2] for p in PAR])*H;r=330;a,b=int(cx)-r,int(cy)-r;Y,X=np.mgrid[b:b+2*r,a:a+2*r];q=(X-cx)**2+(Y-cy)**2;g=(.95*np.exp(-q/(2*52**2))+.55*np.exp(-q/(2*120**2)))*k;p=x[b:b+2*r,a:a+2*r].astype(np.float32);x=x.copy();x[b:b+2*r,a:a+2*r]=np.clip(255-(255-p)*(1-np.clip(g,0,1)[...,None]*np.float32((.07,.17,1.))),0,255).astype(np.uint8);return x
+    T=[p[0] for p in PAR];cx,cy=np.interp(t,T,[p[1] for p in PAR])*W,np.interp(t,T,[p[2] for p in PAR])*H;r=240;a,b=int(cx)-r,int(cy)-r;Y,X=np.mgrid[b:b+2*r,a:a+2*r];q=(X-cx)**2+(Y-cy)**2;p=x[b:b+2*r,a:a+2*r].astype(np.float32);hay=1-np.clip((cv2.GaussianBlur(p,(0,0),7).mean(-1)-105)/35,0,1);g=(.62*np.exp(-q/(2*36**2))+.30*np.exp(-q/(2*72**2)))*k*hay;x=x.copy();x[b:b+2*r,a:a+2*r]=np.clip(255-(255-p)*(1-np.clip(g,0,1)[...,None]*np.float32((.07,.17,1.))),0,255).astype(np.uint8);return x
 def kaynak(a,n):
     import cv2
     if a[0]=='g':
-        im=cv2.imread(f'gorsel/{a}.jpg');k=max(1.,3000/im.shape[1]);im=cv2.resize(im,None,fx=k,fy=k,interpolation=cv2.INTER_LANCZOS4) if k>1 else im;h,w=im.shape[:2];C=G[a]
+        C=G[a];R={}
+        for r in {c[5] if len(c)>5 else a for c in C}:im=cv2.imread(f'gorsel/{r}.jpg');k=max(1.,3000/im.shape[1]);R[r]=cv2.resize(im,None,fx=k,fy=k,interpolation=cv2.INTER_LANCZOS4) if k>1 else im
         for q in range(n):
-            t=q/FPS;i=max(j for j,c in enumerate(C) if c[0]<=t+1e-6);t0,z0,z1,m0,m1=C[i];t1=C[i+1][0] if i+1<len(C) else n/FPS;u=(t-t0)/(t1-t0);u=u+.25*(u*u*(3-2*u)-u);z=z0*(z1/z0)**u;s=max(W/w,H/h)*z;cx,cy=(w*(m0[0]+(m1[0]-m0[0])*u),h*(m0[1]+(m1[1]-m0[1])*u));cx=min(max(cx,W/2/s),w-W/2/s);cy=min(max(cy,H/2/s),h-H/2/s)
+            t=q/FPS;i=max(j for j,c in enumerate(C) if c[0]<=t+1e-6);t0,z0,z1,m0,m1=C[i][:5];im=R[(C[i]+(a,))[5]];h,w=im.shape[:2];t1=C[i+1][0] if i+1<len(C) else n/FPS;u=(t-t0)/(t1-t0);u=u+.25*(u*u*(3-2*u)-u);z=z0*(z1/z0)**u;s=max(W/w,H/h)*z;cx,cy=(w*(m0[0]+(m1[0]-m0[0])*u),h*(m0[1]+(m1[1]-m0[1])*u));cx=min(max(cx,W/2/s),w-W/2/s);cy=min(max(cy,H/2/s),h-H/2/s)
             yield cv2.warpAffine(im,np.float32([[s,0,W/2-s*cx],[0,s,H/2-s*cy]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
         return
     p=f'flow/{a}.mp4' if a[0]=='f' else f'blender/cikti/{a}.mp4';v=''
     if not os.path.exists(p):yield from (np.zeros((H,W,3),np.uint8) for _ in range(n));return
-    if a[0]=='f':
-        L=float(sp.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=duration','-of','csv=p=0',p],capture_output=True,text=True).stdout);bas,L=AR.get(a,(0,L));hiz=min(1.,L/(n/FPS));assert hiz>.55,(a,hiz);v=f'trim=start={bas}:duration={L},setpts=(PTS-STARTPTS)/{hiz:.5f},'+('minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,' if hiz<.97 else 'fps=24,')
-        z,mx,my=KIRP.get(a,(1,.5,.5));v+=f'crop=iw/{z}:ih/{z}:(iw-ow)*{mx}:(ih-oh)*{my},' if z>1 else ''
-        v+=RENK[a]+',' if a in RENK else ''
+    if a in CEK: # çekimlerin hızı aynı, süreleri uzunluklarıyla orantılı
+        C=CEK[a];TL=sum(c[1] for c in C);e=[round(n*sum(c[1] for c in C[:i])/TL) for i in range(len(C)+1)]
+        for c,x,y in zip(C,e,e[1:]):yield from klip(a,p,c[0],c[1],y-x,*(c[2:] or (1,.5,.5)))
+    elif a[0]=='f':
+        L=float(sp.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=duration','-of','csv=p=0',p],capture_output=True,text=True).stdout);yield from klip(a,p,*AR.get(a,(0,L)),n,*KIRP.get(a,(1,.5,.5)))
+    else:yield from oku(p,'',n)
+def klip(a,p,bas,L,n,z,mx,my): # klibin bas..bas+L arası n kareye yayılır
+    hiz=min(1.,L/(n/FPS));assert hiz>.55,(a,hiz);v=f'trim=start={bas}:duration={L},setpts=(PTS-STARTPTS)/{hiz:.5f},'+('minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,' if hiz<.97 else 'fps=24,')
+    v+=f'crop=iw/{z}:ih/{z}:(iw-ow)*{mx}:(ih-oh)*{my},' if z>1 else '';yield from oku(p,v+(RENK[a]+',' if a in RENK else ''),n)
+def oku(p,v,n):
     f=sp.Popen(['ffmpeg','-v','error','-i',p,'-vf',v+f'tpad=stop=60:stop_mode=clone,trim=end_frame={n},scale={W}:{H}:flags=lanczos,unsharp=5:5:0.3,format=bgr24','-f','rawvideo','-'],stdout=sp.PIPE)
     for q in range(n):
-        b=f.stdout.read(W*H*3);assert len(b)==W*H*3,(a,q,n);yield np.frombuffer(b,np.uint8).reshape(H,W,3)
+        b=f.stdout.read(W*H*3);assert len(b)==W*H*3,(p,q,n);yield np.frombuffer(b,np.uint8).reshape(H,W,3)
     f.stdout.close();f.wait()
 def cek(i):
     import cv2;cv2.setNumThreads(1);a,b,e=P[i];n=e-b;Y=YA.get(a);son=i==len(P)-1;v='noise=alls=3:allf=t,scale=out_range=tv:out_color_matrix=bt709,format=yuv420p'
