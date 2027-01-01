@@ -1,7 +1,6 @@
 kare 15315 beklenen 15315 sn 638.125
-black_start:19.708333 black_end:20.5 black_duration:0.791667
-lavfi.freezedetect.freeze_start: 140.5
-lavfi.freezedetect.freeze_duration: 1
-lavfi.freezedetect.freeze_end: 141.5
+lavfi.freezedetect.freeze_start: 180.416667
+lavfi.freezedetect.freeze_duration: 1.291667
+lavfi.freezedetect.freeze_end: 181.708333
 black_start:556.666667 black_end:557.625 black_duration:0.958333
 black_start:605.041667 black_end:605.5 black_duration:0.458333

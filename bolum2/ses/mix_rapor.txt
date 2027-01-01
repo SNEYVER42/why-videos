@@ -43,7 +43,6 @@ klip sesi kapalı f33 0.3 0.0
 ../flow/f34.mp4 5.0 sn -17.3 LUFS
 ../flow/f35.mp4 5.0 sn -26.2 LUFS
 ../flow/f36.mp4 5.0 sn -22.7 LUFS
-../flow/f37.mp4 5.0 sn -36.9 LUFS
 klip sesi kapalı f38 1 1
 ../flow/f39.mp4 7.0 sn -37.2 LUFS
 ../flow/f40.mp4 4.0 sn -25.0 LUFS
