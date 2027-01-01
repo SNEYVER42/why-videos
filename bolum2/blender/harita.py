@@ -57,10 +57,10 @@ def h02(): # Wyoming → Moab
     def k(t):q=u(t);h=lerp(np.array(a),np.array(c),q);return bak(h,float(lerp(9.5,5.6,q)),float(lerp(.72,1.02,q)),float(lerp(-.45,.35,q))+.03*t),tuple(h),38,8.
     cek(k,hv,bl,lambda t:2.,lambda t:0.);yz('WYOMING',a,.2,2.3,boy=54,kay=(-190,-170));yz('MOAB, UTAH',c,t1,boy=64,renk=TUR,kay=(-250,-150))
 @sahne
-def h03(): # Moab → Portland
-    T=SURE['h03'];org=(-116.,42.3);hv,bl=dunya(org,'us',(-55,-35,45));a=nokta(MO,-2,.30);t1=an('h03','Portland');c=nokta(PO,t1-.1,.34);yolu(MO,PO,.15,t1,2.2,.055);u=lambda t:yum(-.3,t1+.5,t)
+def h03(): # Wyoming → Portland
+    T=SURE['h03'];org=(-114.,43.);hv,bl=dunya(org,'us',(-55,-35,45));a=nokta(WY,-2,.30);t1=an('h03','Portland');c=nokta(PO,t1-.1,.34);yolu(WY,PO,.15,t1,2.2,.055);u=lambda t:yum(-.3,t1+.5,t)
     def k(t):q=u(t);h=lerp(np.array(a),np.array(c),q);return bak(h+[0,0,.4*math.sin(PI*q)],float(12.5+5.5*math.sin(PI*q)-2.2*yum(t1,T+.6,t)),float(lerp(.82,.80,q)),float(lerp(.75,.35,q))-.03*t),tuple(h),38,8.
-    cek(k,hv,bl,lambda t:2.4,lambda t:0.);yz('MOAB',a,.05,1.5,boy=50,kay=(170,-130));yz('PORTLAND, OREGON',c,t1+.15,boy=62,renk=TUR,kay=(250,-190))
+    cek(k,hv,bl,lambda t:2.4,lambda t:0.);yz('WYOMING',a,.05,1.7,boy=50,kay=(-170,-130));yz('2021',(.5,.10),.2,boy=78);yz('PORTLAND, OREGON',c,t1+.15,boy=62,renk=TUR,kay=(250,-190))
 @sahne
 def h04(): # Utah: Cleveland-Lloyd ocağı
     T=SURE['h04'];hv,bl=dunya(CL,'us',(-65,40,34));t1,t2=an('h04','Utah'),an('h04','Cleveland');c=nokta(CL,t2-.2,.15);u=lambda t:yum(.6,T-.2,t);h0=np.array(kure(-111.6,39.5,.1))

@@ -1,5 +1,6 @@
 # Sahnelerin ortak parçaları: zamanla değişen malzeme, hayalet gövde, kuyruk bükme, omur zinciri, ayak izi, terazi ve kareye sonradan çizilen yazılar.
 from sahne import *
+import subprocess
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 _z=json.load(open('../zaman.json'));_k=json.load(open('../ses/zaman.json'));BAS={k:v[0] for k,v in _z.items()}
 def an(ad,soz,n=1,yedek=None): # sözün sahne içindeki saniyesi
@@ -190,7 +191,7 @@ def olc(a,b,s,t0=.3,t1=99.,boy=46,renk=TUR,yan=(0,-46)): # iki nokta arasında �
     def f(d,t,w,h):
         k=_al(t,t0,t1)
         if k<=0:return
-        o=w/1920;P,Q=[np.array(izd(z(t),t))*[w,h] for z in(A,B)];m=(P+Q)/2;e=float(ss(t0,t0+.55,t));P,Q=m+(P-m)*e,m+(Q-m)*e;u=(Q-P)/(np.linalg.norm(Q-P)+1e-6);n=np.array([-u[1],u[0]])*15*o;c=(*renk,int(255*k));W=max(1,round(4*o));d.line([tuple(P),tuple(Q)],fill=c,width=W);[d.line([tuple(z-n),tuple(z+n)],fill=c,width=W) for z in(P,Q)]
+        o=w/1920;P,Q=[np.array(izd(z(t),t) if len(z(t))==3 else z(t))*[w,h] for z in(A,B)];m=(P+Q)/2;e=float(ss(t0,t0+.55,t));P,Q=m+(P-m)*e,m+(Q-m)*e;u=(Q-P)/(np.linalg.norm(Q-P)+1e-6);n=np.array([-u[1],u[0]])*15*o;c=(*renk,int(255*k));W=max(1,round(4*o));d.line([tuple(P),tuple(Q)],fill=c,width=W);[d.line([tuple(z-n),tuple(z+n)],fill=c,width=W) for z in(P,Q)]
         if s:d.text(tuple(m+np.array(yan)*o),s,font=yf(max(8,round(boy*o))),fill=c,anchor='mm')
     YZ.append(f)
 def halka2(p,r,t0=.3,t1=99.,renk=KIR,kal=6): # noktayı çevreleyen halka
@@ -199,9 +200,15 @@ def halka2(p,r,t0=.3,t1=99.,renk=KIR,kal=6): # noktayı çevreleyen halka
         if k<=0:return
         q=p(t) if callable(p) else p;x,y=izd(q,t) if len(q)==3 else q;x*=w;y*=h;o=w/1920;R=r*o*(1.25-.25*k);d.arc([x-R,y-R,x+R,y+R],-90,-90+360*float(ss(t0,t0+.5,t)),fill=(*renk,int(255*k)),width=max(1,round(kal*o)))
     YZ.append(f)
+ALT=[] # fn(saydam kare, t) → arkasına fotoğraf ya da klip konmuş kare
+def seffaf():R=bpy.context.scene.render;R.film_transparent=True;R.image_settings.color_mode='RGBA'
+def video(yol): # klibin t. saniyesindeki kare
+    def f(t,boy):
+        b=subprocess.run(['ffmpeg','-v','error','-i',yol,'-vf',f"select=gte(n\\,{round(t*FPS)}),scale={boy[0]}:{boy[1]}:flags=lanczos",'-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True,check=True).stdout;assert len(b)==boy[0]*boy[1]*3,(yol,t);return Image.frombytes('RGB',boy,b)
+    return f
 def ustyaz(yol,t):
-    if not YZ:return
-    im=Image.open(yol).convert('RGB');k=Image.new('RGBA',im.size,(0,0,0,0));d=ImageDraw.Draw(k)
+    if not YZ and not ALT:return
+    im=ALT[0](Image.open(yol).convert('RGBA'),t) if ALT else Image.open(yol).convert('RGB');k=Image.new('RGBA',im.size,(0,0,0,0));d=ImageDraw.Draw(k)
     for f in YZ:
         q=Image.new('RGBA',im.size,(0,0,0,0));f(ImageDraw.Draw(q),t,*im.size);k=Image.alpha_composite(k,q)
     a=k.split()[3].filter(ImageFilter.GaussianBlur(im.width/240)).point(lambda x:min(255,int(x*1.5)));im.paste((0,0,0),(0,0),a.point(lambda x:int(x*.62)));im.paste(k,(0,0),k);im.save(yol)
