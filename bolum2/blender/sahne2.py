@@ -81,7 +81,7 @@ def kesit_():return ver('kesit',fosil('ks',(.36,.23,.14),(.17,.10,.06),(.62,.48,
 YA,YU=.030,.0135 # deliğin alt ve üst yarıçapı
 @sahne
 def b09(): # kesit: geniş giriş, dar çıkış
-    T=SURE['b09'];kesit_();stu((0,0,0),.40,1.25);isik('AREA',(0,-.9,.05),(0,0,0),5,(1,.95,.9),.7);h=(DU-DA)/2;t1,t2=an('b09','wide'),an('b09','narrower');olc((-YA,-.004,-h-.012),(YA,-.004,-h-.012),'WIDE',t1,boy=54,yan=(-190,40));olc((-YU,-.004,h+.012),(YU,-.004,h+.012),'NARROW',t2,boy=54,yan=(225,-6),renk=MAV);yp=parla('gec',(1,.30,.07),1.6);O=ok((0,-.004,0),(0,-.004,.150),.0034,yp);[har(o,lambda t:M((0,0,-h-.030),(0,0,0),(1,1,max(.01,yum(t1+.5,t2+.25,t))))) for o in O];gor(O,lambda t:t>t1+.5);kam([(.10,-.80,.16),(-.03,-.52,.02)],[(-.07,0,.03),(-.03,0,.01)],58,8.,T)
+    T=SURE['b09'];kesit_();stu((0,0,0),.40,1.25);isik('AREA',(0,-.9,.05),(0,0,0),5,(1,.95,.9),.7);h=(DU-DA)/2;t1,t2=an('b09','wide'),an('b09','narrower');olc((-YA,-.004,-h-.012),(YA,-.004,-h-.012),'WIDE',t1,boy=54,yan=(-190,40));olc((-YU,-.004,h+.012),(YU,-.004,h+.012),'NARROW',t2,boy=54,yan=(225,-6),renk=MAV);yp=parla('gec',(1,.30,.07),1.6);O=ok((0,-.004,0),(0,-.004,.150),.0034,yp);[har(o,lambda t:M((0,0,-h-.030),(0,0,0),(1,1,max(.01,yum(t1+.5,t2+.25,t))))) for o in O];gor(O,lambda t:yum(t1+.5,t2+.25,t)>.12);kam([(.10,-.80,.16),(-.03,-.52,.02)],[(-.07,0,.03),(-.03,0,.01)],58,8.,T)
 @sahne
 def b10(): # deliğin alçı kalıbı: sivri koni
     T=SURE['b10'];kesit_();h=(DU-DA)/2;t1=an('b10','point');z=np.linspace(-h-.012,h+.02,40);r=np.interp(z,[-h-.012,h,h+.02],[YA*1.08,YU,.0015]);r[-6:]*=np.linspace(1,.9,6);k=torna(np.r_[0,r],np.r_[z[0],z],alci())
