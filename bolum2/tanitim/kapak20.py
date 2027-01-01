@@ -28,6 +28,7 @@ def egri(im,P,w=22): # ikinci dereceden eğri ok
     t=np.linspace(0,1,60)[:,None];P=np.array(P,float);q=(1-t)**2*P[0]+2*t*(1-t)*P[1]+t*t*P[2];u=(q[-1]-q[-6]);u/=np.linalg.norm(u);n=np.array([-u[1],u[0]]);d=ImageDraw.Draw(im)
     for o,r in((8,'black'),(0,KR)):
         v=q[:-3];[d.ellipse([x-w/2-o,y-w/2-o,x+w/2+o,y+w/2+o],fill=r) for x,y in np.concatenate([v[:-1]+(v[1:]-v[:-1])*k/6 for k in range(6)])];s=q[-1]-u*52;d.polygon([tuple(q[-1]+u*(30+o*1.5)),tuple(s+n*(46+o*1.5)-u*o),tuple(s-n*(46+o*1.5)-u*o)],fill=r)
+LEVHA=2 # olay yerindeki numaralı levha sayısı
 def siluet(): # allo.jpg'deki hayvanın maskesi
     global _S
     if '_S' not in globals():
@@ -79,7 +80,7 @@ def k13(): # ikiye bölünmüş ekran
 def k14(): # olay yeri: tebeşir çizgisi
     im=ton(kirp(Image.open('../yeni/iki_araba.jpg').convert('RGB'),.02,.69,.30),.42,1.3,.35);im=ImageChops.multiply(im,Image.new('RGB',(W,H),(200,215,255)));S=cv2.resize(siluet(),None,fx=.93,fy=.93);o=np.zeros((H,W),np.uint8);h,w=S.shape;y0=-8;q0=-y0;q=S[q0:];o[:q.shape[0],40:40+w]=q[:,:W-40];C,_=cv2.findContours(o,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE);r=np.random.RandomState(1);M=np.zeros((H,W),np.uint8);cv2.drawContours(M,C,-1,255,13);M=cv2.GaussianBlur(M,(0,0),1.6).astype(float)*np.clip(cv2.GaussianBlur(r.rand(H,W),(0,0),1.1)*3.2-.75,.35,1);im.paste((244,244,238),mask=Image.fromarray(M.astype(np.uint8)))
     p=(int(40+.93*686),int(y0+.93*425));im=isi(im,p,34);d=ImageDraw.Draw(im)
-    for n,(x,y) in enumerate(((p[0]+150,p[1]+75),(1060,500)),1):d.polygon([(x-46,y+60),(x-26,y-44),(x+26,y-44),(x+46,y+60)],fill=(255,205,20),outline='black');d.text((x,y+6),str(n),font=ImageFont.truetype(A,72),fill='black',anchor='mm')
+    for n,(x,y) in enumerate(((p[0]+150,p[1]+75),(1060,500))[:LEVHA],1):d.polygon([(x-46,y+60),(x-26,y-44),(x+26,y-44),(x+46,y+60)],fill=(255,205,20),outline='black');d.text((x,y+6),str(n),font=ImageFont.truetype(A,72),fill='black',anchor='mm')
     T=Image.new('RGB',(1700,74),(255,205,20));e=ImageDraw.Draw(T);[e.text((i*560+20,37),'CRIME SCENE  DO NOT CROSS',font=ImageFont.truetype(A,46),fill='black',anchor='lm') for i in range(4)];T=T.rotate(-5,expand=True,resample=Image.BICUBIC);mm=Image.new('L',(1700,74),255).rotate(-5,expand=True,resample=Image.BICUBIC);im.paste(T,(-160,-62),mm);yaz(im,(('WHO',BY),('DID IT?',SR)),140,(36,548));return im
 @k
 def k15(): # düz sarı zemin, siyah siluet
