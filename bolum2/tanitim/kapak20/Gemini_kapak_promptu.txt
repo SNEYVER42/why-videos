@@ -1,0 +1,28 @@
+Sen YouTube kapaklarını test eden bir tasarım denetçisisin. Sana bir belgesel videonun 20 kapak adayını veriyorum. Kapaklar numaralı: Kapaklar_1_10 ve Kapaklar_11_20 büyük hali, Telefon_boyu ise aynı 20 kapağın telefondaki boyu. Hepsine bak, hiçbirini atlama. Siyah zemin ve "KAPAK 1" gibi numaralar kapağın parçası değildir.
+
+VİDEO: 10 dakika 35 saniyelik İngilizce belgesel. Kanal yeni ve küçük. İzleyici: Amerika'daki yetişkinler.
+BAŞLIK: How Was a 3-Ton Dinosaur Stabbed From Underneath?
+KONU: Wyoming'de bulunan bir Allosaurus'un kasık kemiğinde alttan yukarı açılmış bir delik var. Deliğe uyan tek şey Stegosaurus'un kuyruk dikeni, ama o dikenler yana bakıyor. Film bunun nasıl olabileceğini araştırıyor ve üç ihtimal gösteriyor. Kesin cevap yok, son soru "ilk kim vurdu?".
+
+KURALLAR
+- Kapak telefonda bir saniyede anlaşılır. Üstünde en çok 4-5 kelime olur.
+- Kapak başlığı tekrar etmez, onu tamamlar.
+- Verdiği söz filmde tutulur. Yalan ve abartı olmaz.
+- Cevabı baştan vermez. Filmde dikenin Stegosaurus'a ait olduğu 20. saniyede söyleniyor, asıl gizem vuruşun nasıl olduğu.
+- Sağ alt köşeye YouTube süre yazısı gelir, orada önemli bir şey olmamalı.
+- Ucuz yapay zekâ işi ya da çocuk videosu gibi durmaz.
+
+NASIL ÇALIŞACAKSIN
+- Önce Telefon_boyu dosyasına bak ve ilk izlenimini yaz. Sonra büyük hallerini incele.
+- Övgü istemiyorum. Birbirine yakın puan verip kaçma, aralarındaki farkı göster.
+- Tıklanma oranı ya da izlenme tahmini yapma, bunu bilemezsin.
+- Görmediğin şeyi yazma. Kararsızsan "emin değilim" de.
+
+CEVABIN (Türkçe, kısa, giriş yok)
+A) TABLO: 20 kapağın hepsi, tek satırda: numara, telefonda ilk ne anlaşılıyor, merak (10), okunurluk (10), başlıkla uyum (10), güvenilir görünüm (10), toplam (40), tek cümle en büyük kusur.
+B) ELENENLER: teste girmemesi gerekenler, sebebi tek cümle.
+C) İLK 5: sırayla. Her biri için neden kazandığı ve onu güçlendirecek tek değişiklik (yazı, kadraj, renk ya da öğe).
+D) A/B TESTİ: YouTube'da birbirine karşı denenecek 3 kapak seç. Üçü görüntü ve fikir olarak birbirinden açıkça farklı olsun, böylece neyin işe yaradığı anlaşılsın. Her birinin hangi fikri sınadığını yaz.
+E) BİRLEŞTİRME: Bir kapağın görüntüsü başka bir kapağın yazısıyla daha iyi olacaksa en çok 3 öneri yaz (örnek: Kapak 3 görüntüsü + Kapak 2 yazısı).
+F) EKSİK FİKİR: 20 kapakta hiç denenmemiş, bu konuya uyan en çok 2 yeni fikir. Görüntüyü ve en çok 4 kelimelik İngilizce yazıyı ver.
+G) KAZANAN: tek numara, tek cümle.
