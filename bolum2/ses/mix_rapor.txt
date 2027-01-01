@@ -11,7 +11,7 @@ muzik/kemik.mp3 1.0 sn -25.2 LUFS
 ../flow/f02.mp4 5.0 sn -19.7 LUFS
 ../flow/f03.mp4 4.0 sn -26.1 LUFS
 ../flow/f04.mp4 6.0 sn -23.4 LUFS
-../flow/f05.mp4 9.0 sn -24.6 LUFS
+../flow/f05.mp4 9.0 sn -26.7 LUFS
 ../flow/f06.mp4 5.0 sn -23.7 LUFS
 ../flow/f07.mp4 4.0 sn -28.8 LUFS
 ../flow/f08.mp4 4.0 sn -25.2 LUFS
@@ -32,7 +32,7 @@ klip sesi kapalı f13 0.57 0.01
 ../flow/f23.mp4 5.0 sn -25.7 LUFS
 klip sesi kapalı f24 0.42 0.02
 ../flow/f25.mp4 5.0 sn -30.4 LUFS
-../flow/f26.mp4 6.0 sn -19.8 LUFS
+../flow/f26.mp4 7.0 sn -26.3 LUFS
 klip sesi kapalı f27 0.02 0.26
 ../flow/f28.mp4 6.0 sn -40.6 LUFS
 ../flow/f29.mp4 7.0 sn -18.0 LUFS
@@ -47,7 +47,7 @@ klip sesi kapalı f38 1 1
 ../flow/f39.mp4 7.0 sn -37.2 LUFS
 ../flow/f40.mp4 4.0 sn -25.0 LUFS
 tepe 1.1427946090698242
-library_of_why_02_mix.mp3 638.1 sn -15.3 LUFS
+library_of_why_02_mix.mp3 635.0 sn -15.3 LUFS
 b01 konuşma -21.5 müzik -41.5 ortam -45.5 dB
 b09 konuşma -19.3 müzik -41.9 ortam -45.8 dB
 g08 konuşma -19.9 müzik -39.7 ortam -46.3 dB
